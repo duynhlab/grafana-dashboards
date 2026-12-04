@@ -4,7 +4,7 @@ description: >-
   Build, port, review, or test Grafana dashboards and alert rules as Go code with the
   Grafana Foundation SDK (dashboardv2) in this repository. Use for any change under
   internal/, cmd/generate, generated/, deploy/, test/, or .github/workflows/as-code.yml;
-  for the Kubernetes, PostgreSQL (CNPG or Pigsty postgres_exporter), PGDog, and Temporal
+  for the Kubernetes, PostgreSQL (CNPG, pg_stat_ch), PGDog, and Temporal
   domains; for Flux OCI delivery, Grafana Operator CRs, or the Kind e2e. Also use when
   several agents split dashboard work in parallel. Never edit legacy JSON in dashboard/.
 metadata:
@@ -39,7 +39,7 @@ Read only what the task needs.
 | Read | When |
 |---|---|
 | [references/architecture.md](references/architecture.md) | first time in the repo, or before adding abstractions |
-| [references/domains.md](references/domains.md) | choosing a folder, porting legacy JSON, metric model (CNPG vs Pigsty) |
+| [references/domains.md](references/domains.md) | choosing a folder, porting legacy JSON, metric model per exporter |
 | [references/alerts.md](references/alerts.md) | adding or changing alert rules |
 | [references/testing.md](references/testing.md) | writing tests, before running `make validate` |
 | [references/multi-agent.md](references/multi-agent.md) | splitting work across several agents or subagents |

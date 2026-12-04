@@ -6,7 +6,7 @@ A domain is a Grafana folder plus the Go packages that feed it. Folder title equ
 | Folder | Packages | Dashboards (UID) | Alert group |
 |---|---|---|---|
 | `Kubernetes` | `queries/prometheus/kubernetes`, `dashboards/kubernetes`, `alerts/kubernetes.go` | `kubernetes-cluster-overview`, `keda` | `kubernetes` |
-| `Databases` | `queries/prometheus/postgres`, `queries/clickhouse/postgres`, `dashboards/postgres`, `alerts/postgres.go` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pg-exporter-instance`, `pgdog`, `postgresql-query-telemetry` | `databases` |
+| `Databases` | `queries/prometheus/postgres`, `queries/clickhouse/postgres`, `dashboards/postgres`, `alerts/postgres.go` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pgdog`, `postgresql-query-telemetry` | `databases` |
 | `Observability` | `queries/prometheus/observability`, `dashboards/observability` | `temporal-worker`, `temporal-worker-controller`, `otel-collector-health` | none yet |
 | `Microservices` | `queries/prometheus/microservices`, `dashboards/microservices` | `microservices-monitoring-001-otel`, `business-otel`, `red-spanmetrics`, `rfc0021-baseline`, `inventory-overview` | none yet |
 | `Platform` | `queries/prometheus/platform`, `dashboards/platform` | `cert-manager`, `keycloak-identity` | none yet |
@@ -22,12 +22,16 @@ not change.
 
 ## Metric models, check before writing PromQL
 
-The Databases folder mixes two exporter models. Do not assume one for the other.
+The Databases folder mixes several metric models (CNPG, PGDog, and pg_stat_ch read
+from ClickHouse). Do not assume one for the other. The Pigsty `postgres_exporter`
+model (`pg_*` raw metrics, `pg:*` recording rules, `ins`/`cls` labels) is not scraped
+on this platform since PostgreSQL moved to CloudNativePG; its port,
+`pg-exporter-instance`, was retired because every panel was empty. Do not write
+PromQL against it.
 
 | Model | Metrics | Key labels | Used by |
 |---|---|---|---|
 | CloudNativePG (CNPG) | `cnpg_*` (`cnpg_pg_stat_statements_*`, `cnpg_backends_waiting_total`, `cnpg_pg_stat_io_*`) | `cnpg_io_cluster`, `pod`, `datname` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance` |
-| Pigsty `postgres_exporter` | `pg_*` raw plus `pg:*` recording rules | `ins`, `cls`, `datname` | `pg-exporter-instance` |
 | PGDog | `pgdog_*` | `host`, `port`, `shard`, `role`, `database`, `user` | `pgdog` |
 | kube-state-metrics + cAdvisor | `kube_*`, `container_*`, `kubelet_*` | `namespace`, `pod`, `node`, `persistentvolumeclaim` | `kubernetes-cluster-overview` |
 | Temporal SDK | `temporal_workflow_*_total`, `temporal_activity_*` | `namespace`, `service_name`, `task_queue`, `workflow_type`, `activity_type` | `temporal-worker` |
@@ -74,8 +78,8 @@ file so the next reader can diff against the original.
 5. Add the contract test and register. Add alerts when the board has operational thresholds.
 
 Already ported: `kubernetes-cluster-overview`, `pg-io-waits`, `pg-maintenance`,
-`pg-query-performance`, `pg-exporter-instance`, `pgdog`, `temporal`, and from the
-helm-charts chart, `microservices-dashboard-otel` and `business-otel`.
+`pg-query-performance`, `pgdog`, `temporal`, and from the helm-charts chart,
+`microservices-dashboard-otel` and `business-otel`.
 
 Porting candidates still in `dashboard/`: `kubernetes/kubernetes-nginx-ingress`,
 `kubernetes/kong-dashboard`, `redis/redis`, `redis/redis-exporter`,

@@ -67,7 +67,7 @@ stop and reconsider the abstraction.
 - One PromQL constant per meaning. Two dashboards showing the same signal import the
   same constant.
 - Large boards may split into `<name>.go` + `<name>_sections.go`
-  (see `pg_exporter_instance*.go`). Do not grow a single 3000-line file.
+  (see `cluster_overview*.go`). Do not grow a single 3000-line file.
 
 ## Environment
 

@@ -1,6 +1,6 @@
 # Dashboard & alert catalog
 
-The inventory this repository generates: 20 dashboards across 6 folders, and 4
+The inventory this repository generates: 19 dashboards across 6 folders, and 4
 alert rules. For what the repository is and how to build a board, see
 [`README.md`](README.md). This file is the catalog; keep it in step with
 `internal/registry/` whenever a dashboard, alert, or folder is added, removed, or
@@ -21,7 +21,6 @@ other elements in the generated spec.
 | Databases | `pg-io-waits` | PostgreSQL — IO & Waits (pg_stat_io) | 10 | IO attribution from PostgreSQL 18 `pg_stat_io` and sampled wait classes |
 | Databases | `pg-maintenance` | PostgreSQL — Maintenance (CNPG) | 15 | Locks and blocking, checkpointer, autovacuum and bloat, long transactions, VACUUM progress |
 | Databases | `pg-query-performance` | PostgreSQL — Query Performance (pg_stat_statements) | 11 | Throughput, latency, cache efficiency, block I/O, top statements |
-| Databases | `pg-exporter-instance` | PG Exporter Instance | 51 | Remote/RDS instances via the Pigsty `postgres_exporter` model (`pg_*` metrics, `pg:*` rules, `ins`/`cls` labels — not `cnpg_*`) |
 | Databases | `pgdog` | PGDog | 30 | PGDog pooler: clients, servers, transactions, queries, traffic, prepared statements, mirroring |
 | Databases | `postgresql-query-telemetry` | PostgreSQL — Query telemetry (pg_stat_ch) | 30 | Per-execution statement events from the pg_stat_ch extension, read from ClickHouse (logical datasource `clickhouse`): p50/p95/p99 over time, statements/s by operation, database and `application_name`, errors (ERROR and above) and warnings by SQLSTATE, WAL and dirtied-block writes, top statements, work_mem spills, a per-`query_id` drill-down (textbox), load and error rate by `application_name`/role from the 1-minute rollup, the roles whose statements arrive without an `application_name`, JIT and parallel-worker shortfall (collapsed), plus the exporter's own health from Prometheus. A *Sessions* variable hides the platform's own sessions (CNPG, PgDog's health check, Barman, the grant jobs) by default |
 | Observability | `temporal-worker` | Temporal — Workflows & Activities | 21 | Both halves of Temporal: SDK/worker metrics over OTLP and server metrics (gRPC by role, persistence, task-queue backlog) |
@@ -55,7 +54,7 @@ Notes:
 | Title | UID | Dashboards | Alert groups |
 |---|---|---|---|
 | Kubernetes | `kubernetes` | `kubernetes-cluster-overview`, `kubernetes-workloads`, `keda` | `kubernetes` |
-| Databases | `databases` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pg-exporter-instance`, `pgdog`, `postgresql-query-telemetry` | `databases` |
+| Databases | `databases` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pgdog`, `postgresql-query-telemetry` | `databases` |
 | Observability | `observability` | `temporal-worker`, `temporal-worker-controller`, `otel-collector-health` | — |
 | Microservices | `microservices` | `microservices-monitoring-001-otel`, `business-otel`, `red-spanmetrics`, `rfc0021-baseline`, `inventory-overview` | — |
 | Platform | `platform` | `cert-manager`, `keycloak-identity` | — |

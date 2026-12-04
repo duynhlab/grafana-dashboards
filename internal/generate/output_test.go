@@ -65,7 +65,6 @@ func TestGeneratorProducesDeterministicBundleAndRemovesStaleFiles(t *testing.T) 
 		"deploy/dashboards/grafanamanifest-pg-io-waits.yaml",
 		"deploy/dashboards/grafanamanifest-pg-maintenance.yaml",
 		"deploy/dashboards/grafanamanifest-pg-query-performance.yaml",
-		"deploy/dashboards/grafanamanifest-pg-exporter-instance.yaml",
 		"deploy/dashboards/grafanamanifest-pgdog.yaml",
 		"deploy/dashboards/grafanamanifest-temporal-worker.yaml",
 		"deploy/dashboards/grafanaalertrulegroup-kubernetes.yaml",
