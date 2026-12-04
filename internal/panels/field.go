@@ -21,6 +21,12 @@ func Thr(color string, value *float64) Threshold {
 	return Threshold{Color: color, Value: value}
 }
 
+// Neutral is a single blue base step for a value that carries no judgement,
+// such as a count of nodes; it keeps Grafana's default red-at-80 off it.
+func Neutral() []Threshold {
+	return []Threshold{Thr("blue", nil)}
+}
+
 // thresholds converts a slice of steps into an absolute ThresholdsConfig builder.
 func thresholds(steps []Threshold) cog.Builder[dashboardv2.ThresholdsConfig] {
 	return dashboardv2.NewThresholdsConfigBuilder().

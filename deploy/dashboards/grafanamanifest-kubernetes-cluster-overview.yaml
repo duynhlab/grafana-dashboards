@@ -102,24 +102,52 @@ spec:
                                           properties:
                                             - id: displayName
                                               value: Nodes
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: blue
+                                                      value: null
                                         - matcher:
                                             id: byFrameRefID
                                             options: B
                                           properties:
                                             - id: displayName
                                               value: Running Pods
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: blue
+                                                      value: null
                                         - matcher:
                                             id: byFrameRefID
                                             options: C
                                           properties:
                                             - id: displayName
                                               value: Pending Pods
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 1
                                         - matcher:
                                             id: byFrameRefID
                                             options: D
                                           properties:
                                             - id: displayName
                                               value: Failed Pods
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: red
+                                                      value: 1
                                 options:
                                     colorMode: value
                                     graphMode: area
@@ -209,6 +237,15 @@ spec:
                             spec:
                                 fieldConfig:
                                     defaults:
+                                        thresholds:
+                                            mode: absolute
+                                            steps:
+                                                - color: green
+                                                  value: null
+                                                - color: yellow
+                                                  value: 0.7
+                                                - color: red
+                                                  value: 0.9
                                         unit: percentunit
                                     overrides: []
                                 options:
@@ -385,6 +422,15 @@ spec:
                             spec:
                                 fieldConfig:
                                     defaults:
+                                        thresholds:
+                                            mode: absolute
+                                            steps:
+                                                - color: green
+                                                  value: null
+                                                - color: yellow
+                                                  value: 0.7
+                                                - color: red
+                                                  value: 0.9
                                         unit: percentunit
                                     overrides: []
                                 options:
@@ -807,7 +853,14 @@ spec:
                             kind: VizConfig
                             spec:
                                 fieldConfig:
-                                    defaults: {}
+                                    defaults:
+                                        thresholds:
+                                            mode: absolute
+                                            steps:
+                                                - color: green
+                                                  value: null
+                                                - color: red
+                                                  value: 1
                                     overrides: []
                                 options:
                                     colorMode: value
@@ -996,24 +1049,56 @@ spec:
                                           properties:
                                             - id: displayName
                                               value: Deployment Mismatches
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: red
+                                                      value: 1
                                         - matcher:
                                             id: byFrameRefID
                                             options: B
                                           properties:
                                             - id: displayName
                                               value: StatefulSet Mismatches
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: red
+                                                      value: 1
                                         - matcher:
                                             id: byFrameRefID
                                             options: C
                                           properties:
                                             - id: displayName
                                               value: CrashLooping Pods
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: red
+                                                      value: 1
                                         - matcher:
                                             id: byFrameRefID
                                             options: D
                                           properties:
                                             - id: displayName
                                               value: OOM Events (1h)
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: red
+                                                      value: 1
                                 options:
                                     colorMode: value
                                     graphMode: area

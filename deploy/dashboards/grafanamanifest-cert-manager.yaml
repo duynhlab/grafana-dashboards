@@ -190,6 +190,12 @@ spec:
                                               value: Certificates ready
                                             - id: unit
                                               value: short
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: blue
+                                                      value: null
                                         - matcher:
                                             id: byFrameRefID
                                             options: B

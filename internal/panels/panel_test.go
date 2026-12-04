@@ -42,3 +42,29 @@ func TestAxisRangeBoundsTheField(t *testing.T) {
 		t.Fatal("expected the inner build error to propagate")
 	}
 }
+
+func TestStatAndGaugeCarryTheirThresholds(t *testing.T) {
+	steps := []Threshold{Thr("green", nil), Thr("red", Ptr(1))}
+	for name, panel := range map[string]interface {
+		Build() (dashboardv2.PanelKind, error)
+	}{
+		"stat":  Stat("t", steps, "x", ""),
+		"gauge": Gauge("t", steps, "x", ""),
+	} {
+		p, err := panel.Build()
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		th := p.Spec.VizConfig.Spec.FieldConfig.Defaults.Thresholds
+		if th == nil || len(th.Steps) != 2 || th.Steps[1].Value == nil || *th.Steps[1].Value != 1 {
+			t.Errorf("%s: thresholds = %+v, want the two given steps", name, th)
+		}
+	}
+}
+
+func TestNeutralIsOneBaseStep(t *testing.T) {
+	steps := Neutral()
+	if len(steps) != 1 || steps[0].Value != nil || steps[0].Color != "blue" {
+		t.Errorf("Neutral() = %+v, want one blue base step", steps)
+	}
+}

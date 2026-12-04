@@ -45,7 +45,7 @@ those in one pair of hands and parallel work does not conflict.
 ```text
 Slice: <dashboard UID> in folder <Folder> (domain package <domain>)
 Source: dashboard/<path>.json (read-only) | new board from spec: <bullets>
-Metric model: <CNPG | Pigsty | PGDog | kube-state-metrics | ...>
+Metric model: <CNPG | PGDog | kube-state-metrics | ...>
 Files you own: internal/queries/prometheus/<domain>/<name>.go,
                internal/dashboards/<domain>/<name>.go,
                test/dashboards/<name>_test.go

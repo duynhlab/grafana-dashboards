@@ -90,23 +90,6 @@ func QueryVar(name, label, definition string) *dashboardv2.QueryVariableBuilder 
 
 var _ cog.Builder[dashboardv2.DataQueryKind] = variableQuery{}
 
-// SingleQueryVar builds a single-select query variable. Use it when the queries
-// match the variable exactly (`label="$var"`), where include-all cannot work
-// because $__all is not a label value.
-//
-// current is deliberately left unset here: with options loading correctly there
-// is no All to preselect, and Grafana picks the first option on dashboard load.
-// The include-all case is different and QueryVar handles it.
-func SingleQueryVar(name, label, definition string) *dashboardv2.QueryVariableBuilder {
-	return dashboardv2.NewQueryVariableBuilder(name).
-		Label(label).
-		Definition(definition).
-		Query(variableQuery{expr: definition}).
-		AllowCustomValue(false).
-		Refresh(dashboardv2.VariableRefreshOnDashboardLoad).
-		Sort(dashboardv2.VariableSortAlphabeticalAsc)
-}
-
 func option(text, value string) dashboardv2.VariableOption {
 	return dashboardv2.VariableOption{
 		Text:  dashboardv2.StringOrArrayOfString{String: &text},

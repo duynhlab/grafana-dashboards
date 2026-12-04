@@ -69,6 +69,21 @@ func TestDomainFolders(t *testing.T) {
 	}
 }
 
+// retiredDashboards maps a removed UID to the reason it must not come back.
+var retiredDashboards = map[string]string{
+	// Pigsty postgres_exporter model (pg_*, pg:* rules, ins/cls): nothing
+	// scrapes it since the move to CloudNativePG, so every panel was empty.
+	"pg-exporter-instance": "CNPG boards cover PostgreSQL",
+}
+
+func TestRetiredDashboardsStayUnregistered(t *testing.T) {
+	for _, d := range registry.Dashboards {
+		if why, retired := retiredDashboards[d.UID]; retired {
+			t.Errorf("dashboard %s is retired: %s", d.UID, why)
+		}
+	}
+}
+
 // Alert queries are evaluated outside any dashboard, so a template variable
 // such as $cluster stays literal and matches nothing: the rule sits in NoData.
 // Only Grafana's own $__ macros are allowed.

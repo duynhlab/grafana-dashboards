@@ -720,6 +720,11 @@ spec:
                             spec:
                                 fieldConfig:
                                     defaults:
+                                        thresholds:
+                                            mode: absolute
+                                            steps:
+                                                - color: blue
+                                                  value: null
                                         unit: short
                                     overrides: []
                                 options:

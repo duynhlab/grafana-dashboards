@@ -23,7 +23,7 @@ func CertManager() cog.Builder[dashboardv2.Dashboard] {
 
 	b = b.
 		Panel("certs-health", panels.StatGroup("Certificate readiness and expiry",
-			panels.StatTile{Title: "Certificates ready", Unit: "short",
+			panels.StatTile{Title: "Certificates ready", Unit: "short", Steps: panels.Neutral(),
 				Query: panels.PromQuery(platformqueries.CertManagerCertificatesReady, "")},
 			panels.StatTile{Title: "Certificates NOT ready", Unit: "short", Steps: []panels.Threshold{
 				panels.Thr("green", nil), panels.Thr("red", panels.Ptr(1)),

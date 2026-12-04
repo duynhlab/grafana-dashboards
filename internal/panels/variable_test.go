@@ -38,20 +38,6 @@ func TestQueryVarCarriesADatasourceQuery(t *testing.T) {
 	}
 }
 
-func TestSingleQueryVarIsSingleSelect(t *testing.T) {
-	variable, err := SingleQueryVar("ins", "Instance", labelValues).Build()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if variable.Spec.Query.Spec == nil {
-		t.Fatal("query.spec is nil")
-	}
-	// ins="$ins" matches exactly, so $__all is not a value the query can use.
-	if variable.Spec.IncludeAll || variable.Spec.Multi {
-		t.Errorf("includeAll=%v multi=%v, want both false", variable.Spec.IncludeAll, variable.Spec.Multi)
-	}
-}
-
 func TestVariableQueryRejectsAnEmptyExpression(t *testing.T) {
 	if _, err := (variableQuery{expr: "  "}).Build(); err == nil {
 		t.Fatal("expected an empty variable expression to be rejected")

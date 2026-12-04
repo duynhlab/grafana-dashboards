@@ -9,7 +9,6 @@ resources:
     - grafanamanifest-pg-io-waits.yaml
     - grafanamanifest-pg-maintenance.yaml
     - grafanamanifest-pg-query-performance.yaml
-    - grafanamanifest-pg-exporter-instance.yaml
     - grafanamanifest-pgdog.yaml
     - grafanamanifest-postgresql-query-telemetry.yaml
     - grafanamanifest-temporal-worker.yaml

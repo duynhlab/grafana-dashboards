@@ -9,6 +9,16 @@ import (
 	"github.com/duynhlab/grafana-dashboards/internal/standards"
 )
 
+var (
+	// A count of broken things is healthy only at zero.
+	anyIsRed    = []panels.Threshold{panels.Thr("green", nil), panels.Thr("red", panels.Ptr(1))}
+	anyIsYellow = []panels.Threshold{panels.Thr("green", nil), panels.Thr("yellow", panels.Ptr(1))}
+	// Requests over allocatable, a 0–1 ratio: scheduling gets tight near 1.
+	requestRatio = []panels.Threshold{
+		panels.Thr("green", nil), panels.Thr("yellow", panels.Ptr(0.7)), panels.Thr("red", panels.Ptr(0.9)),
+	}
+)
+
 func ClusterOverview() cog.Builder[dashboardv2.Dashboard] {
 	b := dashboardv2.NewDashboardBuilder("Kubernetes Cluster Overview").
 		Description("Kubernetes cluster overview using the USE method. Covers node/pod counts, workload health, resource utilization, and persistent volume storage.").
@@ -19,20 +29,20 @@ func ClusterOverview() cog.Builder[dashboardv2.Dashboard] {
 
 	b = b.
 		Panel("cluster-summary", panels.StatGroup("Nodes and pods",
-			panels.StatTile{Title: "Nodes", Query: panels.PromQuery(k8squeries.NodeCount, "Nodes")},
-			panels.StatTile{Title: "Running Pods", Query: panels.PromQuery(k8squeries.RunningPods, "Running Pods")},
-			panels.StatTile{Title: "Pending Pods", Query: panels.PromQuery(k8squeries.PendingPods, "Pending Pods")},
-			panels.StatTile{Title: "Failed Pods", Query: panels.PromQuery(k8squeries.FailedPods, "Failed Pods")},
+			panels.StatTile{Title: "Nodes", Steps: panels.Neutral(), Query: panels.PromQuery(k8squeries.NodeCount, "Nodes")},
+			panels.StatTile{Title: "Running Pods", Steps: panels.Neutral(), Query: panels.PromQuery(k8squeries.RunningPods, "Running Pods")},
+			panels.StatTile{Title: "Pending Pods", Steps: anyIsYellow, Query: panels.PromQuery(k8squeries.PendingPods, "Pending Pods")},
+			panels.StatTile{Title: "Failed Pods", Steps: anyIsRed, Query: panels.PromQuery(k8squeries.FailedPods, "Failed Pods")},
 		)).
-		Panel("cpu-req-cap", panels.Gauge("CPU Requests vs Capacity", k8squeries.CPURequestsVsCapacity, "")).
-		Panel("mem-req-cap", panels.Gauge("Memory Requests vs Capacity", k8squeries.MemoryRequestsCapacity, "")).
+		Panel("cpu-req-cap", panels.Gauge("CPU Requests vs Capacity", requestRatio, k8squeries.CPURequestsVsCapacity, "")).
+		Panel("mem-req-cap", panels.Gauge("Memory Requests vs Capacity", requestRatio, k8squeries.MemoryRequestsCapacity, "")).
 		Panel("workload-health", panels.StatGroup("Workload health",
-			panels.StatTile{Title: "Deployment Mismatches", Query: panels.PromQuery(k8squeries.DeploymentMismatches, "")},
-			panels.StatTile{Title: "StatefulSet Mismatches", Query: panels.PromQuery(k8squeries.StatefulSetMismatches, "")},
-			panels.StatTile{Title: "CrashLooping Pods", Query: panels.PromQuery(k8squeries.CrashLoopingPods, "")},
-			panels.StatTile{Title: "OOM Events (1h)", Query: panels.PromQuery(k8squeries.OOMEvents1h, "")},
+			panels.StatTile{Title: "Deployment Mismatches", Steps: anyIsRed, Query: panels.PromQuery(k8squeries.DeploymentMismatches, "")},
+			panels.StatTile{Title: "StatefulSet Mismatches", Steps: anyIsRed, Query: panels.PromQuery(k8squeries.StatefulSetMismatches, "")},
+			panels.StatTile{Title: "CrashLooping Pods", Steps: anyIsRed, Query: panels.PromQuery(k8squeries.CrashLoopingPods, "")},
+			panels.StatTile{Title: "OOM Events (1h)", Steps: anyIsRed, Query: panels.PromQuery(k8squeries.OOMEvents1h, "")},
 		)).
-		Panel("pvc-risk", panels.Stat("PVCs at Risk (>80% used)", k8squeries.PVCsAtRisk, ""))
+		Panel("pvc-risk", panels.Stat("PVCs at Risk (>80% used)", anyIsRed, k8squeries.PVCsAtRisk, ""))
 
 	b = b.
 		Panel("pod-restarts", panels.TimeSeriesExpr("Pod Restarts by Namespace", k8squeries.PodRestartsByNamespace, "{{namespace}}")).

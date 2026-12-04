@@ -48,12 +48,6 @@ var Dashboards = []DashboardDefinition{
 		Build:  postgres.PGQueryPerformance,
 	},
 	{
-		UID:    "pg-exporter-instance",
-		Domain: standards.DomainPostgres,
-		Folder: standards.FolderDatabases,
-		Build:  postgres.PGExporterInstance,
-	},
-	{
 		UID:    "pgdog",
 		Domain: standards.DomainPostgres,
 		Folder: standards.FolderDatabases,

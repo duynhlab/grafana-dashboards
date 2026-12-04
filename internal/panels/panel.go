@@ -7,18 +7,20 @@ import (
 	"github.com/grafana/grafana-foundation-sdk/go/stat"
 )
 
-func Stat(title, expr, legend string) cog.Builder[dashboardv2.PanelKind] {
+// Stat and Gauge take their threshold steps explicitly: without them Grafana
+// colours the value by its default (green, red at 80).
+func Stat(title string, steps []Threshold, expr, legend string) cog.Builder[dashboardv2.PanelKind] {
 	return dashboardv2.NewPanelBuilder().
 		Title(title).
 		Data(queryGroup(PromQuery(expr, legend))).
-		Visualization(stat.NewVisualizationV2Builder())
+		Visualization(stat.NewVisualizationV2Builder().Thresholds(thresholds(steps)))
 }
 
-func Gauge(title, expr, legend string) cog.Builder[dashboardv2.PanelKind] {
+func Gauge(title string, steps []Threshold, expr, legend string) cog.Builder[dashboardv2.PanelKind] {
 	return dashboardv2.NewPanelBuilder().
 		Title(title).
 		Data(queryGroup(PromQuery(expr, legend))).
-		Visualization(gauge.NewVisualizationV2Builder().Unit("percentunit"))
+		Visualization(gauge.NewVisualizationV2Builder().Unit("percentunit").Thresholds(thresholds(steps)))
 }
 
 func TimeSeries(title string, queries ...cog.Builder[dashboardv2.PanelQueryKind]) cog.Builder[dashboardv2.PanelKind] {
