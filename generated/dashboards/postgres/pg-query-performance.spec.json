@@ -211,6 +211,18 @@
                     {
                       "id": "unit",
                       "value": "ops"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "blue"
+                          }
+                        ]
+                      }
                     }
                   ]
                 },
@@ -263,6 +275,18 @@
                     {
                       "id": "unit",
                       "value": "ops"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "blue"
+                          }
+                        ]
+                      }
                     }
                   ]
                 },

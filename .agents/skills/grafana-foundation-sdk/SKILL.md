@@ -73,8 +73,8 @@ go doc github.com/grafana/grafana-foundation-sdk/go/dashboardv2 DashboardBuilder
 
 | Need | Use |
 |---|---|
-| single-stat / gauge | `panels.Stat`, `panels.Gauge`, `panels.StatValue` (with thresholds) |
-| strip of stat tiles | `panels.StatGroup(title, panels.StatTile{Title, Unit, Steps, Query}...)`: one stat panel, one value per tile, per-tile unit and thresholds |
+| single-stat / gauge | `panels.Stat`, `panels.Gauge`, `panels.StatValue`, each with explicit threshold steps; `panels.Neutral()` for a value with nothing to judge (`TestStatAndGaugeValuesHaveThresholds`) |
+| strip of stat tiles | `panels.StatGroup(title, panels.StatTile{Title, Unit, Steps, Query}...)`: one stat panel, one value per tile, per-tile unit and thresholds (every tile sets `Steps`) |
 | time series | `panels.SeriesExpr(title, unit, expr, legend)`, `panels.Series(title, unit, queries...)`, `panels.TimeSeriesExpr` |
 | threshold line | `panels.SeriesThresholdLine` with `panels.Thr`, `panels.Ptr` |
 | table | `panels.Table` + `panels.QueryTable`, `panels.Merge`, `panels.Organize`, `panels.SortBy` |

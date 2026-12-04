@@ -254,6 +254,18 @@
                     {
                       "id": "unit",
                       "value": "short"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "blue"
+                          }
+                        ]
+                      }
                     }
                   ]
                 },

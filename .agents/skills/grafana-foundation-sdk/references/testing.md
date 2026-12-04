@@ -20,6 +20,7 @@ lowers the total. Every dashboard ships with a test.
 test/dashboards/<name>_test.go     one per dashboard (package dashboards_test)
 test/dashboards/alerts_test.go     TestAlertRegistry, TestDomainFolders
 test/dashboards/layout_test.go     TestDashboardLayoutRule, over every registered board
+test/dashboards/thresholds_test.go TestStatAndGaugeValuesHaveThresholds, over every registered board
 internal/generate/output_test.go   renderer: determinism, stale-file removal, OCI env, error paths
 ```
 
@@ -37,6 +38,11 @@ Layout (covered by `TestDashboardLayoutRule` for every board, no per-board copy
 needed): each grid row (same row, same `y`) holds one `w` 24 or two `w` 12 items
 totalling 24; graphs and tables are at least 8 high, stat, gauge and text may be
 shorter.
+
+Thresholds (covered by `TestStatAndGaugeValuesHaveThresholds` for every board): every
+stat or gauge value, per query ref id in a `StatGroup`, carries explicit steps, so
+none falls back to Grafana's default (green, red at 80). A value with nothing to
+judge takes `panels.Neutral()`, one blue base step.
 
 Alerts (covered by `TestAlertRegistry` for all rules):
 - UID unique, required fields set

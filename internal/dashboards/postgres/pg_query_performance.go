@@ -22,11 +22,11 @@ func PGQueryPerformance() cog.Builder[dashboardv2.Dashboard] {
 
 	b = b.
 		Panel("overview", panels.StatGroup("Statement overview",
-			panels.StatTile{Title: "Calls / sec", Unit: "ops", Query: panels.PromQuery(pgqueries.CallsPerSec, "")},
+			panels.StatTile{Title: "Calls / sec", Unit: "ops", Steps: panels.Neutral(), Query: panels.PromQuery(pgqueries.CallsPerSec, "")},
 			panels.StatTile{Title: "Mean latency / call", Unit: "ms", Steps: []panels.Threshold{
 				panels.Thr("green", nil), panels.Thr("yellow", panels.Ptr(50)), panels.Thr("red", panels.Ptr(200)),
 			}, Query: panels.PromQuery(pgqueries.MeanLatency, "")},
-			panels.StatTile{Title: "Rows / sec", Unit: "ops", Query: panels.PromQuery(pgqueries.RowsPerSec, "")},
+			panels.StatTile{Title: "Rows / sec", Unit: "ops", Steps: panels.Neutral(), Query: panels.PromQuery(pgqueries.RowsPerSec, "")},
 			panels.StatTile{Title: "Cache hit ratio", Unit: "percentunit", Steps: []panels.Threshold{
 				panels.Thr("red", nil), panels.Thr("yellow", panels.Ptr(0.9)), panels.Thr("green", panels.Ptr(0.99)),
 			}, Query: panels.PromQuery(pgqueries.CacheHitRate, "")},
