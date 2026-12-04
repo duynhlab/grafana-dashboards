@@ -72,6 +72,12 @@ var Dashboards = []DashboardDefinition{
 		Build:  observability.TemporalWorker,
 	},
 	{
+		UID:    "temporal-worker-controller",
+		Domain: standards.DomainObservability,
+		Folder: standards.FolderObservability,
+		Build:  observability.TemporalWorkerController,
+	},
+	{
 		UID:    "otel-collector-health",
 		Domain: standards.DomainObservability,
 		Folder: standards.FolderObservability,
