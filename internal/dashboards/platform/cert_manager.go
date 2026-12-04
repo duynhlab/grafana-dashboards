@@ -22,17 +22,19 @@ func CertManager() cog.Builder[dashboardv2.Dashboard] {
 		TimeSettings(standards.TimeSettings("now-24h", "now", "1m"))
 
 	b = b.
-		Panel("certs-ready", panels.StatValue("Certificates ready", "short", nil,
-			platformqueries.CertManagerCertificatesReady, "")).
-		Panel("certs-not-ready", panels.StatValue("Certificates NOT ready", "short", []panels.Threshold{
-			panels.Thr("green", nil), panels.Thr("red", panels.Ptr(1)),
-		}, platformqueries.CertManagerCertificatesNotReady, "")).
-		Panel("certs-expiring-7d", panels.StatValue("Certificates expiring < 7d", "short", []panels.Threshold{
-			panels.Thr("green", nil), panels.Thr("orange", panels.Ptr(1)),
-		}, platformqueries.CertManagerCertsExpiringIn7d, "")).
-		Panel("certs-expiring-24h", panels.StatValue("Certificates expiring < 24h", "short", []panels.Threshold{
-			panels.Thr("green", nil), panels.Thr("red", panels.Ptr(1)),
-		}, platformqueries.CertManagerCertsExpiringIn24h, "")).
+		Panel("certs-health", panels.StatGroup("Certificate readiness and expiry",
+			panels.StatTile{Title: "Certificates ready", Unit: "short",
+				Query: panels.PromQuery(platformqueries.CertManagerCertificatesReady, "")},
+			panels.StatTile{Title: "Certificates NOT ready", Unit: "short", Steps: []panels.Threshold{
+				panels.Thr("green", nil), panels.Thr("red", panels.Ptr(1)),
+			}, Query: panels.PromQuery(platformqueries.CertManagerCertificatesNotReady, "")},
+			panels.StatTile{Title: "Certificates expiring < 7d", Unit: "short", Steps: []panels.Threshold{
+				panels.Thr("green", nil), panels.Thr("orange", panels.Ptr(1)),
+			}, Query: panels.PromQuery(platformqueries.CertManagerCertsExpiringIn7d, "")},
+			panels.StatTile{Title: "Certificates expiring < 24h", Unit: "short", Steps: []panels.Threshold{
+				panels.Thr("green", nil), panels.Thr("red", panels.Ptr(1)),
+			}, Query: panels.PromQuery(platformqueries.CertManagerCertsExpiringIn24h, "")},
+		)).
 		Panel("expiry-table", panels.Table("Time to expiry per certificate",
 			[]cog.Builder[dashboardv2.PanelQueryKind]{panels.QueryTable("A", platformqueries.CertManagerTimeToExpiry)},
 			[]cog.Builder[dashboardv2.TransformationKind]{
@@ -83,16 +85,11 @@ func CertManager() cog.Builder[dashboardv2.Dashboard] {
 			platformqueries.CertManagerMemoryByComponent, "{{job}}"))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Certificate health",
-			panels.GridItem("certs-ready", 0, 0, 4, 4),
-			panels.GridItem("certs-not-ready", 4, 0, 4, 4),
-			panels.GridItem("certs-expiring-7d", 8, 0, 4, 4),
-			panels.GridItem("certs-expiring-24h", 12, 0, 4, 4),
-			panels.GridItem("expiry-table", 0, 4, 12, 8),
-			panels.GridItem("renewal-table", 12, 4, 12, 8),
-			panels.GridItem("ready-status-by-condition", 0, 12, 12, 8),
-			panels.GridItem("not-ready-by-namespace", 12, 12, 12, 8),
-		),
+		panels.Row("Certificate health", panels.Stack(
+			panels.Full(4, "certs-health"),
+			panels.Half(8, "expiry-table", "renewal-table"),
+			panels.Half(8, "ready-status-by-condition", "not-ready-by-namespace"),
+		)...),
 		panels.Row("Controller",
 			panels.GridItem("controller-sync-rate", 0, 0, 12, 8),
 			panels.GridItem("controller-sync-error-ratio", 12, 0, 12, 8),

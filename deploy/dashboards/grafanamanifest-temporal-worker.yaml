@@ -1227,7 +1227,7 @@ spec:
                                                 kind: ElementReference
                                                 name: worker-req-error
                                             height: 8
-                                            width: 8
+                                            width: 12
                                             x: 0
                                             "y": 8
                                         - kind: GridLayoutItem
@@ -1236,8 +1236,8 @@ spec:
                                                 kind: ElementReference
                                                 name: worker-req-latency
                                             height: 8
-                                            width: 8
-                                            x: 8
+                                            width: 12
+                                            x: 12
                                             "y": 8
                                         - kind: GridLayoutItem
                                           spec:
@@ -1245,9 +1245,9 @@ spec:
                                                 kind: ElementReference
                                                 name: worker-sticky-cache
                                             height: 8
-                                            width: 8
-                                            x: 16
-                                            "y": 8
+                                            width: 24
+                                            x: 0
+                                            "y": 16
                             title: Worker / SDK
                         - kind: RowsLayoutRow
                           spec:
@@ -1260,8 +1260,8 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: srv-up
-                                            height: 8
-                                            width: 4
+                                            height: 4
+                                            width: 24
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -1270,45 +1270,45 @@ spec:
                                                 kind: ElementReference
                                                 name: srv-grpc-rate
                                             height: 8
-                                            width: 10
-                                            x: 4
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: srv-error-ratio
                                             height: 8
-                                            width: 10
-                                            x: 14
-                                            "y": 0
+                                            width: 12
+                                            x: 12
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: srv-latency
                                             height: 8
-                                            width: 8
+                                            width: 12
                                             x: 0
-                                            "y": 8
+                                            "y": 12
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: srv-persistence
                                             height: 8
-                                            width: 8
-                                            x: 8
-                                            "y": 8
+                                            width: 12
+                                            x: 12
+                                            "y": 12
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: srv-backlog
                                             height: 8
-                                            width: 8
-                                            x: 16
-                                            "y": 8
+                                            width: 24
+                                            x: 0
+                                            "y": 20
                             title: Server
             links: []
             preload: false
