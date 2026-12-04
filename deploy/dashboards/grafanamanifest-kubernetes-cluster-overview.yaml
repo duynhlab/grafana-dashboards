@@ -938,7 +938,7 @@ spec:
                                             group: prometheus
                                             kind: DataQuery
                                             spec:
-                                                expr: count(kube_deployment_spec_replicas != kube_deployment_status_ready_replicas)
+                                                expr: count(kube_deployment_spec_replicas != kube_deployment_status_replicas_ready)
                                             version: v0
                                         refId: A
                                     - kind: PanelQuery

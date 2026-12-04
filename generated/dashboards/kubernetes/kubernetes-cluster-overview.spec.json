@@ -1304,7 +1304,7 @@
                       "name": "prometheus"
                     },
                     "spec": {
-                      "expr": "count(kube_deployment_spec_replicas != kube_deployment_status_ready_replicas)"
+                      "expr": "count(kube_deployment_spec_replicas != kube_deployment_status_replicas_ready)"
                     }
                   },
                   "refId": "A",

@@ -272,7 +272,7 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "sum(rate(cnpg_pg_stat_checkpointer_checkpoint_write_time{cnpg_io_cluster=~\"$cluster\"}[5m]))",
+                        "expr": "sum(rate(cnpg_pg_stat_checkpointer_write_time{cnpg_io_cluster=~\"$cluster\"}[5m]))",
                         "legendFormat": "write"
                       }
                     },
@@ -291,7 +291,7 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "sum(rate(cnpg_pg_stat_checkpointer_checkpoint_sync_time{cnpg_io_cluster=~\"$cluster\"}[5m]))",
+                        "expr": "sum(rate(cnpg_pg_stat_checkpointer_sync_time{cnpg_io_cluster=~\"$cluster\"}[5m]))",
                         "legendFormat": "sync",
                         "range": true
                       }

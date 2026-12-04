@@ -44,6 +44,8 @@ func TestPGMaintenance(t *testing.T) {
 	for _, needle := range []string{
 		"cnpg_pg_locks_count_count",
 		"cnpg_pg_stat_checkpointer_checkpoints_timed",
+		"rate(cnpg_pg_stat_checkpointer_write_time{",
+		"rate(cnpg_pg_stat_checkpointer_sync_time{",
 		"cnpg_pg_stat_progress_vacuum_heap_blks_scanned",
 		"organize",
 		"sortBy",
