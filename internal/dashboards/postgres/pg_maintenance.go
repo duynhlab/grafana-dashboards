@@ -80,28 +80,23 @@ func PGMaintenance() cog.Builder[dashboardv2.Dashboard] {
 		))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Locks & Blocking",
-			panels.GridItem("locks-by-mode", 0, 0, 12, 8),
-			panels.GridItem("blocked", 12, 0, 6, 8),
-			panels.GridItem("locks-by-db", 18, 0, 6, 8),
-		),
+		panels.Row("Locks & Blocking", panels.Stack(
+			panels.Full(4, "blocked"),
+			panels.Half(8, "locks-by-mode", "locks-by-db"),
+		)...),
 		panels.Row("Checkpointer",
 			panels.GridItem("checkpoints", 0, 0, 12, 8),
 			panels.GridItem("checkpoint-time", 12, 0, 12, 8),
 		),
-		panels.Row("Autovacuum & Bloat",
-			panels.GridItem("dead-tuple-ratio", 0, 0, 12, 8),
-			panels.GridItem("total-dead", 12, 0, 6, 8),
-			panels.GridItem("autovacuum-runs", 18, 0, 6, 8),
-			panels.GridItem("top-tables", 0, 8, 12, 9),
-			panels.GridItem("unused-indexes", 12, 8, 12, 9),
-		),
-		panels.Row("Transactions & Vacuum",
-			panels.GridItem("oldest-tx", 0, 0, 12, 8),
-			panels.GridItem("idle-in-tx", 12, 0, 6, 8),
-			panels.GridItem("longest-query", 18, 0, 6, 8),
-			panels.GridItem("vacuum-progress", 0, 8, 12, 8),
-			panels.GridItem("active-vacuums", 12, 8, 12, 8),
-		),
+		panels.Row("Autovacuum & Bloat", panels.Stack(
+			panels.Full(4, "total-dead"),
+			panels.Half(8, "dead-tuple-ratio", "autovacuum-runs"),
+			panels.Half(9, "top-tables", "unused-indexes"),
+		)...),
+		panels.Row("Transactions & Vacuum", panels.Stack(
+			panels.Full(4, "idle-in-tx"),
+			panels.Half(8, "oldest-tx", "longest-query"),
+			panels.Half(8, "vacuum-progress", "active-vacuums"),
+		)...),
 	))
 }

@@ -1642,336 +1642,11 @@
           }
         }
       },
-      "kpi-active-conn": {
+      "kpi-capacity": {
         "kind": "Panel",
         "spec": {
-          "id": 544583287,
-          "title": "Active Conn",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "pg:ins:active_backends{ins=\"$ins\"}",
-                        "legendFormat": "Active Conn"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "none"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-age": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1802923075,
-          "title": "Age",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "pg:ins:age{ins=\"$ins\"} / 2147483647",
-                        "legendFormat": "Age"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percentunit"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-backend": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1691108240,
-          "title": "Backend",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "sum by (cls) (pg_db_numbackends{cls=\"$cls\"})",
-                        "legendFormat": "Backend"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "none"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-blks-read": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1966324551,
-          "title": "Blks Read",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "sum(pg:db:blks_read_1m{ins=\"$ins\"}) * 4096",
-                        "legendFormat": "Blks Read"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "Bps"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-commit": {
-        "kind": "Panel",
-        "spec": {
-          "id": 45851925,
-          "title": "Commit",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "pg:ins:xact_commit_rate1m{ins=\"$ins\"}",
-                        "legendFormat": "Commit"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "none"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-conn-pct": {
-        "kind": "Panel",
-        "spec": {
-          "id": 619361068,
-          "title": "Conn%",
+          "id": 403587612,
+          "title": "Connections \u0026 capacity",
           "description": "",
           "links": [],
           "data": {
@@ -1996,53 +1671,45 @@
                     "refId": "A",
                     "hidden": false
                   }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
                 },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percentunit"
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "sum by (cls) (pg_db_numbackends{cls=\"$cls\"})",
+                        "legendFormat": "Backend"
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
                 },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-ixact-conn": {
-        "kind": "Panel",
-        "spec": {
-          "id": 676229780,
-          "title": "iXact Conn",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "pg:ins:active_backends{ins=\"$ins\"}",
+                        "legendFormat": "Active Conn"
+                      }
+                    },
+                    "refId": "C",
+                    "hidden": false
+                  }
+                },
                 {
                   "kind": "PanelQuery",
                   "spec": {
@@ -2058,56 +1725,10 @@
                         "legendFormat": "iXact Conn"
                       }
                     },
-                    "refId": "A",
+                    "refId": "D",
                     "hidden": false
                   }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
                 },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "none"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-rollback": {
-        "kind": "Panel",
-        "spec": {
-          "id": 831990796,
-          "title": "Rollback",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
                 {
                   "kind": "PanelQuery",
                   "spec": {
@@ -2119,255 +1740,14 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "pg:ins:xact_rollback_rate1m{ins=\"$ins\"}",
-                        "legendFormat": "Rollback"
+                        "expr": "pg:ins:age{ins=\"$ins\"} / 2147483647",
+                        "legendFormat": "Age"
                       }
                     },
-                    "refId": "A",
+                    "refId": "E",
                     "hidden": false
                   }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
                 },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "none"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-row-change": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1670241863,
-          "title": "Row Change",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "pg:ins:tup_modified_rate1m{ins=\"$ins\"}",
-                        "legendFormat": "Row Change"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "rowsps"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-row-fetch": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1888761581,
-          "title": "Row Fetch",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "pg:ins:tup_fetched_rate1m{ins=\"$ins\"}",
-                        "legendFormat": "Row Fetch"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "rowsps"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-rt": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1311010942,
-          "title": "RT",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "pg:ins:active_time_rate1m{ins=\"$ins\"} / pg:ins:xact_total_rate1m{ins=\"$ins\"}",
-                        "legendFormat": "RT"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "s"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "kpi-size": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1372007561,
-          "title": "Size",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
                 {
                   "kind": "PanelQuery",
                   "spec": {
@@ -2383,7 +1763,7 @@
                         "legendFormat": "Size"
                       }
                     },
-                    "refId": "A",
+                    "refId": "F",
                     "hidden": false
                   }
                 }
@@ -2401,7 +1781,7 @@
                 "graphMode": "area",
                 "colorMode": "value",
                 "justifyMode": "auto",
-                "textMode": "auto",
+                "textMode": "value_and_name",
                 "wideLayout": true,
                 "showPercentChange": false,
                 "reduceOptions": {
@@ -2413,10 +1793,360 @@
                 "orientation": ""
               },
               "fieldConfig": {
-                "defaults": {
-                  "unit": "decbytes"
+                "defaults": {},
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "A"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Conn%"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "percentunit"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "B"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Backend"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "none"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "C"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Active Conn"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "none"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "D"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "iXact Conn"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "none"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "E"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Age"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "percentunit"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "F"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Size"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "decbytes"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "kpi-workload": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1311464073,
+          "title": "Workload",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "pg:ins:xact_commit_rate1m{ins=\"$ins\"}",
+                        "legendFormat": "Commit"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
                 },
-                "overrides": []
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "pg:ins:xact_rollback_rate1m{ins=\"$ins\"}",
+                        "legendFormat": "Rollback"
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "pg:ins:active_time_rate1m{ins=\"$ins\"} / pg:ins:xact_total_rate1m{ins=\"$ins\"}",
+                        "legendFormat": "RT"
+                      }
+                    },
+                    "refId": "C",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "pg:ins:tup_fetched_rate1m{ins=\"$ins\"}",
+                        "legendFormat": "Row Fetch"
+                      }
+                    },
+                    "refId": "D",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "pg:ins:tup_modified_rate1m{ins=\"$ins\"}",
+                        "legendFormat": "Row Change"
+                      }
+                    },
+                    "refId": "E",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "sum(pg:db:blks_read_1m{ins=\"$ins\"}) * 4096",
+                        "legendFormat": "Blks Read"
+                      }
+                    },
+                    "refId": "F",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "",
+            "spec": {
+              "options": {
+                "graphMode": "area",
+                "colorMode": "value",
+                "justifyMode": "auto",
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "showPercentChange": false,
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ]
+                },
+                "percentChangeColorMode": "standard",
+                "orientation": ""
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "A"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Commit"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "none"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "B"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Rollback"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "none"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "C"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "RT"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "s"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "D"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Row Fetch"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "rowsps"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "E"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Row Change"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "rowsps"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "F"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Blks Read"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "Bps"
+                      }
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -4210,76 +3940,11 @@
                       "spec": {
                         "x": 0,
                         "y": 0,
-                        "width": 2,
+                        "width": 12,
                         "height": 4,
                         "element": {
                           "kind": "ElementReference",
-                          "name": "kpi-commit"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 2,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-rollback"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 4,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-rt"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 6,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-conn-pct"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 8,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-backend"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 10,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-active-conn"
+                          "name": "kpi-workload"
                         }
                       }
                     },
@@ -4288,76 +3953,11 @@
                       "spec": {
                         "x": 12,
                         "y": 0,
-                        "width": 2,
+                        "width": 12,
                         "height": 4,
                         "element": {
                           "kind": "ElementReference",
-                          "name": "kpi-ixact-conn"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 14,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-row-fetch"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 16,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-row-change"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 18,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-blks-read"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 20,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-age"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 22,
-                        "y": 0,
-                        "width": 2,
-                        "height": 4,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "kpi-size"
+                          "name": "kpi-capacity"
                         }
                       }
                     },
@@ -4366,8 +3966,8 @@
                       "spec": {
                         "x": 0,
                         "y": 4,
-                        "width": 6,
-                        "height": 6,
+                        "width": 12,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "cluster-load"
@@ -4377,10 +3977,10 @@
                     {
                       "kind": "GridLayoutItem",
                       "spec": {
-                        "x": 6,
+                        "x": 12,
                         "y": 4,
-                        "width": 9,
-                        "height": 6,
+                        "width": 12,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "instance-load"
@@ -4390,10 +3990,10 @@
                     {
                       "kind": "GridLayoutItem",
                       "spec": {
-                        "x": 15,
-                        "y": 4,
-                        "width": 3,
-                        "height": 6,
+                        "x": 0,
+                        "y": 12,
+                        "width": 12,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "alerts-count"
@@ -4403,10 +4003,10 @@
                     {
                       "kind": "GridLayoutItem",
                       "spec": {
-                        "x": 18,
-                        "y": 4,
-                        "width": 6,
-                        "height": 6,
+                        "x": 12,
+                        "y": 12,
+                        "width": 12,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "alerts-list"
@@ -4432,7 +4032,7 @@
                         "x": 0,
                         "y": 0,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "act-commits-rollbacks"
@@ -4445,7 +4045,7 @@
                         "x": 12,
                         "y": 0,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "act-txn-rt"
@@ -4456,9 +4056,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 6,
+                        "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "act-tps"
@@ -4469,9 +4069,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 6,
+                        "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "act-load"
@@ -4482,9 +4082,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 12,
+                        "y": 16,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "act-row-fetched"
@@ -4495,9 +4095,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 12,
+                        "y": 16,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "act-row-modified"
@@ -4508,9 +4108,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 18,
+                        "y": 24,
                         "width": 12,
-                        "height": 6,
+                        "height": 12,
                         "element": {
                           "kind": "ElementReference",
                           "name": "act-locks-category"
@@ -4521,7 +4121,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 18,
+                        "y": 24,
                         "width": 12,
                         "height": 12,
                         "element": {
@@ -4534,9 +4134,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 24,
-                        "width": 12,
-                        "height": 6,
+                        "y": 36,
+                        "width": 24,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "act-sage"
@@ -4562,7 +4162,7 @@
                         "x": 0,
                         "y": 0,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-conn-usage"
@@ -4575,7 +4175,7 @@
                         "x": 12,
                         "y": 0,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-idle-in-tx"
@@ -4586,9 +4186,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 6,
+                        "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-backends"
@@ -4599,9 +4199,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 6,
+                        "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-new-sessions"
@@ -4612,9 +4212,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 12,
+                        "y": 16,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-backends-state"
@@ -4625,9 +4225,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 12,
+                        "y": 16,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-backends-type"
@@ -4638,9 +4238,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 18,
+                        "y": 24,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-max-conn-lifespan"
@@ -4651,9 +4251,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 18,
+                        "y": 24,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-backends-wait"
@@ -4664,9 +4264,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 24,
+                        "y": 32,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-active-pct"
@@ -4677,9 +4277,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 24,
+                        "y": 32,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "sess-failure"
@@ -4705,7 +4305,7 @@
                         "x": 0,
                         "y": 0,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-lsn"
@@ -4718,7 +4318,7 @@
                         "x": 12,
                         "y": 0,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-age-usage"
@@ -4729,9 +4329,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 6,
+                        "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-cluster-size"
@@ -4742,9 +4342,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 6,
+                        "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-wal-log-size"
@@ -4755,9 +4355,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 12,
+                        "y": 16,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-checkpoint-sched"
@@ -4768,9 +4368,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 12,
+                        "y": 16,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-checkpoint-time"
@@ -4781,9 +4381,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 18,
+                        "y": 24,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-bgwriter-flush"
@@ -4794,9 +4394,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 18,
+                        "y": 24,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-bgwriter-alloc"
@@ -4807,9 +4407,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 24,
+                        "y": 32,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-blocks-access"
@@ -4820,9 +4420,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 24,
+                        "y": 32,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-blocks-hit-ratio"
@@ -4833,9 +4433,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 30,
+                        "y": 40,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-blocks-read"
@@ -4846,9 +4446,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 30,
+                        "y": 40,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "persist-blocks-rw-time"
@@ -4874,7 +4474,7 @@
                         "x": 0,
                         "y": 0,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-size"
@@ -4887,7 +4487,7 @@
                         "x": 12,
                         "y": 0,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-size-delta"
@@ -4898,9 +4498,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 6,
+                        "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-tps"
@@ -4911,9 +4511,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 6,
+                        "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-session"
@@ -4924,9 +4524,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 12,
+                        "y": 16,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-blocks-hit"
@@ -4937,9 +4537,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 12,
+                        "y": 16,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-idle-in-tx"
@@ -4950,9 +4550,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 18,
+                        "y": 24,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-conn-usage"
@@ -4963,9 +4563,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 18,
+                        "y": 24,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-new-sessions"
@@ -4976,9 +4576,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 24,
+                        "y": 32,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-row-fetched"
@@ -4989,9 +4589,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 24,
+                        "y": 32,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "db-row-modified"
@@ -5017,7 +4617,7 @@
                         "x": 0,
                         "y": 0,
                         "width": 12,
-                        "height": 7,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "tq-table-scan"
@@ -5030,7 +4630,7 @@
                         "x": 12,
                         "y": 0,
                         "width": 12,
-                        "height": 7,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "tq-tuple-read"
@@ -5041,7 +4641,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 7,
+                        "y": 8,
                         "width": 12,
                         "height": 11,
                         "element": {
@@ -5054,7 +4654,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 7,
+                        "y": 8,
                         "width": 12,
                         "height": 11,
                         "element": {

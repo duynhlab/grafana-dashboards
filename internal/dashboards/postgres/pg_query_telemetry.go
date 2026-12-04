@@ -76,13 +76,17 @@ func PGQueryTelemetry() cog.Builder[dashboardv2.Dashboard] {
 
 	b = b.
 		Panel("intro", panels.Text("", queryTelemetryIntro)).
-		// Overview: range-wide figures, one row each.
-		Panel("statements-per-s", panels.StatValues("Statements/s", "reqps", neutralSteps, panels.ClickHouseTable("A", chqueries.StatementsPerSec))).
-		Panel("p50", panels.StatValues("p50 latency", "ms", latencySteps, panels.ClickHouseTable("A", chqueries.P50Ms))).
-		Panel("p95", panels.StatValues("p95 latency", "ms", latencySteps, panels.ClickHouseTable("A", chqueries.P95Ms))).
-		Panel("p99", panels.StatValues("p99 latency", "ms", latencySteps, panels.ClickHouseTable("A", chqueries.P99Ms))).
-		Panel("error-rate", panels.StatValues("Error rate", "percent", errorSteps, panels.ClickHouseTable("A", chqueries.ErrorPct))).
-		Panel("buffer-hit", panels.StatValues("Buffer hit ratio", "percent", hitSteps, panels.ClickHouseTable("A", chqueries.BufferHitPct))).
+		// Overview: range-wide figures, two groups of three.
+		Panel("throughput", panels.StatGroup("Throughput, errors and buffer hits",
+			panels.StatTile{Title: "Statements/s", Unit: "reqps", Steps: neutralSteps, Query: panels.ClickHouseTable("A", chqueries.StatementsPerSec)},
+			panels.StatTile{Title: "Error rate", Unit: "percent", Steps: errorSteps, Query: panels.ClickHouseTable("A", chqueries.ErrorPct)},
+			panels.StatTile{Title: "Buffer hit ratio", Unit: "percent", Steps: hitSteps, Query: panels.ClickHouseTable("A", chqueries.BufferHitPct)},
+		)).
+		Panel("latency", panels.StatGroup("Server-side latency",
+			panels.StatTile{Title: "p50 latency", Unit: "ms", Steps: latencySteps, Query: panels.ClickHouseTable("A", chqueries.P50Ms)},
+			panels.StatTile{Title: "p95 latency", Unit: "ms", Steps: latencySteps, Query: panels.ClickHouseTable("A", chqueries.P95Ms)},
+			panels.StatTile{Title: "p99 latency", Unit: "ms", Steps: latencySteps, Query: panels.ClickHouseTable("A", chqueries.P99Ms)},
+		)).
 		// Traffic & errors.
 		Panel("rate-by-operation", panels.Series("Statements/s by operation", "reqps", panels.ClickHouseSeries("A", chqueries.RateByOperation))).
 		Panel("rate-by-database", panels.Series("Statements/s by database", "reqps", panels.ClickHouseSeries("A", chqueries.RateByDatabase))).
@@ -187,22 +191,15 @@ func PGQueryTelemetry() cog.Builder[dashboardv2.Dashboard] {
 			)))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Overview — health at a glance",
-			panels.GridItem("intro", 0, 0, 24, 3),
-			panels.GridItem("statements-per-s", 0, 3, 4, 5),
-			panels.GridItem("p50", 4, 3, 4, 5),
-			panels.GridItem("p95", 8, 3, 4, 5),
-			panels.GridItem("p99", 12, 3, 4, 5),
-			panels.GridItem("error-rate", 16, 3, 4, 5),
-			panels.GridItem("buffer-hit", 20, 3, 4, 5),
-		),
-		panels.Row("Traffic & errors",
-			panels.GridItem("rate-by-operation", 0, 0, 12, 8),
-			panels.GridItem("rate-by-database", 12, 0, 12, 8),
-			panels.GridItem("errors-by-sqlstate", 0, 8, 12, 8),
-			panels.GridItem("rate-by-application", 12, 8, 12, 8),
-			panels.GridItem("warnings-by-sqlstate", 0, 16, 24, 7),
-		),
+		panels.Row("Overview — health at a glance", panels.Stack(
+			panels.Full(3, "intro"),
+			panels.Half(5, "throughput", "latency"),
+		)...),
+		panels.Row("Traffic & errors", panels.Stack(
+			panels.Half(8, "rate-by-operation", "rate-by-database"),
+			panels.Half(8, "errors-by-sqlstate", "rate-by-application"),
+			panels.Full(8, "warnings-by-sqlstate"),
+		)...),
 		panels.Row("Latency",
 			panels.GridItem("latency-percentiles", 0, 0, 12, 8),
 			panels.GridItem("p95-by-database", 12, 0, 12, 8),
@@ -223,11 +220,10 @@ func PGQueryTelemetry() cog.Builder[dashboardv2.Dashboard] {
 			panels.GridItem("statement-latency", 0, 0, 12, 9),
 			panels.GridItem("statement-errors", 12, 0, 12, 9),
 		),
-		panels.Row("Load attribution (1-minute rollup)",
-			panels.GridItem("load-by-app-role", 0, 0, 12, 9),
-			panels.GridItem("error-rate-by-db-role", 12, 0, 12, 9),
-			panels.GridItem("missing-application-name", 0, 9, 24, 7),
-		),
+		panels.Row("Load attribution (1-minute rollup)", panels.Stack(
+			panels.Half(9, "load-by-app-role", "error-rate-by-db-role"),
+			panels.Full(8, "missing-application-name"),
+		)...),
 		panels.Row("Errors",
 			panels.GridItem("recent-errors", 0, 0, 24, 10),
 		),

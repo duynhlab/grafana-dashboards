@@ -1184,242 +1184,7 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
-                kpi-active-conn:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: pg:ins:active_backends{ins="$ins"}
-                                                legendFormat: Active Conn
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 5.44583287e+08
-                        links: []
-                        title: Active Conn
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: none
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-age:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: pg:ins:age{ins="$ins"} / 2147483647
-                                                legendFormat: Age
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.802923075e+09
-                        links: []
-                        title: Age
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: percentunit
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-backend:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum by (cls) (pg_db_numbackends{cls="$cls"})
-                                                legendFormat: Backend
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.69110824e+09
-                        links: []
-                        title: Backend
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: none
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-blks-read:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(pg:db:blks_read_1m{ins="$ins"}) * 4096
-                                                legendFormat: Blks Read
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.966324551e+09
-                        links: []
-                        title: Blks Read
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: Bps
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-commit:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: pg:ins:xact_commit_rate1m{ins="$ins"}
-                                                legendFormat: Commit
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 4.5851925e+07
-                        links: []
-                        title: Commit
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: none
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-conn-pct:
+                kpi-capacity:
                     kind: Panel
                     spec:
                         data:
@@ -1439,40 +1204,32 @@ spec:
                                                 legendFormat: Conn%
                                             version: v0
                                         refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 6.19361068e+08
-                        links: []
-                        title: Conn%
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: percentunit
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-ixact-conn:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum by (cls) (pg_db_numbackends{cls="$cls"})
+                                                legendFormat: Backend
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: pg:ins:active_backends{ins="$ins"}
+                                                legendFormat: Active Conn
+                                            version: v0
+                                        refId: C
                                     - kind: PanelQuery
                                       spec:
                                         hidden: false
@@ -1485,41 +1242,7 @@ spec:
                                                 expr: max(pg:ins:ixact_backends{ins="$ins"})
                                                 legendFormat: iXact Conn
                                             version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 6.7622978e+08
-                        links: []
-                        title: iXact Conn
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: none
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-rollback:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
+                                        refId: D
                                     - kind: PanelQuery
                                       spec:
                                         hidden: false
@@ -1529,185 +1252,10 @@ spec:
                                             group: prometheus
                                             kind: DataQuery
                                             spec:
-                                                expr: pg:ins:xact_rollback_rate1m{ins="$ins"}
-                                                legendFormat: Rollback
+                                                expr: pg:ins:age{ins="$ins"} / 2147483647
+                                                legendFormat: Age
                                             version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 8.31990796e+08
-                        links: []
-                        title: Rollback
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: none
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-row-change:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: pg:ins:tup_modified_rate1m{ins="$ins"}
-                                                legendFormat: Row Change
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.670241863e+09
-                        links: []
-                        title: Row Change
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: rowsps
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-row-fetch:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: pg:ins:tup_fetched_rate1m{ins="$ins"}
-                                                legendFormat: Row Fetch
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.888761581e+09
-                        links: []
-                        title: Row Fetch
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: rowsps
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-rt:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: pg:ins:active_time_rate1m{ins="$ins"} / pg:ins:xact_total_rate1m{ins="$ins"}
-                                                legendFormat: RT
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.311010942e+09
-                        links: []
-                        title: RT
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: s
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                kpi-size:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
+                                        refId: E
                                     - kind: PanelQuery
                                       spec:
                                         hidden: false
@@ -1720,21 +1268,68 @@ spec:
                                                 expr: sum(pg_size_bytes{ins="$ins"})
                                                 legendFormat: Size
                                             version: v0
-                                        refId: A
+                                        refId: F
                                 queryOptions: {}
                                 transformations: []
                         description: ""
-                        id: 1.372007561e+09
+                        id: 4.03587612e+08
                         links: []
-                        title: Size
+                        title: Connections & capacity
                         vizConfig:
                             group: stat
                             kind: VizConfig
                             spec:
                                 fieldConfig:
-                                    defaults:
-                                        unit: decbytes
-                                    overrides: []
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Conn%
+                                            - id: unit
+                                              value: percentunit
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Backend
+                                            - id: unit
+                                              value: none
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: Active Conn
+                                            - id: unit
+                                              value: none
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: iXact Conn
+                                            - id: unit
+                                              value: none
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: E
+                                          properties:
+                                            - id: displayName
+                                              value: Age
+                                            - id: unit
+                                              value: percentunit
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: F
+                                          properties:
+                                            - id: displayName
+                                              value: Size
+                                            - id: unit
+                                              value: decbytes
                                 options:
                                     colorMode: value
                                     graphMode: area
@@ -1745,7 +1340,166 @@ spec:
                                         calcs:
                                             - lastNotNull
                                     showPercentChange: false
-                                    textMode: auto
+                                    textMode: value_and_name
+                                    wideLayout: true
+                            version: ""
+                kpi-workload:
+                    kind: Panel
+                    spec:
+                        data:
+                            kind: QueryGroup
+                            spec:
+                                queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: pg:ins:xact_commit_rate1m{ins="$ins"}
+                                                legendFormat: Commit
+                                            version: v0
+                                        refId: A
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: pg:ins:xact_rollback_rate1m{ins="$ins"}
+                                                legendFormat: Rollback
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: pg:ins:active_time_rate1m{ins="$ins"} / pg:ins:xact_total_rate1m{ins="$ins"}
+                                                legendFormat: RT
+                                            version: v0
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: pg:ins:tup_fetched_rate1m{ins="$ins"}
+                                                legendFormat: Row Fetch
+                                            version: v0
+                                        refId: D
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: pg:ins:tup_modified_rate1m{ins="$ins"}
+                                                legendFormat: Row Change
+                                            version: v0
+                                        refId: E
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(pg:db:blks_read_1m{ins="$ins"}) * 4096
+                                                legendFormat: Blks Read
+                                            version: v0
+                                        refId: F
+                                queryOptions: {}
+                                transformations: []
+                        description: ""
+                        id: 1.311464073e+09
+                        links: []
+                        title: Workload
+                        vizConfig:
+                            group: stat
+                            kind: VizConfig
+                            spec:
+                                fieldConfig:
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Commit
+                                            - id: unit
+                                              value: none
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Rollback
+                                            - id: unit
+                                              value: none
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: RT
+                                            - id: unit
+                                              value: s
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: Row Fetch
+                                            - id: unit
+                                              value: rowsps
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: E
+                                          properties:
+                                            - id: displayName
+                                              value: Row Change
+                                            - id: unit
+                                              value: rowsps
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: F
+                                          properties:
+                                            - id: displayName
+                                              value: Blks Read
+                                            - id: unit
+                                              value: Bps
+                                options:
+                                    colorMode: value
+                                    graphMode: area
+                                    justifyMode: auto
+                                    orientation: ""
+                                    percentChangeColorMode: standard
+                                    reduceOptions:
+                                        calcs:
+                                            - lastNotNull
+                                    showPercentChange: false
+                                    textMode: value_and_name
                                     wideLayout: true
                             version: ""
                 persist-age-usage:
@@ -3022,117 +2776,27 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: kpi-commit
+                                                name: kpi-workload
                                             height: 4
-                                            width: 2
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: kpi-rollback
+                                                name: kpi-capacity
                                             height: 4
-                                            width: 2
-                                            x: 2
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-rt
-                                            height: 4
-                                            width: 2
-                                            x: 4
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-conn-pct
-                                            height: 4
-                                            width: 2
-                                            x: 6
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-backend
-                                            height: 4
-                                            width: 2
-                                            x: 8
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-active-conn
-                                            height: 4
-                                            width: 2
-                                            x: 10
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-ixact-conn
-                                            height: 4
-                                            width: 2
+                                            width: 12
                                             x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: kpi-row-fetch
-                                            height: 4
-                                            width: 2
-                                            x: 14
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-row-change
-                                            height: 4
-                                            width: 2
-                                            x: 16
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-blks-read
-                                            height: 4
-                                            width: 2
-                                            x: 18
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-age
-                                            height: 4
-                                            width: 2
-                                            x: 20
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: kpi-size
-                                            height: 4
-                                            width: 2
-                                            x: 22
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
                                                 name: cluster-load
-                                            height: 6
-                                            width: 6
+                                            height: 8
+                                            width: 12
                                             x: 0
                                             "y": 4
                                         - kind: GridLayoutItem
@@ -3140,28 +2804,28 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: instance-load
-                                            height: 6
-                                            width: 9
-                                            x: 6
+                                            height: 8
+                                            width: 12
+                                            x: 12
                                             "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: alerts-count
-                                            height: 6
-                                            width: 3
-                                            x: 15
-                                            "y": 4
+                                            height: 8
+                                            width: 12
+                                            x: 0
+                                            "y": 12
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: alerts-list
-                                            height: 6
-                                            width: 6
-                                            x: 18
-                                            "y": 4
+                                            height: 8
+                                            width: 12
+                                            x: 12
+                                            "y": 12
                             title: Overview
                         - kind: RowsLayoutRow
                           spec:
@@ -3174,7 +2838,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: act-commits-rollbacks
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
                                             "y": 0
@@ -3183,7 +2847,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: act-txn-rt
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
                                             "y": 0
@@ -3192,46 +2856,46 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: act-tps
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 6
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: act-load
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 6
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: act-row-fetched
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 12
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: act-row-modified
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 12
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: act-locks-category
-                                            height: 6
+                                            height: 12
                                             width: 12
                                             x: 0
-                                            "y": 18
+                                            "y": 24
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -3240,16 +2904,16 @@ spec:
                                             height: 12
                                             width: 12
                                             x: 12
-                                            "y": 18
+                                            "y": 24
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: act-sage
-                                            height: 6
-                                            width: 12
+                                            height: 8
+                                            width: 24
                                             x: 0
-                                            "y": 24
+                                            "y": 36
                             title: Activity
                         - kind: RowsLayoutRow
                           spec:
@@ -3262,7 +2926,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-conn-usage
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
                                             "y": 0
@@ -3271,7 +2935,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-idle-in-tx
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
                                             "y": 0
@@ -3280,73 +2944,73 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-backends
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 6
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-new-sessions
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 6
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-backends-state
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 12
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-backends-type
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 12
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-max-conn-lifespan
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 18
+                                            "y": 24
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-backends-wait
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 18
+                                            "y": 24
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-active-pct
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 24
+                                            "y": 32
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: sess-failure
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 24
+                                            "y": 32
                             title: Session
                         - kind: RowsLayoutRow
                           spec:
@@ -3359,7 +3023,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-lsn
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
                                             "y": 0
@@ -3368,7 +3032,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-age-usage
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
                                             "y": 0
@@ -3377,91 +3041,91 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-cluster-size
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 6
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-wal-log-size
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 6
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-checkpoint-sched
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 12
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-checkpoint-time
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 12
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-bgwriter-flush
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 18
+                                            "y": 24
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-bgwriter-alloc
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 18
+                                            "y": 24
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-blocks-access
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 24
+                                            "y": 32
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-blocks-hit-ratio
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 24
+                                            "y": 32
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-blocks-read
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 30
+                                            "y": 40
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: persist-blocks-rw-time
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 30
+                                            "y": 40
                             title: Persist
                         - kind: RowsLayoutRow
                           spec:
@@ -3474,7 +3138,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-size
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
                                             "y": 0
@@ -3483,7 +3147,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-size-delta
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
                                             "y": 0
@@ -3492,73 +3156,73 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-tps
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 6
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-session
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 6
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-blocks-hit
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 12
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-idle-in-tx
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 12
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-conn-usage
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 18
+                                            "y": 24
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-new-sessions
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 18
+                                            "y": 24
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-row-fetched
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 24
+                                            "y": 32
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: db-row-modified
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 24
+                                            "y": 32
                             title: Database
                         - kind: RowsLayoutRow
                           spec:
@@ -3571,7 +3235,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: tq-table-scan
-                                            height: 7
+                                            height: 8
                                             width: 12
                                             x: 0
                                             "y": 0
@@ -3580,7 +3244,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: tq-tuple-read
-                                            height: 7
+                                            height: 8
                                             width: 12
                                             x: 12
                                             "y": 0
@@ -3592,7 +3256,7 @@ spec:
                                             height: 11
                                             width: 12
                                             x: 0
-                                            "y": 7
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -3601,7 +3265,7 @@ spec:
                                             height: 11
                                             width: 12
                                             x: 12
-                                            "y": 7
+                                            "y": 8
                             title: Table & Query
             links: []
             preload: false
