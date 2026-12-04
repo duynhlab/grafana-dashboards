@@ -19,7 +19,7 @@ const minHeight = 8
 // Invariants → Layout) on every registered dashboard: each grid row holds one
 // full-width panel (w 24) or two half-width panels (w 12) — never three or
 // more, stat tiles included — and every graph or table is at least
-// minHeight tall.
+// minHeight tall. Every timeseries also shows its legend.
 func TestDashboardLayoutRule(t *testing.T) {
 	for _, definition := range registry.Dashboards {
 		t.Run(definition.UID, func(t *testing.T) {
@@ -54,6 +54,11 @@ func TestDashboardLayoutRule(t *testing.T) {
 					kind := viz.Group
 					if kind == "" {
 						kind = viz.Kind
+					}
+					// Owner decision 2026-12-04: every graph shows its legend,
+					// so a line can be named without hovering it.
+					if kind == "timeseries" && !viz.Spec.Options.Legend.ShowLegend {
+						t.Errorf("%s/%s: timeseries hides its legend", title, s.Element.Name)
 					}
 					if !shortAllowed[kind] && s.Height < minHeight {
 						t.Errorf("%s/%s: %s height %d, want >= %d", title, s.Element.Name, kind, s.Height, minHeight)
@@ -99,6 +104,13 @@ type layoutDoc struct {
 			VizConfig struct {
 				Kind  string `json:"kind"`
 				Group string `json:"group"`
+				Spec  struct {
+					Options struct {
+						Legend struct {
+							ShowLegend bool `json:"showLegend"`
+						} `json:"legend"`
+					} `json:"options"`
+				} `json:"spec"`
 			} `json:"vizConfig"`
 		} `json:"spec"`
 	} `json:"elements"`
