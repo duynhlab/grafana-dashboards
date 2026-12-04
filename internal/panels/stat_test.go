@@ -34,6 +34,9 @@ func TestStatGroupOverridesEachTileByRefID(t *testing.T) {
 		`"id":"byFrameRefID","options":"B"`,
 		`"id":"unit","value":"reqps"`,
 		`"textMode":"value_and_name"`,
+		// The tiles sit side by side; an unset orientation stacks them and a
+		// short panel shows only the first (seen on Kind, 2026-12-04).
+		`"orientation":"vertical"`,
 	} {
 		if !strings.Contains(s, want) {
 			t.Errorf("viz config missing %s: %s", want, s)

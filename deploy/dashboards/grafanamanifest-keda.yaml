@@ -292,7 +292,7 @@ spec:
                                     colorMode: value
                                     graphMode: area
                                     justifyMode: auto
-                                    orientation: ""
+                                    orientation: vertical
                                     percentChangeColorMode: standard
                                     reduceOptions:
                                         calcs:

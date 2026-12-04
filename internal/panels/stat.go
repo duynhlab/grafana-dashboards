@@ -53,6 +53,7 @@ func StatGroup(title string, tiles ...StatTile) cog.Builder[dashboardv2.PanelKin
 	viz := stat.NewVisualizationV2Builder().
 		ColorMode(common.BigValueColorModeValue).
 		TextMode(common.BigValueTextModeValueAndName).
+		Orientation(common.VizOrientationVertical).
 		ReduceOptions(common.NewReduceDataOptionsBuilder().Calcs([]string{"lastNotNull"}))
 	data := dashboardv2.NewQueryGroupBuilder()
 	for i, tile := range tiles {

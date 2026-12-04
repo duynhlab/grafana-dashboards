@@ -294,7 +294,7 @@
                 ]
               },
               "percentChangeColorMode": "standard",
-              "orientation": ""
+              "orientation": "vertical"
             },
             "fieldConfig": {
               "defaults": {},
