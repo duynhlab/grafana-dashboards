@@ -74,6 +74,7 @@ go doc github.com/grafana/grafana-foundation-sdk/go/dashboardv2 DashboardBuilder
 | Need | Use |
 |---|---|
 | single-stat / gauge | `panels.Stat`, `panels.Gauge`, `panels.StatValue` (with thresholds) |
+| strip of stat tiles | `panels.StatGroup(title, panels.StatTile{Title, Unit, Steps, Query}...)`: one stat panel, one value per tile, per-tile unit and thresholds |
 | time series | `panels.SeriesExpr(title, unit, expr, legend)`, `panels.Series(title, unit, queries...)`, `panels.TimeSeriesExpr` |
 | threshold line | `panels.SeriesThresholdLine` with `panels.Thr`, `panels.Ptr` |
 | table | `panels.Table` + `panels.QueryTable`, `panels.Merge`, `panels.Organize`, `panels.SortBy` |
@@ -81,7 +82,7 @@ go doc github.com/grafana/grafana-foundation-sdk/go/dashboardv2 DashboardBuilder
 | template variable | `panels.QueryVar(name, label, definition)` |
 | ClickHouse SQL target | `panels.ClickHouseSeries(refID, sql)` (time bucket first column), `panels.ClickHouseTable(refID, sql)` (rows; a one-row table feeds a stat) — any panel helper that takes queries accepts them |
 | ClickHouse variable | `panels.ClickHouseQueryVar(name, label, sql)` (one column of values) |
-| layout | `panels.RowsLayout(panels.Row(title, panels.GridItem(id, x, y, w, h)...))` |
+| layout | `panels.RowsLayout(panels.Row(title, panels.Stack(panels.Full(h, id), panels.Half(h, left, right))...))`; `panels.GridItem(id, x, y, w, h)` for hand placement. Each grid row is one `w` 24 or two `w` 12 panels (`TestDashboardLayoutRule`) |
 | time / datasource | `standards.TimeSettings(from, to, refresh)`, `standards.PrometheusDatasource()`, `standards.ClickHouseDatasource()` (logical name `clickhouse`) |
 | alert | `alerts.Rule{...}` with `standards.Label*` and `standards.Annotation*` keys |
 
