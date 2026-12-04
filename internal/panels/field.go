@@ -23,11 +23,16 @@ func Thr(color string, value *float64) Threshold {
 
 // thresholds converts a slice of steps into an absolute ThresholdsConfig builder.
 func thresholds(steps []Threshold) cog.Builder[dashboardv2.ThresholdsConfig] {
+	return dashboardv2.NewThresholdsConfigBuilder().
+		Mode(dashboardv2.ThresholdsModeAbsolute).
+		Steps(thresholdsConfig(steps).Steps)
+}
+
+// thresholdsConfig is thresholds as a plain value, for a field override.
+func thresholdsConfig(steps []Threshold) dashboardv2.ThresholdsConfig {
 	out := make([]dashboardv2.Threshold, 0, len(steps))
 	for _, s := range steps {
 		out = append(out, dashboardv2.Threshold{Color: s.Color, Value: s.Value})
 	}
-	return dashboardv2.NewThresholdsConfigBuilder().
-		Mode(dashboardv2.ThresholdsModeAbsolute).
-		Steps(out)
+	return dashboardv2.ThresholdsConfig{Mode: dashboardv2.ThresholdsModeAbsolute, Steps: out}
 }
