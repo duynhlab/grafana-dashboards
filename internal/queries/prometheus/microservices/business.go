@@ -3,8 +3,8 @@ package microservices
 // PromQL for the "Microservices — Business KPIs" board (UID business-otel),
 // ported from the helm-charts grafana-dashboards chart. The metric model is the
 // per-service custom business instruments defined by RFC-0017 (payment_*,
-// order_*, auth_*, product_*, cart_*, shipment_*, user_*, reviews_*,
-// notification_*, checkout_*), plus two legacy OpenTelemetry DB-semconv
+// order_*, product_*, cart_*, shipment_*, user_*, reviews_*, notification_*,
+// checkout_*), plus two legacy OpenTelemetry DB-semconv
 // metrics emitted by the product service's cache client.
 //
 // Normalisation applied while porting: the source board carried a `rate` custom
@@ -68,32 +68,14 @@ const (
 	OrderPaymentActivity = `sum by (op,result) (rate(order_payment_activity_total[$__rate_interval]))`
 
 	// OrderSagaStockReservationOutcomes is the reserve-stock STEP OF THE SAGA,
-	// recorded by the order service on the SINGULAR metric
-	// order_stock_reservation_total. It is a different instrument from the
-	// product service's ProductStockReservationOutcomes below, even though both
-	// panels are titled "Stock reservation outcomes".
+	// recorded by the order service on order_stock_reservation_total. The
+	// stock authority's own outcomes (inventory_reservation_total) are on the
+	// inventory-overview board.
 	OrderSagaStockReservationOutcomes = `sum by (result) (rate(order_stock_reservation_total[$__rate_interval]))`
 
 	// OrderCompensationSteps shows which saga step compensated and whether the
 	// compensation itself succeeded.
 	OrderCompensationSteps = `sum by (step,result) (rate(order_saga_compensation_total[$__rate_interval]))`
-
-	// --- Auth -----------------------------------------------------------
-
-	// AuthRegistrations splits registrations into success / conflict / error.
-	AuthRegistrations = `sum by (result) (rate(auth_registrations_total[$__rate_interval]))`
-
-	// AuthRefreshRotations covers rotated / invalid / expired / reuse_detected.
-	// The reuse_detected series is the stolen-token replay signal.
-	AuthRefreshRotations = `sum by (result) (rate(auth_refresh_operations_total[$__rate_interval]))`
-
-	// AuthFamilyRevocations separates logout-driven from reuse-driven teardown
-	// of a refresh-token family.
-	AuthFamilyRevocations = `sum by (reason) (rate(auth_family_revocations_total[$__rate_interval]))`
-
-	// AuthPasswordHashLatencyP95 is the bcrypt cost inside auth latency:
-	// hash on register, compare on login.
-	AuthPasswordHashLatencyP95 = `histogram_quantile(0.95, sum by (le,op) (rate(auth_password_hash_duration_seconds_bucket[$__rate_interval])))`
 
 	// --- Product --------------------------------------------------------
 
@@ -105,12 +87,6 @@ const (
 
 	// ProductCacheGets splits cache reads into hit / miss / error.
 	ProductCacheGets = `sum by (result) (rate(product_cache_gets_total[$__rate_interval]))`
-
-	// ProductStockReservationOutcomes is the PRODUCT-side reservation result on
-	// the PLURAL metric product_stock_reservations_total. Do not confuse it with
-	// OrderSagaStockReservationOutcomes, which reads the singular
-	// order_stock_reservation_total from the order service.
-	ProductStockReservationOutcomes = `sum by (result) (rate(product_stock_reservations_total[$__rate_interval]))`
 
 	// ProductCachePoolConns reports the redisotel (go-redis) connection pool by
 	// state. db_client_connections_usage is a PRE-1.26 OpenTelemetry DB-semconv

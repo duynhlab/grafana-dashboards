@@ -41,7 +41,7 @@ The Databases folder mixes two exporter models. Do not assume one for the other.
 | spanmetrics connector | `spanmetrics_calls_total`, `spanmetrics_duration_milliseconds_bucket` | `service_name`, `span_kind`, `status_code` | `red-spanmetrics` |
 | RFC-0021 recording rules | `rfc0021:*`, `inventory:*` | varies per rule | `rfc0021-baseline`, `inventory-overview` |
 | OTel semconv (Go SDK) | `http_server_*`, `rpc_server_*`, `rpc_client_*`, `go_memory_*`, `go_goroutine_count`, `db_client_*`, `pgxpool_*` | `service_name`, `http_route`, `http_request_method`, `http_response_status_code`, `rpc_method`, `rpc_response_status_code`, `server_address` | `microservices-monitoring-001-otel` |
-| Per-service business instruments | `payment_*`, `order_*`, `auth_*`, `product_*`, `cart_*`, `shipment_*`, `user_*`, `reviews_*`, `notification_*`, `checkout_*` | `result`, `outcome`, `op`, `reason`, `step`, `kind`, `found`, `channel`, `mode` | `business-otel` |
+| Per-service business instruments | `payment_*`, `order_*`, `product_*`, `cart_*`, `shipment_*`, `user_*`, `reviews_*`, `notification_*`, `checkout_*` | `result`, `outcome`, `op`, `reason`, `step`, `kind`, `found`, `channel`, `mode` | `business-otel` |
 
 Shared CNPG template-variable definitions live in
 `internal/queries/prometheus/postgres/variables.go`. Reuse them for a new CNPG board.

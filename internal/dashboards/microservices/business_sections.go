@@ -7,7 +7,7 @@ import (
 	msqueries "github.com/duynhlab/grafana-dashboards/internal/queries/prometheus/microservices"
 )
 
-// The business-KPI board spans ten service domains; panel registration is split
+// The business-KPI board spans nine service domains; panel registration is split
 // by domain to keep each function readable. Every function registers its panels
 // on the shared builder and returns it for chaining. Layout is assembled in
 // business.go.
@@ -47,14 +47,6 @@ func businessOrders(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuild
 		Panel("order-compensation-steps", panels.SeriesExpr("Compensation steps", "reqps", msqueries.OrderCompensationSteps, "{{step}} · {{result}}"))
 }
 
-func businessAuth(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuilder {
-	return b.
-		Panel("auth-registrations", panels.SeriesExpr("Registrations by outcome", "reqps", msqueries.AuthRegistrations, "{{result}}")).
-		Panel("auth-refresh-rotations", panels.SeriesExpr("Refresh rotations by outcome", "reqps", msqueries.AuthRefreshRotations, "{{result}}")).
-		Panel("auth-family-revocations", panels.SeriesExpr("Token-family revocations by reason", "reqps", msqueries.AuthFamilyRevocations, "{{reason}}")).
-		Panel("auth-bcrypt-latency", panels.SeriesExpr("bcrypt latency p95", "s", msqueries.AuthPasswordHashLatencyP95, "{{op}}"))
-}
-
 func businessProduct(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuilder {
 	return b.
 		// Inverted thresholds: a LOW hit ratio is the bad state, so the base
@@ -65,7 +57,6 @@ func businessProduct(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuil
 			panels.Thr("green", panels.Ptr(0.8)),
 		}, msqueries.ProductCacheHitRatio, "Cache hit ratio")).
 		Panel("product-cache-gets", panels.SeriesExpr("Cache gets by result", "reqps", msqueries.ProductCacheGets, "{{result}}")).
-		Panel("product-stock-reservation", panels.SeriesExpr("Stock reservation outcomes", "reqps", msqueries.ProductStockReservationOutcomes, "{{result}}")).
 		Panel("product-cache-pool", panels.SeriesExpr("Cache pool usage (Valkey)", "short", msqueries.ProductCachePoolConns, "{{state}}")).
 		Panel("product-cache-use-time", panels.SeriesExpr("Cache conn use-time p95 (Valkey)", "ms", msqueries.ProductCacheConnUseTimeP95, "p95"))
 }

@@ -18,18 +18,21 @@ import (
 // $__rate_interval. The two empty text panels the source used as layout spacers
 // are dropped as well, and the rows are re-laid so the 24-column grid is filled.
 //
-// Only the first two rows (Payments, Orders / Saga) open expanded; the eight
+// Only the first two rows (Payments, Orders / Saga) open expanded; the seven
 // per-service rows below them are collapsed, matching the source.
+//
+// Auth and product-side stock panels were removed with their producers:
+// auth-service is retired for Keycloak (keycloak-identity board) and product
+// 1.7.0 dropped ReserveStock (inventory-overview board).
 func BusinessOTel() cog.Builder[dashboardv2.Dashboard] {
 	b := dashboardv2.NewDashboardBuilder("Microservices — Business KPIs").
-		Description("RFC-0017 business KPIs, one row per service domain, ported from the helm-charts grafana-dashboards chart.").
+		Description("RFC-0017 business KPIs, one row per service domain, ported from the helm-charts grafana-dashboards chart. Sign-in and token signals are on keycloak-identity; stock reservations on inventory-overview.").
 		Editable(true).
 		Tags([]string{"microservices", "business", "otel", "kpi", "generated", "foundation-sdk"}).
 		TimeSettings(standards.TimeSettings("now-30m", "now", "1m"))
 
 	b = businessPayments(b)
 	b = businessOrders(b)
-	b = businessAuth(b)
 	b = businessProduct(b)
 	b = businessCart(b)
 	b = businessShipping(b)
@@ -53,18 +56,10 @@ func BusinessOTel() cog.Builder[dashboardv2.Dashboard] {
 			panels.Half(8, "order-saga-outcomes", "order-compensation-steps"),
 			panels.Half(8, "order-payment-activity", "order-stock-reservation"),
 		)...),
-		panels.CollapsedRow("Auth",
-			panels.GridItem("auth-registrations", 0, 0, 12, 8),
-			panels.GridItem("auth-refresh-rotations", 12, 0, 12, 8),
-			panels.GridItem("auth-family-revocations", 0, 8, 12, 8),
-			panels.GridItem("auth-bcrypt-latency", 12, 8, 12, 8),
-		),
-		// The cache panels stay together; stock reservation takes the
-		// full-width line below them.
+		// The cache panels stay together: ratio and gets, then the pool.
 		panels.CollapsedRow("Product", panels.Stack(
 			panels.Half(8, "product-cache-hit-ratio", "product-cache-gets"),
 			panels.Half(8, "product-cache-pool", "product-cache-use-time"),
-			panels.Full(8, "product-stock-reservation"),
 		)...),
 		panels.CollapsedRow("Cart",
 			panels.GridItem("cart-items-added", 0, 0, 12, 8),
