@@ -7,7 +7,7 @@ A domain is a Grafana folder plus the Go packages that feed it. Folder title equ
 |---|---|---|---|
 | `Kubernetes` | `queries/prometheus/kubernetes`, `dashboards/kubernetes`, `alerts/kubernetes.go` | `kubernetes-cluster-overview`, `keda` | `kubernetes` |
 | `Databases` | `queries/prometheus/postgres`, `queries/clickhouse/postgres`, `dashboards/postgres`, `alerts/postgres.go` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pg-exporter-instance`, `pgdog`, `postgresql-query-telemetry` | `databases` |
-| `Observability` | `queries/prometheus/observability`, `dashboards/observability` | `temporal-worker`, `otel-collector-health` | none yet |
+| `Observability` | `queries/prometheus/observability`, `dashboards/observability` | `temporal-worker`, `temporal-worker-controller`, `otel-collector-health` | none yet |
 | `Microservices` | `queries/prometheus/microservices`, `dashboards/microservices` | `microservices-monitoring-001-otel`, `business-otel`, `red-spanmetrics`, `rfc0021-baseline`, `inventory-overview` | none yet |
 | `Platform` | `queries/prometheus/platform`, `dashboards/platform` | `cert-manager`, `keycloak-identity` | none yet |
 | `API Gateway` | `queries/prometheus/gateway`, `dashboards/gateway` | `eg-edge` | none yet |
@@ -32,6 +32,7 @@ The Databases folder mixes two exporter models. Do not assume one for the other.
 | kube-state-metrics + cAdvisor | `kube_*`, `container_*`, `kubelet_*` | `namespace`, `pod`, `node`, `persistentvolumeclaim` | `kubernetes-cluster-overview` |
 | Temporal SDK | `temporal_workflow_*_total`, `temporal_activity_*` | `namespace`, `service_name`, `task_queue`, `workflow_type`, `activity_type` | `temporal-worker` |
 | Temporal server | `service_requests`, `service_error_with_type`, `persistence_requests`, `persistence_error_with_type` | `job=~".*temporal.*"`, `service_name` | `temporal-worker` (Server row) |
+| Temporal Worker Controller | `controller_runtime_*`, `workqueue_*` (shared names: every operator emits them) | `job="temporal-worker-controller-metrics-service"`, `controller`/`name` | `temporal-worker-controller` |
 | KEDA | `keda_scaler_*`, `keda_scaled_object_errors_total`, plus kube-state-metrics HPA | `exported_namespace`, `scaledObject`, `scaler` | `keda` |
 | cert-manager | `certmanager_certificate_*`, `certmanager_controller_sync_*`, `workqueue_*` | `name`, `namespace`, `condition`, `controller` | `cert-manager` |
 | Keycloak on Quarkus | `http_server_requests_seconds_*`, `keycloak_user_events_total`, `agroal_*`, `jvm_*` | `uri`, `outcome`, `event`, `realm`, `client_id` | `keycloak-identity` |
