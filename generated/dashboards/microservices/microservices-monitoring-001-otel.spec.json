@@ -343,92 +343,6 @@
         }
       }
     },
-    "otel-apdex": {
-      "kind": "Panel",
-      "spec": {
-        "id": 705660148,
-        "title": "Apdex Score",
-        "description": "User satisfaction score (0-1). Satisfying: \u003c0.5s, Tolerating: 0.5-2s, Frustrated: \u003e2s. Formula: (satisfying + 0.5 * tolerating) / total requests. Handles zero traffic gracefully.",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "(sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", le=\"0.5\"}[$__rate_interval])) + 0.5 * (sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", le=\"2\"}[$__rate_interval])) - sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", le=\"0.5\"}[$__rate_interval])))) / (sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__rate_interval])) \u003e 0 or vector(1))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "values": false,
-                "calcs": [
-                  "lastNotNull"
-                ],
-                "fields": ""
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": "auto"
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "percentunit",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "red"
-                    },
-                    {
-                      "value": 0.5,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 0.7,
-                      "color": "green"
-                    }
-                  ]
-                },
-                "color": {
-                  "mode": "thresholds"
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
     "otel-db-errors": {
       "kind": "Panel",
       "spec": {
@@ -651,170 +565,6 @@
                   "lineWidth": 1,
                   "fillOpacity": 12,
                   "showPoints": "never"
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "otel-error-rate": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1558175093,
-        "title": "Error Rate % (5xx)",
-        "description": "Server-fault error ratio — matches the MicroserviceHighErrorRate alert and the availability SLO (both 5xx-only). Client 4xx are the service answering correctly; they stay visible in Error RPS (4xx/5xx), the status pie, and Client Errors (4xx).",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "(\n  sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\", http_response_status_code=~\"5..\"}[$__rate_interval]))\n  /\n  sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__rate_interval]))\n) * 100"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "values": false,
-                "calcs": [
-                  "lastNotNull"
-                ],
-                "fields": ""
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": "auto"
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "percent",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": 0,
-                      "color": "green"
-                    },
-                    {
-                      "value": 1,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 5,
-                      "color": "red"
-                    }
-                  ]
-                },
-                "color": {
-                  "mode": "thresholds"
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "otel-error-rps": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1641249906,
-        "title": "Error RPS (4xx/5xx)",
-        "description": "Failed requests per second (HTTP 4xx/5xx responses). Monitor this to detect issues quickly.",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\", http_response_status_code=~\"4..|5..\"}[$__rate_interval]))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "values": false,
-                "calcs": [
-                  "lastNotNull"
-                ],
-                "fields": ""
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": "auto"
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "reqps",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "red"
-                    }
-                  ]
-                },
-                "color": {
-                  "mode": "thresholds"
                 }
               },
               "overrides": []
@@ -2108,12 +1858,12 @@
         }
       }
     },
-    "otel-p50": {
+    "otel-latency": {
       "kind": "Panel",
       "spec": {
-        "id": 19108631,
-        "title": "50th Percentile Response Success",
-        "description": "Median response time. Represents typical user experience.",
+        "id": 2117508932,
+        "title": "Latency \u0026 Apdex",
+        "description": "Response-time percentiles of successful requests and the Apdex score built on them.\n\n99th Percentile Response Success: 99% of requests complete faster than this. Detects worst-case latency and outliers.\n\n95th Percentile Response Success: 95% of requests complete faster than this. Key metric for user experience.\n\n50th Percentile Response Success: Median response time. Represents typical user experience.\n\nApdex Score: User satisfaction score (0-1). Satisfying: \u003c0.5s, Tolerating: 0.5-2s, Frustrated: \u003e2s. Formula: (satisfying + 0.5 * tolerating) / total requests. Handles zero traffic gracefully.",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -2130,10 +1880,68 @@
                       "name": "prometheus"
                     },
                     "spec": {
-                      "expr": "histogram_quantile(0.5, sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", http_response_status_code=~\"2..\"}[$__rate_interval])) by (le))"
+                      "expr": "histogram_quantile(0.99, sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", http_response_status_code=~\"2..\"}[$__rate_interval])) by (le))",
+                      "range": true
                     }
                   },
                   "refId": "A",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", http_response_status_code=~\"2..\"}[$__rate_interval])) by (le))",
+                      "range": true
+                    }
+                  },
+                  "refId": "B",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "histogram_quantile(0.5, sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", http_response_status_code=~\"2..\"}[$__rate_interval])) by (le))",
+                      "range": true
+                    }
+                  },
+                  "refId": "C",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "(sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", le=\"0.5\"}[$__rate_interval])) + 0.5 * (sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", le=\"2\"}[$__rate_interval])) - sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", le=\"0.5\"}[$__rate_interval])))) / (sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__rate_interval])) \u003e 0 or vector(1))",
+                      "range": true
+                    }
+                  },
+                  "refId": "D",
                   "hidden": false
                 }
               }
@@ -2151,7 +1959,7 @@
               "graphMode": "area",
               "colorMode": "value",
               "justifyMode": "auto",
-              "textMode": "auto",
+              "textMode": "value_and_name",
               "wideLayout": true,
               "showPercentChange": false,
               "reduceOptions": {
@@ -2166,21 +1974,12 @@
             },
             "fieldConfig": {
               "defaults": {
-                "unit": "s",
                 "thresholds": {
                   "mode": "absolute",
                   "steps": [
                     {
                       "value": null,
                       "color": "green"
-                    },
-                    {
-                      "value": 0.2,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 0.3,
-                      "color": "red"
                     }
                   ]
                 },
@@ -2188,179 +1987,152 @@
                   "mode": "thresholds"
                 }
               },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "otel-p95": {
-      "kind": "Panel",
-      "spec": {
-        "id": 2080732708,
-        "title": "95th Percentile Response Success",
-        "description": "95% of requests complete faster than this. Key metric for user experience.",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", http_response_status_code=~\"2..\"}[$__rate_interval])) by (le))"
-                    }
+              "overrides": [
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "A"
                   },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "values": false,
-                "calcs": [
-                  "lastNotNull"
-                ],
-                "fields": ""
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": "auto"
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "s",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+                  "properties": [
                     {
-                      "value": null,
-                      "color": "green"
+                      "id": "displayName",
+                      "value": "99th Percentile Response Success"
                     },
                     {
-                      "value": 0.3,
-                      "color": "yellow"
+                      "id": "unit",
+                      "value": "s"
                     },
                     {
-                      "value": 0.5,
-                      "color": "red"
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 0.5,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 1,
+                            "color": "red"
+                          }
+                        ]
+                      }
                     }
                   ]
                 },
-                "color": {
-                  "mode": "thresholds"
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "otel-p99": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1879401280,
-        "title": "99th Percentile Response Success",
-        "description": "99% of requests complete faster than this. Detects worst-case latency and outliers.",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "histogram_quantile(0.99, sum(rate(http_server_request_duration_seconds_bucket{service_name=~\"$app\", http_response_status_code=~\"2..\"}[$__rate_interval])) by (le))"
-                    }
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "B"
                   },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "values": false,
-                "calcs": [
-                  "lastNotNull"
-                ],
-                "fields": ""
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": "auto"
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "s",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+                  "properties": [
                     {
-                      "value": null,
-                      "color": "green"
+                      "id": "displayName",
+                      "value": "95th Percentile Response Success"
                     },
                     {
-                      "value": 0.5,
-                      "color": "yellow"
+                      "id": "unit",
+                      "value": "s"
                     },
                     {
-                      "value": 1,
-                      "color": "red"
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 0.3,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 0.5,
+                            "color": "red"
+                          }
+                        ]
+                      }
                     }
                   ]
                 },
-                "color": {
-                  "mode": "thresholds"
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "C"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "50th Percentile Response Success"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "s"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 0.2,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 0.3,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "D"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Apdex Score"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percentunit"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "red"
+                          },
+                          {
+                            "value": 0.5,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 0.7,
+                            "color": "green"
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 }
-              },
-              "overrides": []
+              ]
             }
           }
         }
@@ -3489,12 +3261,12 @@
         }
       }
     },
-    "otel-success-rate": {
+    "otel-traffic": {
       "kind": "Panel",
       "spec": {
-        "id": 1364395806,
-        "title": "Success Rate % (non-5xx)",
-        "description": "Complement of Error Rate % (5xx): every request the service handled correctly, including 3xx/4xx responses to client mistakes. Success + Error = 100%.",
+        "id": 247316187,
+        "title": "Traffic \u0026 Errors",
+        "description": "Request rates, success and error ratios, and the request count over the selected range.\n\nTotal RPS (All Requests): Total requests per second including all HTTP status codes (2xx, 4xx, 5xx). Use this to monitor overall traffic volume.\n\nSuccess RPS (2xx): Successful requests per second (HTTP 2xx responses). This represents productive traffic.\n\nError RPS (4xx/5xx): Failed requests per second (HTTP 4xx/5xx responses). Monitor this to detect issues quickly.\n\nSuccess Rate % (non-5xx): Complement of Error Rate % (5xx): every request the service handled correctly, including 3xx/4xx responses to client mistakes. Success + Error = 100%.\n\nError Rate % (5xx): Server-fault error ratio — matches the MicroserviceHighErrorRate alert and the availability SLO (both 5xx-only). Client 4xx are the service answering correctly; they stay visible in Error RPS (4xx/5xx), the status pie, and Client Errors (4xx).\n\nTotal Request: Total requests in selected time range. Correlate with traffic spikes or incidents.",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -3511,10 +3283,106 @@
                       "name": "prometheus"
                     },
                     "spec": {
-                      "expr": "(\n  sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\", http_response_status_code!~\"5..\"}[$__rate_interval]))\n  /\n  sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__rate_interval]))\n) * 100"
+                      "expr": "sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__rate_interval]))",
+                      "range": true
                     }
                   },
                   "refId": "A",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\", http_response_status_code=~\"2..\"}[$__rate_interval]))",
+                      "range": true
+                    }
+                  },
+                  "refId": "B",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\", http_response_status_code=~\"4..|5..\"}[$__rate_interval]))",
+                      "range": true
+                    }
+                  },
+                  "refId": "C",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "(\n  sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\", http_response_status_code!~\"5..\"}[$__rate_interval]))\n  /\n  sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__rate_interval]))\n) * 100",
+                      "range": true
+                    }
+                  },
+                  "refId": "D",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "(\n  sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\", http_response_status_code=~\"5..\"}[$__rate_interval]))\n  /\n  sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__rate_interval]))\n) * 100",
+                      "range": true
+                    }
+                  },
+                  "refId": "E",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "sum(increase(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__range]))",
+                      "range": true
+                    }
+                  },
+                  "refId": "F",
                   "hidden": false
                 }
               }
@@ -3532,7 +3400,7 @@
               "graphMode": "area",
               "colorMode": "value",
               "justifyMode": "auto",
-              "textMode": "auto",
+              "textMode": "value_and_name",
               "wideLayout": true,
               "showPercentChange": false,
               "reduceOptions": {
@@ -3547,20 +3415,11 @@
             },
             "fieldConfig": {
               "defaults": {
-                "unit": "percent",
                 "thresholds": {
                   "mode": "absolute",
                   "steps": [
                     {
-                      "value": 0,
-                      "color": "red"
-                    },
-                    {
-                      "value": 95,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 99,
+                      "value": null,
                       "color": "green"
                     }
                   ]
@@ -3569,241 +3428,192 @@
                   "mode": "thresholds"
                 }
               },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "otel-success-rps": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1816561495,
-        "title": "Success RPS (2xx)",
-        "description": "Successful requests per second (HTTP 2xx responses). This represents productive traffic.",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\", http_response_status_code=~\"2..\"}[$__rate_interval]))"
-                    }
+              "overrides": [
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "A"
                   },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "values": false,
-                "calcs": [
-                  "lastNotNull"
-                ],
-                "fields": ""
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": "auto"
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "reqps",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+                  "properties": [
                     {
-                      "value": null,
-                      "color": "green"
+                      "id": "displayName",
+                      "value": "Total RPS (All Requests)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "reqps"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "blue"
+                          }
+                        ]
+                      }
                     }
                   ]
                 },
-                "color": {
-                  "mode": "thresholds"
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "otel-total-requests": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1919668513,
-        "title": "Total Request",
-        "description": "Total requests in selected time range. Correlate with traffic spikes or incidents.",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "sum(increase(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__range]))"
-                    }
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "B"
                   },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "values": false,
-                "calcs": [
-                  "lastNotNull"
-                ],
-                "fields": ""
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": "auto"
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "short",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+                  "properties": [
                     {
-                      "value": null,
-                      "color": "blue"
+                      "id": "displayName",
+                      "value": "Success RPS (2xx)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "reqps"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          }
+                        ]
+                      }
                     }
                   ]
                 },
-                "color": {
-                  "mode": "thresholds"
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "otel-total-rps": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1801498186,
-        "title": "Total RPS (All Requests)",
-        "description": "Total requests per second including all HTTP status codes (2xx, 4xx, 5xx). Use this to monitor overall traffic volume.",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "sum(rate(http_server_request_duration_seconds_count{service_name=~\"$app\"}[$__rate_interval]))"
-                    }
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "C"
                   },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "values": false,
-                "calcs": [
-                  "lastNotNull"
-                ],
-                "fields": ""
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": "auto"
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "reqps",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+                  "properties": [
                     {
-                      "value": null,
-                      "color": "blue"
+                      "id": "displayName",
+                      "value": "Error RPS (4xx/5xx)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "reqps"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "red"
+                          }
+                        ]
+                      }
                     }
                   ]
                 },
-                "color": {
-                  "mode": "thresholds"
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "D"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Success Rate % (non-5xx)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percent"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": 0,
+                            "color": "red"
+                          },
+                          {
+                            "value": 95,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 99,
+                            "color": "green"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "E"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Error Rate % (5xx)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percent"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": 0,
+                            "color": "green"
+                          },
+                          {
+                            "value": 1,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 5,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "F"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Total Request"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "short"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "blue"
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 }
-              },
-              "overrides": []
+              ]
             }
           }
         }
@@ -3827,63 +3637,11 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 5,
-                      "height": 4,
+                      "width": 24,
+                      "height": 5,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "otel-p99"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 5,
-                      "y": 0,
-                      "width": 5,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "otel-p95"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 10,
-                      "y": 0,
-                      "width": 5,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "otel-p50"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 15,
-                      "y": 0,
-                      "width": 5,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "otel-total-rps"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 20,
-                      "y": 0,
-                      "width": 4,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "otel-success-rps"
+                        "name": "otel-latency"
                       }
                     }
                   },
@@ -3891,64 +3649,12 @@
                     "kind": "GridLayoutItem",
                     "spec": {
                       "x": 0,
-                      "y": 4,
-                      "width": 5,
-                      "height": 4,
+                      "y": 5,
+                      "width": 24,
+                      "height": 5,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "otel-error-rps"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 5,
-                      "y": 4,
-                      "width": 5,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "otel-success-rate"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 10,
-                      "y": 4,
-                      "width": 5,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "otel-error-rate"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 15,
-                      "y": 4,
-                      "width": 5,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "otel-apdex"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 20,
-                      "y": 4,
-                      "width": 4,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "otel-total-requests"
+                        "name": "otel-traffic"
                       }
                     }
                   },
@@ -3956,7 +3662,7 @@
                     "kind": "GridLayoutItem",
                     "spec": {
                       "x": 0,
-                      "y": 8,
+                      "y": 10,
                       "width": 24,
                       "height": 15,
                       "element": {

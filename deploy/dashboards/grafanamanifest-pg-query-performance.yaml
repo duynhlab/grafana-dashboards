@@ -24,107 +24,6 @@ spec:
             description: 'CloudNativePG pg_stat_statements: throughput, latency, cache efficiency, block I/O and top statements. Complements pg-io-waits and pg-maintenance. Tested on PostgreSQL 18.'
             editable: true
             elements:
-                cache-hit:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(rate(cnpg_pg_stat_statements_shared_blks_hit{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m])) / clamp_min(sum(rate(cnpg_pg_stat_statements_shared_blks_hit{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m])) + sum(rate(cnpg_pg_stat_statements_shared_blks_read{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m])), 1)
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 6.68101533e+08
-                        links: []
-                        title: Cache hit ratio
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: red
-                                                  value: null
-                                                - color: yellow
-                                                  value: 0.9
-                                                - color: green
-                                                  value: 0.99
-                                        unit: percentunit
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                calls:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(rate(cnpg_pg_stat_statements_calls{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m]))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 5.23510574e+08
-                        links: []
-                        title: Calls / sec
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        unit: ops
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
                 io-time:
                     kind: Panel
                     spec:
@@ -179,18 +78,30 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
                             version: ""
-                mean-latency:
+                overview:
                     kind: Panel
                     spec:
                         data:
                             kind: QueryGroup
                             spec:
                                 queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(rate(cnpg_pg_stat_statements_calls{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m]))
+                                            version: v0
+                                        refId: A
                                     - kind: PanelQuery
                                       spec:
                                         hidden: false
@@ -202,50 +113,7 @@ spec:
                                             spec:
                                                 expr: sum(rate(cnpg_pg_stat_statements_time_milliseconds{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m])) / clamp_min(sum(rate(cnpg_pg_stat_statements_calls{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m])), 1)
                                             version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 2.065094163e+09
-                        links: []
-                        title: Mean latency / call
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 50
-                                                - color: red
-                                                  value: 200
-                                        unit: ms
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                rows:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
+                                        refId: B
                                     - kind: PanelQuery
                                       spec:
                                         hidden: false
@@ -257,32 +125,95 @@ spec:
                                             spec:
                                                 expr: sum(rate(cnpg_pg_stat_statements_rows{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m]))
                                             version: v0
-                                        refId: A
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(rate(cnpg_pg_stat_statements_shared_blks_hit{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m])) / clamp_min(sum(rate(cnpg_pg_stat_statements_shared_blks_hit{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m])) + sum(rate(cnpg_pg_stat_statements_shared_blks_read{cnpg_io_cluster=~"$cluster", datname=~"$datname"}[5m])), 1)
+                                            version: v0
+                                        refId: D
                                 queryOptions: {}
                                 transformations: []
                         description: ""
-                        id: 7.08293528e+08
+                        id: 1.652353434e+09
                         links: []
-                        title: Rows / sec
+                        title: Statement overview
                         vizConfig:
                             group: stat
                             kind: VizConfig
                             spec:
                                 fieldConfig:
-                                    defaults:
-                                        unit: ops
-                                    overrides: []
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Calls / sec
+                                            - id: unit
+                                              value: ops
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Mean latency / call
+                                            - id: unit
+                                              value: ms
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 50
+                                                    - color: red
+                                                      value: 200
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: Rows / sec
+                                            - id: unit
+                                              value: ops
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: Cache hit ratio
+                                            - id: unit
+                                              value: percentunit
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: red
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 0.9
+                                                    - color: green
+                                                      value: 0.99
                                 options:
                                     colorMode: value
                                     graphMode: area
                                     justifyMode: auto
-                                    orientation: ""
+                                    orientation: vertical
                                     percentChangeColorMode: standard
                                     reduceOptions:
                                         calcs:
                                             - lastNotNull
                                     showPercentChange: false
-                                    textMode: auto
+                                    textMode: value_and_name
                                     wideLayout: true
                             version: ""
                 shared-blocks:
@@ -339,7 +270,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -535,7 +466,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -580,7 +511,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -625,7 +556,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -670,7 +601,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -715,7 +646,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -760,7 +691,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -805,7 +736,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -824,37 +755,10 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: calls
+                                                name: overview
                                             height: 6
-                                            width: 6
+                                            width: 24
                                             x: 0
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: mean-latency
-                                            height: 6
-                                            width: 6
-                                            x: 6
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: rows
-                                            height: 6
-                                            width: 6
-                                            x: 12
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: cache-hit
-                                            height: 6
-                                            width: 6
-                                            x: 18
                                             "y": 0
                             title: Overview
                         - kind: RowsLayoutRow
@@ -971,7 +875,7 @@ spec:
                                                 kind: ElementReference
                                                 name: top-rows-per-call
                                             height: 8
-                                            width: 12
+                                            width: 24
                                             x: 0
                                             "y": 8
                             title: Block I/O time & row efficiency

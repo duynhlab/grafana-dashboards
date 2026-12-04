@@ -12,9 +12,11 @@ import (
 // MicroservicesOTel builds the OpenTelemetry microservices board
 // (UID microservices-monitoring-001-otel).
 //
-// It is a 1:1 port of the helm-charts JSON: all 40 panels in the source order,
-// the same seven rows and the same panel sizes, titles, descriptions, units,
-// thresholds and legends. Only the plumbing differs: the logical prometheus
+// It is a port of the helm-charts JSON: the same seven rows, panels in the
+// source order with the same titles, descriptions, units, thresholds and
+// legends. The source's ten overview tiles are folded into two stat panels
+// (latency, traffic) so every grid line holds one or two panels; each tile
+// keeps its title, unit, thresholds and description. Only the plumbing differs: the logical prometheus
 // datasource replaces the DS_PROMETHEUS picker, $__rate_interval replaces the
 // custom $rate window, and the unused namespace variable is dropped, so app is
 // the single template variable. Row titles drop the source's leading emoji.
@@ -39,19 +41,11 @@ func MicroservicesOTel() cog.Builder[dashboardv2.Dashboard] {
 	b = otelDatabase(b)
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Overview & Key Metrics",
-			panels.GridItem("otel-p99", 0, 0, 5, 4),
-			panels.GridItem("otel-p95", 5, 0, 5, 4),
-			panels.GridItem("otel-p50", 10, 0, 5, 4),
-			panels.GridItem("otel-total-rps", 15, 0, 5, 4),
-			panels.GridItem("otel-success-rps", 20, 0, 4, 4),
-			panels.GridItem("otel-error-rps", 0, 4, 5, 4),
-			panels.GridItem("otel-success-rate", 5, 4, 5, 4),
-			panels.GridItem("otel-error-rate", 10, 4, 5, 4),
-			panels.GridItem("otel-apdex", 15, 4, 5, 4),
-			panels.GridItem("otel-total-requests", 20, 4, 4, 4),
-			panels.GridItem("otel-running-versions", 0, 8, 24, 15),
-		),
+		panels.Row("Overview & Key Metrics", panels.Stack(
+			panels.Full(5, "otel-latency"),
+			panels.Full(5, "otel-traffic"),
+			panels.Full(15, "otel-running-versions"),
+		)...),
 		panels.Row("Traffic & Requests",
 			panels.GridItem("otel-status-pie", 0, 0, 12, 9),
 			panels.GridItem("otel-route-pie", 12, 0, 12, 9),

@@ -32,11 +32,12 @@ make e2e-kind    # Kind + Grafana Operator smoke test, needs Docker
 - Reuse `internal/panels`, `internal/standards`, and existing query constants before
   adding abstractions.
 - `make validate` must pass before a change is reported as done. Report its output.
-- Layout: each row holds one full-width panel (`w` 24) or two half-width panels
-  (`w` 12) — never three or more small panels, stat tiles included. This binds new
-  boards and any board whose layout a change touches; 18 existing boards still
-  have narrower panels and move over when edited. A new board's test asserts no
-  grid item is narrower than 12.
+- Layout: each grid row holds one full-width panel (`w` 24) or two half-width
+  panels (`w` 12) — never three or more small panels, stat tiles included. Fold a
+  strip of related stat tiles into one `panels.StatGroup` and place rows with
+  `panels.Stack`. Graphs and tables are at least 8 high; stat, gauge and text
+  panels may be shorter. `TestDashboardLayoutRule` in
+  `test/dashboards/layout_test.go` enforces this on every registered board.
 
 ## Docs
 

@@ -20,8 +20,8 @@ func TestKubernetesClusterOverview(t *testing.T) {
 		t.Fatalf("unexpected title: %s", dash.Title)
 	}
 
-	if len(dash.Elements) != 24 {
-		t.Fatalf("expected 24 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 18 {
+		t.Fatalf("expected 18 panels, got %d", len(dash.Elements))
 	}
 
 	if len(dash.Variables) != 1 {
@@ -49,6 +49,7 @@ func TestKubernetesClusterOverview(t *testing.T) {
 		"kube_pod_status_phase",
 		"kubelet_volume_stats_available_bytes",
 		"kube_node_status_condition",
+		"kube_deployment_spec_replicas != kube_deployment_status_replicas_ready",
 		"container_network_receive_packets_dropped_total",
 	} {
 		if !strings.Contains(s, needle) {

@@ -34,28 +34,30 @@ func KeycloakIdentity() cog.Builder[dashboardv2.Dashboard] {
 
 	b = b.
 		Panel("readme", panels.Text("README — how to read this dashboard", keycloakReadme)).
-		Panel("logins-per-min", panels.StatValue("Successful logins / min", "opm", []panels.Threshold{
-			panels.Thr("green", nil),
-		}, platformqueries.KeycloakSuccessfulLoginsPerMin, "logins/min")).
-		Panel("auth-failure-ratio", panels.StatValue("Auth failure ratio", "percentunit", []panels.Threshold{
-			panels.Thr("green", nil),
-			panels.Thr("yellow", panels.Ptr(0.05)),
-			panels.Thr("red", panels.Ptr(0.2)),
-		}, platformqueries.KeycloakAuthFailureRatio, "failure ratio")).
-		Panel("auth-p95", panels.StatValue("Auth p95 latency", "s", []panels.Threshold{
-			panels.Thr("green", nil),
-			panels.Thr("yellow", panels.Ptr(0.25)),
-			panels.Thr("red", panels.Ptr(1)),
-		}, platformqueries.KeycloakAuthP95Latency, "p95")).
-		Panel("slo-compliance", panels.StatValue("SLO compliance (< 250 ms)", "percentunit", []panels.Threshold{
-			panels.Thr("red", nil),
-			panels.Thr("yellow", panels.Ptr(0.95)),
-			panels.Thr("green", panels.Ptr(0.99)),
-		}, platformqueries.KeycloakSLOCompliance, "compliance")).
-		Panel("scrape-up", panels.StatValue("Keycloak scrape up", "short", []panels.Threshold{
-			panels.Thr("red", nil),
-			panels.Thr("green", panels.Ptr(1)),
-		}, platformqueries.KeycloakScrapeUp, "up")).
+		Panel("auth-health", panels.StatGroup("Keycloak auth health",
+			panels.StatTile{Title: "Successful logins / min", Unit: "opm", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+			}, Query: panels.PromQuery(platformqueries.KeycloakSuccessfulLoginsPerMin, "logins/min")},
+			panels.StatTile{Title: "Auth failure ratio", Unit: "percentunit", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+				panels.Thr("yellow", panels.Ptr(0.05)),
+				panels.Thr("red", panels.Ptr(0.2)),
+			}, Query: panels.PromQuery(platformqueries.KeycloakAuthFailureRatio, "failure ratio")},
+			panels.StatTile{Title: "Auth p95 latency", Unit: "s", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+				panels.Thr("yellow", panels.Ptr(0.25)),
+				panels.Thr("red", panels.Ptr(1)),
+			}, Query: panels.PromQuery(platformqueries.KeycloakAuthP95Latency, "p95")},
+			panels.StatTile{Title: "SLO compliance (< 250 ms)", Unit: "percentunit", Steps: []panels.Threshold{
+				panels.Thr("red", nil),
+				panels.Thr("yellow", panels.Ptr(0.95)),
+				panels.Thr("green", panels.Ptr(0.99)),
+			}, Query: panels.PromQuery(platformqueries.KeycloakSLOCompliance, "compliance")},
+			panels.StatTile{Title: "Keycloak scrape up", Unit: "short", Steps: []panels.Threshold{
+				panels.Thr("red", nil),
+				panels.Thr("green", panels.Ptr(1)),
+			}, Query: panels.PromQuery(platformqueries.KeycloakScrapeUp, "up")},
+		)).
 		Panel("realm-latency", panels.Series("Realm endpoints — latency quantiles", "s",
 			panels.PromQuery(platformqueries.KeycloakRealmLatencyP50, "p50"),
 			panels.Query("B", platformqueries.KeycloakRealmLatencyP95, "p95"),
@@ -103,31 +105,24 @@ func KeycloakIdentity() cog.Builder[dashboardv2.Dashboard] {
 		}, platformqueries.KeycloakProcessUptime, "uptime"))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Overview",
-			panels.GridItem("readme", 0, 0, 24, 6),
-			panels.GridItem("logins-per-min", 0, 6, 5, 5),
-			panels.GridItem("auth-failure-ratio", 5, 6, 5, 5),
-			panels.GridItem("auth-p95", 10, 6, 5, 5),
-			panels.GridItem("slo-compliance", 15, 6, 5, 5),
-			panels.GridItem("scrape-up", 20, 6, 4, 5),
-		),
-		panels.Row("Latency",
-			panels.GridItem("realm-latency", 0, 0, 9, 8),
-			panels.GridItem("token-latency", 9, 0, 9, 8),
-			panels.GridItem("slowest-endpoints", 18, 0, 6, 8),
-		),
+		panels.Row("Overview", panels.Stack(
+			panels.Full(6, "readme"),
+			panels.Full(5, "auth-health"),
+		)...),
+		panels.Row("Latency", panels.Stack(
+			panels.Half(8, "realm-latency", "token-latency"),
+			panels.Full(8, "slowest-endpoints"),
+		)...),
 		panels.Row("Auth events",
 			panels.GridItem("events-by-type", 0, 0, 12, 8),
 			panels.GridItem("failed-events", 12, 0, 12, 8),
 			panels.GridItem("events-by-realm-client", 0, 8, 12, 8),
 			panels.GridItem("token-grants", 12, 8, 12, 8),
 		),
-		panels.Row("Infrastructure",
-			panels.GridItem("agroal-pool", 0, 0, 8, 8),
-			panels.GridItem("jvm-heap", 8, 0, 8, 8),
-			panels.GridItem("gc-pause", 16, 0, 8, 8),
-			panels.GridItem("password-hash", 0, 8, 16, 7),
-			panels.GridItem("uptime", 16, 8, 8, 7),
-		),
+		panels.Row("Infrastructure", panels.Stack(
+			panels.Half(8, "agroal-pool", "jvm-heap"),
+			panels.Full(8, "gc-pause"),
+			panels.Half(8, "password-hash", "uptime"),
+		)...),
 	))
 }

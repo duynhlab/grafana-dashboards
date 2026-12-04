@@ -14,18 +14,24 @@ import (
 
 func exporterOverviewPanels(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuilder {
 	return b.
-		Panel("kpi-commit", panels.StatValue("Commit", "none", nil, pgqueries.InsCommitRate, "Commit")).
-		Panel("kpi-rollback", panels.StatValue("Rollback", "none", nil, pgqueries.InsRollbackKPI, "Rollback")).
-		Panel("kpi-rt", panels.StatValue("RT", "s", nil, pgqueries.InsRT, "RT")).
-		Panel("kpi-conn-pct", panels.StatValue("Conn%", "percentunit", nil, pgqueries.InsConnPct, "Conn%")).
-		Panel("kpi-backend", panels.StatValue("Backend", "none", nil, pgqueries.InsBackend, "Backend")).
-		Panel("kpi-active-conn", panels.StatValue("Active Conn", "none", nil, pgqueries.InsActiveConn, "Active Conn")).
-		Panel("kpi-ixact-conn", panels.StatValue("iXact Conn", "none", nil, pgqueries.InsIxactConn, "iXact Conn")).
-		Panel("kpi-row-fetch", panels.StatValue("Row Fetch", "rowsps", nil, pgqueries.InsRowFetch, "Row Fetch")).
-		Panel("kpi-row-change", panels.StatValue("Row Change", "rowsps", nil, pgqueries.InsRowChange, "Row Change")).
-		Panel("kpi-blks-read", panels.StatValue("Blks Read", "Bps", nil, pgqueries.InsBlksRead, "Blks Read")).
-		Panel("kpi-age", panels.StatValue("Age", "percentunit", nil, pgqueries.InsAgePct, "Age")).
-		Panel("kpi-size", panels.StatValue("Size", "decbytes", nil, pgqueries.InsSize, "Size")).
+		// The Pigsty KPI strip of twelve tiles, folded into two groups of six:
+		// what the instance is doing, and how close it is to its limits.
+		Panel("kpi-workload", panels.StatGroup("Workload",
+			panels.StatTile{Title: "Commit", Unit: "none", Query: panels.PromQuery(pgqueries.InsCommitRate, "Commit")},
+			panels.StatTile{Title: "Rollback", Unit: "none", Query: panels.PromQuery(pgqueries.InsRollbackKPI, "Rollback")},
+			panels.StatTile{Title: "RT", Unit: "s", Query: panels.PromQuery(pgqueries.InsRT, "RT")},
+			panels.StatTile{Title: "Row Fetch", Unit: "rowsps", Query: panels.PromQuery(pgqueries.InsRowFetch, "Row Fetch")},
+			panels.StatTile{Title: "Row Change", Unit: "rowsps", Query: panels.PromQuery(pgqueries.InsRowChange, "Row Change")},
+			panels.StatTile{Title: "Blks Read", Unit: "Bps", Query: panels.PromQuery(pgqueries.InsBlksRead, "Blks Read")},
+		)).
+		Panel("kpi-capacity", panels.StatGroup("Connections & capacity",
+			panels.StatTile{Title: "Conn%", Unit: "percentunit", Query: panels.PromQuery(pgqueries.InsConnPct, "Conn%")},
+			panels.StatTile{Title: "Backend", Unit: "none", Query: panels.PromQuery(pgqueries.InsBackend, "Backend")},
+			panels.StatTile{Title: "Active Conn", Unit: "none", Query: panels.PromQuery(pgqueries.InsActiveConn, "Active Conn")},
+			panels.StatTile{Title: "iXact Conn", Unit: "none", Query: panels.PromQuery(pgqueries.InsIxactConn, "iXact Conn")},
+			panels.StatTile{Title: "Age", Unit: "percentunit", Query: panels.PromQuery(pgqueries.InsAgePct, "Age")},
+			panels.StatTile{Title: "Size", Unit: "decbytes", Query: panels.PromQuery(pgqueries.InsSize, "Size")},
+		)).
 		Panel("cluster-load", panels.SeriesExpr("Cluster Load", "short", pgqueries.ClusterLoad, "Load")).
 		Panel("instance-load", panels.SeriesExpr("Instance Load", "short", pgqueries.InstanceDBLoad, "{{datname}}")).
 		Panel("alerts-count", panels.StatValue("Firing Alerts", "none", nil, pgqueries.FiringAlertsCount, "Alert")).

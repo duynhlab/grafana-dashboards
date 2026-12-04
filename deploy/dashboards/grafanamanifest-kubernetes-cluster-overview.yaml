@@ -24,6 +24,115 @@ spec:
             description: Kubernetes cluster overview using the USE method. Covers node/pod counts, workload health, resource utilization, and persistent volume storage.
             editable: true
             elements:
+                cluster-summary:
+                    kind: Panel
+                    spec:
+                        data:
+                            kind: QueryGroup
+                            spec:
+                                queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: count(kube_node_info)
+                                                legendFormat: Nodes
+                                            version: v0
+                                        refId: A
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: count(kube_pod_status_phase{phase="Running"} == 1)
+                                                legendFormat: Running Pods
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: count(kube_pod_status_phase{phase="Pending"} == 1)
+                                                legendFormat: Pending Pods
+                                            version: v0
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: count(kube_pod_status_phase{phase="Failed"} == 1)
+                                                legendFormat: Failed Pods
+                                            version: v0
+                                        refId: D
+                                queryOptions: {}
+                                transformations: []
+                        description: ""
+                        id: 9.98207672e+08
+                        links: []
+                        title: Nodes and pods
+                        vizConfig:
+                            group: stat
+                            kind: VizConfig
+                            spec:
+                                fieldConfig:
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Nodes
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Running Pods
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: Pending Pods
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: Failed Pods
+                                options:
+                                    colorMode: value
+                                    graphMode: area
+                                    justifyMode: auto
+                                    orientation: vertical
+                                    percentChangeColorMode: standard
+                                    reduceOptions:
+                                        calcs:
+                                            - lastNotNull
+                                    showPercentChange: false
+                                    textMode: value_and_name
+                                    wideLayout: true
+                            version: ""
                 cpu-req-alloc-node:
                     kind: Panel
                     spec:
@@ -64,7 +173,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -151,7 +260,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -195,143 +304,10 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                crashloop:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: count(max_over_time(kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"}[$__rate_interval]) == 1)
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.289764358e+09
-                        links: []
-                        title: CrashLooping Pods
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults: {}
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs: []
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                deploy-mismatch:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: count(kube_deployment_spec_replicas != kube_deployment_status_ready_replicas)
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.583289757e+09
-                        links: []
-                        title: Deployment Mismatches
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults: {}
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs: []
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                failed-pods:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: count(kube_pod_status_phase{phase="Failed"} == 1)
-                                                legendFormat: Failed Pods
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.080187755e+09
-                        links: []
-                        title: Failed Pods
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults: {}
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs: []
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 mem-req-alloc-node:
                     kind: Panel
@@ -373,7 +349,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -460,7 +436,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -517,7 +493,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -590,99 +566,10 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                nodes:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: count(kube_node_info)
-                                                legendFormat: Nodes
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.364103258e+09
-                        links: []
-                        title: Nodes
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults: {}
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs: []
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                oom:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(increase(kube_pod_container_status_last_terminated_reason{reason="OOMKilled"}[1h]))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 6.40235786e+08
-                        links: []
-                        title: OOM Events (1h)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults: {}
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs: []
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 packets-dropped:
                     kind: Panel
@@ -738,55 +625,10 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                pending-pods:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: count(kube_pod_status_phase{phase="Pending"} == 1)
-                                                legendFormat: Pending Pods
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.839159267e+09
-                        links: []
-                        title: Pending Pods
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults: {}
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs: []
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 pod-restarts:
                     kind: Panel
@@ -827,7 +669,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -871,7 +713,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -930,7 +772,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1031,7 +873,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1075,12 +917,12 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
                             version: ""
-                running-pods:
+                workload-health:
                     kind: Panel
                     spec:
                         data:
@@ -1096,42 +938,9 @@ spec:
                                             group: prometheus
                                             kind: DataQuery
                                             spec:
-                                                expr: count(kube_pod_status_phase{phase="Running"} == 1)
-                                                legendFormat: Running Pods
+                                                expr: count(kube_deployment_spec_replicas != kube_deployment_status_replicas_ready)
                                             version: v0
                                         refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 2.123267923e+09
-                        links: []
-                        title: Running Pods
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults: {}
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs: []
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                sts-mismatch:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
                                     - kind: PanelQuery
                                       spec:
                                         hidden: false
@@ -1143,30 +952,79 @@ spec:
                                             spec:
                                                 expr: count(kube_statefulset_status_replicas_ready != kube_statefulset_status_replicas)
                                             version: v0
-                                        refId: A
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: count(max_over_time(kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"}[$__rate_interval]) == 1)
+                                            version: v0
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(increase(kube_pod_container_status_last_terminated_reason{reason="OOMKilled"}[1h]))
+                                            version: v0
+                                        refId: D
                                 queryOptions: {}
                                 transformations: []
                         description: ""
-                        id: 1.899142342e+09
+                        id: 6.498773e+06
                         links: []
-                        title: StatefulSet Mismatches
+                        title: Workload health
                         vizConfig:
                             group: stat
                             kind: VizConfig
                             spec:
                                 fieldConfig:
                                     defaults: {}
-                                    overrides: []
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Deployment Mismatches
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: StatefulSet Mismatches
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: CrashLooping Pods
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: OOM Events (1h)
                                 options:
                                     colorMode: value
                                     graphMode: area
                                     justifyMode: auto
-                                    orientation: ""
+                                    orientation: vertical
                                     percentChangeColorMode: standard
                                     reduceOptions:
-                                        calcs: []
+                                        calcs:
+                                            - lastNotNull
                                     showPercentChange: false
-                                    textMode: auto
+                                    textMode: value_and_name
                                     wideLayout: true
                             version: ""
             layout:
@@ -1183,37 +1041,10 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: nodes
+                                                name: cluster-summary
                                             height: 4
-                                            width: 4
+                                            width: 24
                                             x: 0
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: running-pods
-                                            height: 4
-                                            width: 4
-                                            x: 4
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: pending-pods
-                                            height: 4
-                                            width: 4
-                                            x: 8
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: failed-pods
-                                            height: 4
-                                            width: 4
-                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -1221,18 +1052,18 @@ spec:
                                                 kind: ElementReference
                                                 name: cpu-req-cap
                                             height: 4
-                                            width: 4
-                                            x: 16
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: mem-req-cap
                                             height: 4
-                                            width: 4
-                                            x: 20
-                                            "y": 0
+                                            width: 12
+                                            x: 12
+                                            "y": 4
                             title: Cluster Overview
                         - kind: RowsLayoutRow
                           spec:
@@ -1244,37 +1075,10 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: deploy-mismatch
+                                                name: workload-health
                                             height: 4
-                                            width: 6
+                                            width: 24
                                             x: 0
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: sts-mismatch
-                                            height: 4
-                                            width: 6
-                                            x: 6
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: crashloop
-                                            height: 4
-                                            width: 6
-                                            x: 12
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: oom
-                                            height: 4
-                                            width: 6
-                                            x: 18
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -1393,10 +1197,19 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
+                                                name: pvc-risk
+                                            height: 8
+                                            width: 12
+                                            x: 0
+                                            "y": 0
+                                        - kind: GridLayoutItem
+                                          spec:
+                                            element:
+                                                kind: ElementReference
                                                 name: pvc-table
                                             height: 8
-                                            width: 16
-                                            x: 0
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -1404,18 +1217,9 @@ spec:
                                                 kind: ElementReference
                                                 name: pvc-used-ts
                                             height: 8
-                                            width: 16
+                                            width: 24
                                             x: 0
                                             "y": 8
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: pvc-risk
-                                            height: 4
-                                            width: 8
-                                            x: 16
-                                            "y": 0
                             title: Storage
             links: []
             preload: false

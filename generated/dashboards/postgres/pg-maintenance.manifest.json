@@ -150,7 +150,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -272,7 +272,7 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "sum(rate(cnpg_pg_stat_checkpointer_checkpoint_write_time{cnpg_io_cluster=~\"$cluster\"}[5m]))",
+                        "expr": "sum(rate(cnpg_pg_stat_checkpointer_write_time{cnpg_io_cluster=~\"$cluster\"}[5m]))",
                         "legendFormat": "write"
                       }
                     },
@@ -291,7 +291,7 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "sum(rate(cnpg_pg_stat_checkpointer_checkpoint_sync_time{cnpg_io_cluster=~\"$cluster\"}[5m]))",
+                        "expr": "sum(rate(cnpg_pg_stat_checkpointer_sync_time{cnpg_io_cluster=~\"$cluster\"}[5m]))",
                         "legendFormat": "sync",
                         "range": true
                       }
@@ -314,7 +314,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -397,7 +397,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -460,7 +460,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -600,7 +600,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -663,7 +663,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -726,7 +726,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -809,7 +809,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -1187,7 +1187,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -1224,6 +1224,19 @@
                       "spec": {
                         "x": 0,
                         "y": 0,
+                        "width": 24,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "blocked"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 4,
                         "width": 12,
                         "height": 8,
                         "element": {
@@ -1236,21 +1249,8 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 0,
-                        "width": 6,
-                        "height": 8,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "blocked"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 18,
-                        "y": 0,
-                        "width": 6,
+                        "y": 4,
+                        "width": 12,
                         "height": 8,
                         "element": {
                           "kind": "ElementReference",
@@ -1315,6 +1315,19 @@
                       "spec": {
                         "x": 0,
                         "y": 0,
+                        "width": 24,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "total-dead"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 4,
                         "width": 12,
                         "height": 8,
                         "element": {
@@ -1327,21 +1340,8 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 0,
-                        "width": 6,
-                        "height": 8,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "total-dead"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 18,
-                        "y": 0,
-                        "width": 6,
+                        "y": 4,
+                        "width": 12,
                         "height": 8,
                         "element": {
                           "kind": "ElementReference",
@@ -1353,7 +1353,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 8,
+                        "y": 12,
                         "width": 12,
                         "height": 9,
                         "element": {
@@ -1366,7 +1366,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 8,
+                        "y": 12,
                         "width": 12,
                         "height": 9,
                         "element": {
@@ -1393,6 +1393,19 @@
                       "spec": {
                         "x": 0,
                         "y": 0,
+                        "width": 24,
+                        "height": 4,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "idle-in-tx"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 4,
                         "width": 12,
                         "height": 8,
                         "element": {
@@ -1405,21 +1418,8 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 0,
-                        "width": 6,
-                        "height": 8,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "idle-in-tx"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 18,
-                        "y": 0,
-                        "width": 6,
+                        "y": 4,
+                        "width": 12,
                         "height": 8,
                         "element": {
                           "kind": "ElementReference",
@@ -1431,7 +1431,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 8,
+                        "y": 12,
                         "width": 12,
                         "height": 8,
                         "element": {
@@ -1444,7 +1444,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 8,
+                        "y": 12,
                         "width": 12,
                         "height": 8,
                         "element": {

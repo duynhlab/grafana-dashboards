@@ -19,6 +19,7 @@ lowers the total. Every dashboard ships with a test.
 ```text
 test/dashboards/<name>_test.go     one per dashboard (package dashboards_test)
 test/dashboards/alerts_test.go     TestAlertRegistry, TestDomainFolders
+test/dashboards/layout_test.go     TestDashboardLayoutRule, over every registered board
 internal/generate/output_test.go   renderer: determinism, stale-file removal, OCI env, error paths
 ```
 
@@ -31,6 +32,11 @@ Dashboards:
 - `len(dash.Variables)` and `len(dash.Elements)` (panel count) match the design
 - `dashboardv2.Manifest(uid, builder).Build()` gives `Metadata.Name == uid`
 - marshalled JSON contains the key metric names (two or three fragments, not every query)
+
+Layout (covered by `TestDashboardLayoutRule` for every board, no per-board copy
+needed): each grid row (same row, same `y`) holds one `w` 24 or two `w` 12 items
+totalling 24; graphs and tables are at least 8 high, stat, gauge and text may be
+shorter.
 
 Alerts (covered by `TestAlertRegistry` for all rules):
 - UID unique, required fields set

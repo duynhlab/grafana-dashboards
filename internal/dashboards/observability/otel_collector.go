@@ -69,21 +69,19 @@ func OTelCollectorHealth() cog.Builder[dashboardv2.Dashboard] {
 		))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Pipeline throughput",
-			panels.GridItem("collector-up", 0, 0, 4, 8),
-			panels.GridItem("receiver-accepted", 4, 0, 10, 8),
-			panels.GridItem("receiver-refused", 14, 0, 10, 8),
-		),
+		panels.Row("Pipeline throughput", panels.Stack(
+			panels.Full(4, "collector-up"),
+			panels.Half(8, "receiver-accepted", "receiver-refused"),
+		)...),
 		panels.Row("Exporters",
 			panels.GridItem("exporter-sent", 0, 0, 12, 8),
 			panels.GridItem("exporter-failed", 12, 0, 12, 8),
 			panels.GridItem("exporter-queue", 0, 8, 12, 8),
 			panels.GridItem("batch-processor", 12, 8, 12, 8),
 		),
-		panels.Row("Self",
-			panels.GridItem("collector-memory", 0, 0, 8, 8),
-			panels.GridItem("collector-cpu", 8, 0, 8, 8),
-			panels.GridItem("deltatocumulative", 16, 0, 8, 8),
-		),
+		panels.Row("Self", panels.Stack(
+			panels.Half(8, "collector-memory", "collector-cpu"),
+			panels.Full(8, "deltatocumulative"),
+		)...),
 	))
 }

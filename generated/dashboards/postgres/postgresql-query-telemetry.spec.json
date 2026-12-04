@@ -50,7 +50,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -62,90 +62,6 @@
               "defaults": {
                 "unit": "short",
                 "custom": {}
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "buffer-hit": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1627498387,
-        "title": "Buffer hit ratio",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "grafana-clickhouse-datasource",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "clickhouse"
-                    },
-                    "spec": {
-                      "editorType": "sql",
-                      "format": 1,
-                      "queryType": "table",
-                      "rawSql": "SELECT 100.0 * sum(shared_blks_hit) / greatest(sum(shared_blks_hit) + sum(shared_blks_read), 1) AS hit_pct FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "percent",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "red"
-                    },
-                    {
-                      "value": 90,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 99,
-                      "color": "green"
-                    }
-                  ]
-                }
               },
               "overrides": []
             }
@@ -199,7 +115,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -211,90 +127,6 @@
               "defaults": {
                 "unit": "ms",
                 "custom": {}
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "error-rate": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1252745638,
-        "title": "Error rate",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "grafana-clickhouse-datasource",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "clickhouse"
-                    },
-                    "spec": {
-                      "editorType": "sql",
-                      "format": 1,
-                      "queryType": "table",
-                      "rawSql": "SELECT 100.0 * countIf(err_elevel \u003e= 21) / greatest(count(), 1) AS error_pct FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "percent",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    },
-                    {
-                      "value": 1,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 5,
-                      "color": "red"
-                    }
-                  ]
-                }
               },
               "overrides": []
             }
@@ -434,7 +266,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -558,7 +390,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -642,7 +474,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -847,7 +679,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -861,6 +693,234 @@
                 "custom": {}
               },
               "overrides": []
+            }
+          }
+        }
+      }
+    },
+    "latency": {
+      "kind": "Panel",
+      "spec": {
+        "id": 1929085785,
+        "title": "Server-side latency",
+        "description": "",
+        "links": [],
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "grafana-clickhouse-datasource",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "clickhouse"
+                    },
+                    "spec": {
+                      "editorType": "sql",
+                      "format": 1,
+                      "queryType": "table",
+                      "rawSql": "SELECT quantile(0.5)(duration_us) / 1000 AS p50_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
+                    }
+                  },
+                  "refId": "A",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "grafana-clickhouse-datasource",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "clickhouse"
+                    },
+                    "spec": {
+                      "editorType": "sql",
+                      "format": 1,
+                      "queryType": "table",
+                      "rawSql": "SELECT quantile(0.95)(duration_us) / 1000 AS p95_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
+                    }
+                  },
+                  "refId": "B",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "grafana-clickhouse-datasource",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "clickhouse"
+                    },
+                    "spec": {
+                      "editorType": "sql",
+                      "format": 1,
+                      "queryType": "table",
+                      "rawSql": "SELECT quantile(0.99)(duration_us) / 1000 AS p99_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
+                    }
+                  },
+                  "refId": "C",
+                  "hidden": false
+                }
+              }
+            ],
+            "transformations": [],
+            "queryOptions": {}
+          }
+        },
+        "vizConfig": {
+          "kind": "VizConfig",
+          "group": "stat",
+          "version": "",
+          "spec": {
+            "options": {
+              "graphMode": "area",
+              "colorMode": "value",
+              "justifyMode": "auto",
+              "textMode": "value_and_name",
+              "wideLayout": true,
+              "showPercentChange": false,
+              "reduceOptions": {
+                "calcs": [
+                  "lastNotNull"
+                ]
+              },
+              "percentChangeColorMode": "standard",
+              "orientation": "vertical"
+            },
+            "fieldConfig": {
+              "defaults": {},
+              "overrides": [
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "A"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "p50 latency"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "ms"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 50,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 250,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 1000,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "B"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "p95 latency"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "ms"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 50,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 250,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 1000,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "C"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "p99 latency"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "ms"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 50,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 250,
+                            "color": "orange"
+                          },
+                          {
+                            "value": 1000,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           }
         }
@@ -912,7 +972,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1095,182 +1155,6 @@
         }
       }
     },
-    "p50": {
-      "kind": "Panel",
-      "spec": {
-        "id": 772906810,
-        "title": "p50 latency",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "grafana-clickhouse-datasource",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "clickhouse"
-                    },
-                    "spec": {
-                      "editorType": "sql",
-                      "format": 1,
-                      "queryType": "table",
-                      "rawSql": "SELECT quantile(0.5)(duration_us) / 1000 AS p50_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "ms",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    },
-                    {
-                      "value": 50,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 250,
-                      "color": "orange"
-                    },
-                    {
-                      "value": 1000,
-                      "color": "red"
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "p95": {
-      "kind": "Panel",
-      "spec": {
-        "id": 453492085,
-        "title": "p95 latency",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "grafana-clickhouse-datasource",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "clickhouse"
-                    },
-                    "spec": {
-                      "editorType": "sql",
-                      "format": 1,
-                      "queryType": "table",
-                      "rawSql": "SELECT quantile(0.95)(duration_us) / 1000 AS p95_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "ms",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    },
-                    {
-                      "value": 50,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 250,
-                      "color": "orange"
-                    },
-                    {
-                      "value": 1000,
-                      "color": "red"
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
     "p95-by-database": {
       "kind": "Panel",
       "spec": {
@@ -1317,7 +1201,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1329,94 +1213,6 @@
               "defaults": {
                 "unit": "ms",
                 "custom": {}
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "p99": {
-      "kind": "Panel",
-      "spec": {
-        "id": 520602561,
-        "title": "p99 latency",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "grafana-clickhouse-datasource",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "clickhouse"
-                    },
-                    "spec": {
-                      "editorType": "sql",
-                      "format": 1,
-                      "queryType": "table",
-                      "rawSql": "SELECT quantile(0.99)(duration_us) / 1000 AS p99_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "ms",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    },
-                    {
-                      "value": 50,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 250,
-                      "color": "orange"
-                    },
-                    {
-                      "value": 1000,
-                      "color": "red"
-                    }
-                  ]
-                }
               },
               "overrides": []
             }
@@ -1536,7 +1332,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1601,7 +1397,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1666,7 +1462,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1841,7 +1637,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2095,7 +1891,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2107,82 +1903,6 @@
               "defaults": {
                 "unit": "short",
                 "custom": {}
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "statements-per-s": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1600514481,
-        "title": "Statements/s",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "grafana-clickhouse-datasource",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "clickhouse"
-                    },
-                    "spec": {
-                      "editorType": "sql",
-                      "format": 1,
-                      "queryType": "table",
-                      "rawSql": "SELECT count() / greatest(dateDiff('second', $__fromTime, $__toTime), 1) AS statements_per_s FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "reqps",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "blue"
-                    }
-                  ]
-                }
               },
               "overrides": []
             }
@@ -2272,6 +1992,214 @@
                     {
                       "id": "custom.width",
                       "value": 520
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "throughput": {
+      "kind": "Panel",
+      "spec": {
+        "id": 958092415,
+        "title": "Throughput, errors and buffer hits",
+        "description": "",
+        "links": [],
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "grafana-clickhouse-datasource",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "clickhouse"
+                    },
+                    "spec": {
+                      "editorType": "sql",
+                      "format": 1,
+                      "queryType": "table",
+                      "rawSql": "SELECT count() / greatest(dateDiff('second', $__fromTime, $__toTime), 1) AS statements_per_s FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
+                    }
+                  },
+                  "refId": "A",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "grafana-clickhouse-datasource",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "clickhouse"
+                    },
+                    "spec": {
+                      "editorType": "sql",
+                      "format": 1,
+                      "queryType": "table",
+                      "rawSql": "SELECT 100.0 * countIf(err_elevel \u003e= 21) / greatest(count(), 1) AS error_pct FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
+                    }
+                  },
+                  "refId": "B",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "grafana-clickhouse-datasource",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "clickhouse"
+                    },
+                    "spec": {
+                      "editorType": "sql",
+                      "format": 1,
+                      "queryType": "table",
+                      "rawSql": "SELECT 100.0 * sum(shared_blks_hit) / greatest(sum(shared_blks_hit) + sum(shared_blks_read), 1) AS hit_pct FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))"
+                    }
+                  },
+                  "refId": "C",
+                  "hidden": false
+                }
+              }
+            ],
+            "transformations": [],
+            "queryOptions": {}
+          }
+        },
+        "vizConfig": {
+          "kind": "VizConfig",
+          "group": "stat",
+          "version": "",
+          "spec": {
+            "options": {
+              "graphMode": "area",
+              "colorMode": "value",
+              "justifyMode": "auto",
+              "textMode": "value_and_name",
+              "wideLayout": true,
+              "showPercentChange": false,
+              "reduceOptions": {
+                "calcs": [
+                  "lastNotNull"
+                ]
+              },
+              "percentChangeColorMode": "standard",
+              "orientation": "vertical"
+            },
+            "fieldConfig": {
+              "defaults": {},
+              "overrides": [
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "A"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Statements/s"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "reqps"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "blue"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "B"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Error rate"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percent"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 1,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 5,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "C"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Buffer hit ratio"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percent"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "red"
+                          },
+                          {
+                            "value": 90,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 99,
+                            "color": "green"
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
@@ -2578,7 +2506,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2643,7 +2571,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2708,7 +2636,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2758,37 +2686,11 @@
                     "spec": {
                       "x": 0,
                       "y": 3,
-                      "width": 4,
+                      "width": 12,
                       "height": 5,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "statements-per-s"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 4,
-                      "y": 3,
-                      "width": 4,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "p50"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 8,
-                      "y": 3,
-                      "width": 4,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "p95"
+                        "name": "throughput"
                       }
                     }
                   },
@@ -2797,37 +2699,11 @@
                     "spec": {
                       "x": 12,
                       "y": 3,
-                      "width": 4,
+                      "width": 12,
                       "height": 5,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "p99"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 16,
-                      "y": 3,
-                      "width": 4,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "error-rate"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 20,
-                      "y": 3,
-                      "width": 4,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "buffer-hit"
+                        "name": "latency"
                       }
                     }
                   }
@@ -2902,7 +2778,7 @@
                       "x": 0,
                       "y": 16,
                       "width": 24,
-                      "height": 7,
+                      "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "warnings-by-sqlstate"
@@ -3162,7 +3038,7 @@
                       "x": 0,
                       "y": 9,
                       "width": 24,
-                      "height": 7,
+                      "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "missing-application-name"

@@ -21,23 +21,26 @@ func RedSpanMetrics() cog.Builder[dashboardv2.Dashboard] {
 		QueryVariable(panels.QueryVar("service", "Service", msqueries.SpanMetricsServiceLabelValues))
 
 	b = b.
-		// Overview.
-		Panel("spanmetrics-total-rps", panels.StatValue("Total request rate (SERVER)", "reqps", []panels.Threshold{
-			panels.Thr("green", nil),
-		}, msqueries.SpanMetricsTotalRequestRate, "")).
-		Panel("spanmetrics-error-rate", panels.StatValue("Overall error rate", "percent", []panels.Threshold{
-			panels.Thr("green", nil),
-			panels.Thr("yellow", panels.Ptr(1)),
-			panels.Thr("red", panels.Ptr(5)),
-		}, msqueries.SpanMetricsOverallErrorRatePct, "")).
-		Panel("spanmetrics-p95", panels.StatValue("Overall latency p95", "ms", []panels.Threshold{
-			panels.Thr("green", nil),
-			panels.Thr("yellow", panels.Ptr(250)),
-			panels.Thr("red", panels.Ptr(1000)),
-		}, msqueries.SpanMetricsOverallLatencyP95, "")).
-		Panel("spanmetrics-services-reporting", panels.StatValue("Services reporting", "short", []panels.Threshold{
-			panels.Thr("blue", nil),
-		}, msqueries.SpanMetricsServicesReporting, "")).
+		// Overview: the four headline figures in one panel, each tile keeping
+		// its own unit and thresholds.
+		Panel("spanmetrics-overview", panels.StatGroup("RED overview (SERVER spans)",
+			panels.StatTile{Title: "Total request rate (SERVER)", Unit: "reqps", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+			}, Query: panels.PromQuery(msqueries.SpanMetricsTotalRequestRate, "")},
+			panels.StatTile{Title: "Overall error rate", Unit: "percent", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+				panels.Thr("yellow", panels.Ptr(1)),
+				panels.Thr("red", panels.Ptr(5)),
+			}, Query: panels.PromQuery(msqueries.SpanMetricsOverallErrorRatePct, "")},
+			panels.StatTile{Title: "Overall latency p95", Unit: "ms", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+				panels.Thr("yellow", panels.Ptr(250)),
+				panels.Thr("red", panels.Ptr(1000)),
+			}, Query: panels.PromQuery(msqueries.SpanMetricsOverallLatencyP95, "")},
+			panels.StatTile{Title: "Services reporting", Unit: "short", Steps: []panels.Threshold{
+				panels.Thr("blue", nil),
+			}, Query: panels.PromQuery(msqueries.SpanMetricsServicesReporting, "")},
+		)).
 
 		// RED by service.
 		Panel("spanmetrics-rps-by-service", panels.SeriesExpr("Request rate (req/s) by service", "reqps",
@@ -53,12 +56,9 @@ func RedSpanMetrics() cog.Builder[dashboardv2.Dashboard] {
 		))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Overview",
-			panels.GridItem("spanmetrics-total-rps", 0, 0, 6, 4),
-			panels.GridItem("spanmetrics-error-rate", 6, 0, 6, 4),
-			panels.GridItem("spanmetrics-p95", 12, 0, 6, 4),
-			panels.GridItem("spanmetrics-services-reporting", 18, 0, 6, 4),
-		),
+		panels.Row("Overview", panels.Stack(
+			panels.Full(4, "spanmetrics-overview"),
+		)...),
 		panels.Row("RED by service",
 			panels.GridItem("spanmetrics-rps-by-service", 0, 0, 12, 8),
 			panels.GridItem("spanmetrics-error-by-service", 12, 0, 12, 8),

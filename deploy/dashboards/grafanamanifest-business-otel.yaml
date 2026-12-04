@@ -64,7 +64,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -109,7 +109,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -154,7 +154,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -199,7 +199,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -244,7 +244,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -289,7 +289,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -334,7 +334,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -453,7 +453,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -512,7 +512,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -609,7 +609,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -654,7 +654,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -868,7 +868,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -967,7 +967,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1012,7 +1012,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1057,7 +1057,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1102,7 +1102,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1203,7 +1203,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1322,7 +1322,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1367,7 +1367,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1468,7 +1468,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1513,7 +1513,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1558,7 +1558,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1669,7 +1669,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1773,7 +1773,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1818,7 +1818,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1863,7 +1863,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1908,7 +1908,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1953,7 +1953,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1974,7 +1974,7 @@ spec:
                                                 kind: ElementReference
                                                 name: pay-decline-rate
                                             height: 8
-                                            width: 6
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -1983,23 +1983,14 @@ spec:
                                                 kind: ElementReference
                                                 name: pay-authorization
                                             height: 8
-                                            width: 9
-                                            x: 6
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: pay-operations
-                                            height: 8
-                                            width: 9
-                                            x: 15
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: pay-provider-latency
                                             height: 8
                                             width: 12
                                             x: 0
@@ -2013,6 +2004,15 @@ spec:
                                             width: 12
                                             x: 12
                                             "y": 8
+                                        - kind: GridLayoutItem
+                                          spec:
+                                            element:
+                                                kind: ElementReference
+                                                name: pay-provider-latency
+                                            height: 8
+                                            width: 24
+                                            x: 0
+                                            "y": 16
                             title: Payments
                         - kind: RowsLayoutRow
                           spec:
@@ -2024,8 +2024,8 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: order-saga-outcomes
-                                            height: 8
+                                                name: order-failed-compensations
+                                            height: 5
                                             width: 12
                                             x: 0
                                             "y": 0
@@ -2033,20 +2033,29 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: order-failed-compensations
-                                            height: 8
-                                            width: 6
+                                                name: order-average-value
+                                            height: 5
+                                            width: 12
                                             x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: order-average-value
+                                                name: order-saga-outcomes
                                             height: 8
-                                            width: 6
-                                            x: 18
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 5
+                                        - kind: GridLayoutItem
+                                          spec:
+                                            element:
+                                                kind: ElementReference
+                                                name: order-compensation-steps
+                                            height: 8
+                                            width: 12
+                                            x: 12
+                                            "y": 5
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -2055,7 +2064,7 @@ spec:
                                             height: 8
                                             width: 12
                                             x: 0
-                                            "y": 8
+                                            "y": 13
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -2064,16 +2073,7 @@ spec:
                                             height: 8
                                             width: 12
                                             x: 12
-                                            "y": 8
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: order-compensation-steps
-                                            height: 8
-                                            width: 24
-                                            x: 0
-                                            "y": 16
+                                            "y": 13
                             title: Orders / Saga
                         - kind: RowsLayoutRow
                           spec:
@@ -2132,7 +2132,7 @@ spec:
                                                 kind: ElementReference
                                                 name: product-cache-hit-ratio
                                             height: 8
-                                            width: 6
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -2141,17 +2141,8 @@ spec:
                                                 kind: ElementReference
                                                 name: product-cache-gets
                                             height: 8
-                                            width: 9
-                                            x: 6
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: product-stock-reservation
-                                            height: 8
-                                            width: 9
-                                            x: 15
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -2171,6 +2162,15 @@ spec:
                                             width: 12
                                             x: 12
                                             "y": 8
+                                        - kind: GridLayoutItem
+                                          spec:
+                                            element:
+                                                kind: ElementReference
+                                                name: product-stock-reservation
+                                            height: 8
+                                            width: 24
+                                            x: 0
+                                            "y": 16
                             title: Product
                         - kind: RowsLayoutRow
                           spec:
@@ -2281,7 +2281,7 @@ spec:
                                                 kind: ElementReference
                                                 name: review-rating-distribution
                                             height: 8
-                                            width: 18
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -2290,8 +2290,8 @@ spec:
                                                 kind: ElementReference
                                                 name: review-average-rating
                                             height: 8
-                                            width: 6
-                                            x: 18
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -2342,7 +2342,7 @@ spec:
                                                 kind: ElementReference
                                                 name: checkout-sessions-confirmed
                                             height: 8
-                                            width: 6
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -2351,23 +2351,14 @@ spec:
                                                 kind: ElementReference
                                                 name: checkout-sessions-expired
                                             height: 8
-                                            width: 9
-                                            x: 6
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: checkout-promo
-                                            height: 8
-                                            width: 9
-                                            x: 15
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: checkout-price-changed
                                             height: 8
                                             width: 12
                                             x: 0
@@ -2376,11 +2367,20 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: checkout-confirm-latency
+                                                name: checkout-price-changed
                                             height: 8
                                             width: 12
                                             x: 12
                                             "y": 8
+                                        - kind: GridLayoutItem
+                                          spec:
+                                            element:
+                                                kind: ElementReference
+                                                name: checkout-confirm-latency
+                                            height: 8
+                                            width: 24
+                                            x: 0
+                                            "y": 16
                             title: Checkout
             links: []
             preload: false

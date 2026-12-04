@@ -343,3 +343,21 @@ func TestTemporalWorkerControllerLayout(t *testing.T) {
 		}
 	}
 }
+
+// TestTemporalWorkerControllerSlotUtilizationAxis pins the ratio axis to 0..1.
+// Unbounded, an all-zero series auto-scales to 0..100 and percentunit reads
+// it as 0–10000 %.
+func TestTemporalWorkerControllerSlotUtilizationAxis(t *testing.T) {
+	dash, _ := twcBuild(t)
+	el, ok := dash.Elements["slot-utilization-per-version"]
+	if !ok || el.PanelKind == nil {
+		t.Fatal("slot-utilization-per-version panel missing")
+	}
+	d := el.PanelKind.Spec.VizConfig.Spec.FieldConfig.Defaults
+	if d.Unit == nil || *d.Unit != "percentunit" {
+		t.Errorf("unit = %v, want percentunit", d.Unit)
+	}
+	if d.Min == nil || *d.Min != 0 || d.Max == nil || *d.Max != 1 {
+		t.Errorf("min=%v max=%v, want 0 and 1", d.Min, d.Max)
+	}
+}

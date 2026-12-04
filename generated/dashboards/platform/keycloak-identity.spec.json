@@ -88,7 +88,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -107,17 +107,36 @@
         }
       }
     },
-    "auth-failure-ratio": {
+    "auth-health": {
       "kind": "Panel",
       "spec": {
-        "id": 2002543222,
-        "title": "Auth failure ratio",
+        "id": 988668628,
+        "title": "Keycloak auth health",
         "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
           "spec": {
             "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "sum(rate(keycloak_user_events_total{job=\"keycloak\",event=\"login\",error=\"\"}[$__rate_interval])) * 60",
+                      "legendFormat": "logins/min"
+                    }
+                  },
+                  "refId": "A",
+                  "hidden": false
+                }
+              },
               {
                 "kind": "PanelQuery",
                 "spec": {
@@ -133,73 +152,10 @@
                       "legendFormat": "failure ratio"
                     }
                   },
-                  "refId": "A",
+                  "refId": "B",
                   "hidden": false
                 }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
               },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "percentunit",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    },
-                    {
-                      "value": 0.05,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 0.2,
-                      "color": "red"
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "auth-p95": {
-      "kind": "Panel",
-      "spec": {
-        "id": 530859196,
-        "title": "Auth p95 latency",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
               {
                 "kind": "PanelQuery",
                 "spec": {
@@ -215,7 +171,45 @@
                       "legendFormat": "p95"
                     }
                   },
-                  "refId": "A",
+                  "refId": "C",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "sum(rate(http_server_requests_seconds_bucket{job=\"keycloak\",uri=~\"/realms/.*\",le=\"0.25\"}[$__rate_interval])) / sum(rate(http_server_requests_seconds_count{job=\"keycloak\",uri=~\"/realms/.*\"}[$__rate_interval]))",
+                      "legendFormat": "compliance"
+                    }
+                  },
+                  "refId": "D",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "up{job=\"keycloak\"}",
+                      "legendFormat": "up"
+                    }
+                  },
+                  "refId": "E",
                   "hidden": false
                 }
               }
@@ -233,7 +227,7 @@
               "graphMode": "area",
               "colorMode": "value",
               "justifyMode": "auto",
-              "textMode": "auto",
+              "textMode": "value_and_name",
               "wideLayout": true,
               "showPercentChange": false,
               "reduceOptions": {
@@ -242,30 +236,180 @@
                 ]
               },
               "percentChangeColorMode": "standard",
-              "orientation": ""
+              "orientation": "vertical"
             },
             "fieldConfig": {
-              "defaults": {
-                "unit": "s",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+              "defaults": {},
+              "overrides": [
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "A"
+                  },
+                  "properties": [
                     {
-                      "value": null,
-                      "color": "green"
+                      "id": "displayName",
+                      "value": "Successful logins / min"
                     },
                     {
-                      "value": 0.25,
-                      "color": "yellow"
+                      "id": "unit",
+                      "value": "opm"
                     },
                     {
-                      "value": 1,
-                      "color": "red"
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "B"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Auth failure ratio"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percentunit"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 0.05,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 0.2,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "C"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Auth p95 latency"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "s"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 0.25,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 1,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "D"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "SLO compliance (\u003c 250 ms)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percentunit"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "red"
+                          },
+                          {
+                            "value": 0.95,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 0.99,
+                            "color": "green"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "E"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Keycloak scrape up"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "short"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "red"
+                          },
+                          {
+                            "value": 1,
+                            "color": "green"
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
-              },
-              "overrides": []
+              ]
             }
           }
         }
@@ -315,7 +459,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -378,7 +522,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -441,7 +585,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -524,7 +668,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -627,7 +771,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -639,80 +783,6 @@
               "defaults": {
                 "unit": "bytes",
                 "custom": {}
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "logins-per-min": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1571866880,
-        "title": "Successful logins / min",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "sum(rate(keycloak_user_events_total{job=\"keycloak\",event=\"login\",error=\"\"}[$__rate_interval])) * 60",
-                      "legendFormat": "logins/min"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "opm",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    }
-                  ]
-                }
               },
               "overrides": []
             }
@@ -764,7 +834,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -899,7 +969,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -911,166 +981,6 @@
               "defaults": {
                 "unit": "s",
                 "custom": {}
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "scrape-up": {
-      "kind": "Panel",
-      "spec": {
-        "id": 36946581,
-        "title": "Keycloak scrape up",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "up{job=\"keycloak\"}",
-                      "legendFormat": "up"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "short",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "red"
-                    },
-                    {
-                      "value": 1,
-                      "color": "green"
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "slo-compliance": {
-      "kind": "Panel",
-      "spec": {
-        "id": 503386729,
-        "title": "SLO compliance (\u003c 250 ms)",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "sum(rate(http_server_requests_seconds_bucket{job=\"keycloak\",uri=~\"/realms/.*\",le=\"0.25\"}[$__rate_interval])) / sum(rate(http_server_requests_seconds_count{job=\"keycloak\",uri=~\"/realms/.*\"}[$__rate_interval]))",
-                      "legendFormat": "compliance"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "percentunit",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "red"
-                    },
-                    {
-                      "value": 0.95,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 0.99,
-                      "color": "green"
-                    }
-                  ]
-                }
               },
               "overrides": []
             }
@@ -1230,7 +1140,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1313,7 +1223,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1441,63 +1351,11 @@
                     "spec": {
                       "x": 0,
                       "y": 6,
-                      "width": 5,
+                      "width": 24,
                       "height": 5,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "logins-per-min"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 5,
-                      "y": 6,
-                      "width": 5,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "auth-failure-ratio"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 10,
-                      "y": 6,
-                      "width": 5,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "auth-p95"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 15,
-                      "y": 6,
-                      "width": 5,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "slo-compliance"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 20,
-                      "y": 6,
-                      "width": 4,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "scrape-up"
+                        "name": "auth-health"
                       }
                     }
                   }
@@ -1519,7 +1377,7 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 9,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -1530,9 +1388,9 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 9,
+                      "x": 12,
                       "y": 0,
-                      "width": 9,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -1543,9 +1401,9 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 18,
-                      "y": 0,
-                      "width": 6,
+                      "x": 0,
+                      "y": 8,
+                      "width": 24,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -1636,7 +1494,7 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 8,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -1647,9 +1505,9 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 8,
+                      "x": 12,
                       "y": 0,
-                      "width": 8,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -1660,9 +1518,9 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 16,
-                      "y": 0,
-                      "width": 8,
+                      "x": 0,
+                      "y": 8,
+                      "width": 24,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -1674,9 +1532,9 @@
                     "kind": "GridLayoutItem",
                     "spec": {
                       "x": 0,
-                      "y": 8,
-                      "width": 16,
-                      "height": 7,
+                      "y": 16,
+                      "width": 12,
+                      "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "password-hash"
@@ -1686,10 +1544,10 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 16,
-                      "y": 8,
-                      "width": 8,
-                      "height": 7,
+                      "x": 12,
+                      "y": 16,
+                      "width": 12,
+                      "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "uptime"

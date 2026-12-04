@@ -14,151 +14,6 @@
     "description": "CloudNativePG pg_stat_statements: throughput, latency, cache efficiency, block I/O and top statements. Complements pg-io-waits and pg-maintenance. Tested on PostgreSQL 18.",
     "editable": true,
     "elements": {
-      "cache-hit": {
-        "kind": "Panel",
-        "spec": {
-          "id": 668101533,
-          "title": "Cache hit ratio",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "sum(rate(cnpg_pg_stat_statements_shared_blks_hit{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m])) / clamp_min(sum(rate(cnpg_pg_stat_statements_shared_blks_hit{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m])) + sum(rate(cnpg_pg_stat_statements_shared_blks_read{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m])), 1)"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percentunit",
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "red"
-                      },
-                      {
-                        "value": 0.9,
-                        "color": "yellow"
-                      },
-                      {
-                        "value": 0.99,
-                        "color": "green"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "calls": {
-        "kind": "Panel",
-        "spec": {
-          "id": 523510574,
-          "title": "Calls / sec",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "sum(rate(cnpg_pg_stat_statements_calls{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m]))"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "ops"
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
       "io-time": {
         "kind": "Panel",
         "spec": {
@@ -223,7 +78,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -242,17 +97,35 @@
           }
         }
       },
-      "mean-latency": {
+      "overview": {
         "kind": "Panel",
         "spec": {
-          "id": 2065094163,
-          "title": "Mean latency / call",
+          "id": 1652353434,
+          "title": "Statement overview",
           "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
               "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "sum(rate(cnpg_pg_stat_statements_calls{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m]))"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
                 {
                   "kind": "PanelQuery",
                   "spec": {
@@ -267,73 +140,10 @@
                         "expr": "sum(rate(cnpg_pg_stat_statements_time_milliseconds{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m])) / clamp_min(sum(rate(cnpg_pg_stat_statements_calls{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m])), 1)"
                       }
                     },
-                    "refId": "A",
+                    "refId": "B",
                     "hidden": false
                   }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
                 },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "ms",
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "green"
-                      },
-                      {
-                        "value": 50,
-                        "color": "yellow"
-                      },
-                      {
-                        "value": 200,
-                        "color": "red"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "rows": {
-        "kind": "Panel",
-        "spec": {
-          "id": 708293528,
-          "title": "Rows / sec",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
                 {
                   "kind": "PanelQuery",
                   "spec": {
@@ -348,7 +158,25 @@
                         "expr": "sum(rate(cnpg_pg_stat_statements_rows{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m]))"
                       }
                     },
-                    "refId": "A",
+                    "refId": "C",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "sum(rate(cnpg_pg_stat_statements_shared_blks_hit{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m])) / clamp_min(sum(rate(cnpg_pg_stat_statements_shared_blks_hit{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m])) + sum(rate(cnpg_pg_stat_statements_shared_blks_read{cnpg_io_cluster=~\"$cluster\", datname=~\"$datname\"}[5m])), 1)"
+                      }
+                    },
+                    "refId": "D",
                     "hidden": false
                   }
                 }
@@ -366,7 +194,7 @@
                 "graphMode": "area",
                 "colorMode": "value",
                 "justifyMode": "auto",
-                "textMode": "auto",
+                "textMode": "value_and_name",
                 "wideLayout": true,
                 "showPercentChange": false,
                 "reduceOptions": {
@@ -375,13 +203,116 @@
                   ]
                 },
                 "percentChangeColorMode": "standard",
-                "orientation": ""
+                "orientation": "vertical"
               },
               "fieldConfig": {
-                "defaults": {
-                  "unit": "ops"
-                },
-                "overrides": []
+                "defaults": {},
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "A"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Calls / sec"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "ops"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "B"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Mean latency / call"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "ms"
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "value": null,
+                              "color": "green"
+                            },
+                            {
+                              "value": 50,
+                              "color": "yellow"
+                            },
+                            {
+                              "value": 200,
+                              "color": "red"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "C"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Rows / sec"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "ops"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "D"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Cache hit ratio"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "percentunit"
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "value": null,
+                              "color": "red"
+                            },
+                            {
+                              "value": 0.9,
+                              "color": "yellow"
+                            },
+                            {
+                              "value": 0.99,
+                              "color": "green"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -451,7 +382,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -746,7 +677,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -809,7 +740,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -872,7 +803,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -935,7 +866,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -998,7 +929,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -1061,7 +992,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -1124,7 +1055,7 @@
                 "legend": {
                   "displayMode": "list",
                   "placement": "bottom",
-                  "showLegend": false,
+                  "showLegend": true,
                   "calcs": []
                 },
                 "tooltip": {
@@ -1161,50 +1092,11 @@
                       "spec": {
                         "x": 0,
                         "y": 0,
-                        "width": 6,
+                        "width": 24,
                         "height": 6,
                         "element": {
                           "kind": "ElementReference",
-                          "name": "calls"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 6,
-                        "y": 0,
-                        "width": 6,
-                        "height": 6,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "mean-latency"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 12,
-                        "y": 0,
-                        "width": 6,
-                        "height": 6,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "rows"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 18,
-                        "y": 0,
-                        "width": 6,
-                        "height": 6,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "cache-hit"
+                          "name": "overview"
                         }
                       }
                     }
@@ -1382,7 +1274,7 @@
                       "spec": {
                         "x": 0,
                         "y": 8,
-                        "width": 12,
+                        "width": 24,
                         "height": 8,
                         "element": {
                           "kind": "ElementReference",

@@ -66,68 +66,10 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                buffer-hit:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: clickhouse
-                                            group: grafana-clickhouse-datasource
-                                            kind: DataQuery
-                                            spec:
-                                                editorType: sql
-                                                format: 1
-                                                queryType: table
-                                                rawSql: SELECT 100.0 * sum(shared_blks_hit) / greatest(sum(shared_blks_hit) + sum(shared_blks_read), 1) AS hit_pct FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.627498387e+09
-                        links: []
-                        title: Buffer hit ratio
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: red
-                                                  value: null
-                                                - color: yellow
-                                                  value: 90
-                                                - color: green
-                                                  value: 99
-                                        unit: percent
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 cpu-vs-io:
                     kind: Panel
@@ -171,68 +113,10 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                error-rate:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: clickhouse
-                                            group: grafana-clickhouse-datasource
-                                            kind: DataQuery
-                                            spec:
-                                                editorType: sql
-                                                format: 1
-                                                queryType: table
-                                                rawSql: SELECT 100.0 * countIf(err_elevel >= 21) / greatest(count(), 1) AS error_pct FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.252745638e+09
-                        links: []
-                        title: Error rate
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 1
-                                                - color: red
-                                                  value: 5
-                                        unit: percent
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 error-rate-by-db-role:
                     kind: Panel
@@ -334,7 +218,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -422,7 +306,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -482,7 +366,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -623,10 +507,148 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
+                            version: ""
+                latency:
+                    kind: Panel
+                    spec:
+                        data:
+                            kind: QueryGroup
+                            spec:
+                                queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: clickhouse
+                                            group: grafana-clickhouse-datasource
+                                            kind: DataQuery
+                                            spec:
+                                                editorType: sql
+                                                format: 1
+                                                queryType: table
+                                                rawSql: SELECT quantile(0.5)(duration_us) / 1000 AS p50_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
+                                            version: v0
+                                        refId: A
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: clickhouse
+                                            group: grafana-clickhouse-datasource
+                                            kind: DataQuery
+                                            spec:
+                                                editorType: sql
+                                                format: 1
+                                                queryType: table
+                                                rawSql: SELECT quantile(0.95)(duration_us) / 1000 AS p95_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: clickhouse
+                                            group: grafana-clickhouse-datasource
+                                            kind: DataQuery
+                                            spec:
+                                                editorType: sql
+                                                format: 1
+                                                queryType: table
+                                                rawSql: SELECT quantile(0.99)(duration_us) / 1000 AS p99_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
+                                            version: v0
+                                        refId: C
+                                queryOptions: {}
+                                transformations: []
+                        description: ""
+                        id: 1.929085785e+09
+                        links: []
+                        title: Server-side latency
+                        vizConfig:
+                            group: stat
+                            kind: VizConfig
+                            spec:
+                                fieldConfig:
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: p50 latency
+                                            - id: unit
+                                              value: ms
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 50
+                                                    - color: orange
+                                                      value: 250
+                                                    - color: red
+                                                      value: 1000
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: p95 latency
+                                            - id: unit
+                                              value: ms
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 50
+                                                    - color: orange
+                                                      value: 250
+                                                    - color: red
+                                                      value: 1000
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: p99 latency
+                                            - id: unit
+                                              value: ms
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 50
+                                                    - color: orange
+                                                      value: 250
+                                                    - color: red
+                                                      value: 1000
+                                options:
+                                    colorMode: value
+                                    graphMode: area
+                                    justifyMode: auto
+                                    orientation: vertical
+                                    percentChangeColorMode: standard
+                                    reduceOptions:
+                                        calcs:
+                                            - lastNotNull
+                                    showPercentChange: false
+                                    textMode: value_and_name
+                                    wideLayout: true
                             version: ""
                 latency-percentiles:
                     kind: Panel
@@ -670,7 +692,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -787,126 +809,6 @@ spec:
                                     showHeader: true
                                     showTypeIcons: false
                             version: ""
-                p50:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: clickhouse
-                                            group: grafana-clickhouse-datasource
-                                            kind: DataQuery
-                                            spec:
-                                                editorType: sql
-                                                format: 1
-                                                queryType: table
-                                                rawSql: SELECT quantile(0.5)(duration_us) / 1000 AS p50_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 7.7290681e+08
-                        links: []
-                        title: p50 latency
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 50
-                                                - color: orange
-                                                  value: 250
-                                                - color: red
-                                                  value: 1000
-                                        unit: ms
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                p95:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: clickhouse
-                                            group: grafana-clickhouse-datasource
-                                            kind: DataQuery
-                                            spec:
-                                                editorType: sql
-                                                format: 1
-                                                queryType: table
-                                                rawSql: SELECT quantile(0.95)(duration_us) / 1000 AS p95_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 4.53492085e+08
-                        links: []
-                        title: p95 latency
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 50
-                                                - color: orange
-                                                  value: 250
-                                                - color: red
-                                                  value: 1000
-                                        unit: ms
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
                 p95-by-database:
                     kind: Panel
                     spec:
@@ -949,70 +851,10 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                p99:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: clickhouse
-                                            group: grafana-clickhouse-datasource
-                                            kind: DataQuery
-                                            spec:
-                                                editorType: sql
-                                                format: 1
-                                                queryType: table
-                                                rawSql: SELECT quantile(0.99)(duration_us) / 1000 AS p99_ms FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 5.20602561e+08
-                        links: []
-                        title: p99 latency
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 50
-                                                - color: orange
-                                                  value: 250
-                                                - color: red
-                                                  value: 1000
-                                        unit: ms
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 parallel-short:
                     kind: Panel
@@ -1104,7 +946,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1151,7 +993,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1198,7 +1040,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1318,7 +1160,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1489,64 +1331,10 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                statements-per-s:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: clickhouse
-                                            group: grafana-clickhouse-datasource
-                                            kind: DataQuery
-                                            spec:
-                                                editorType: sql
-                                                format: 1
-                                                queryType: table
-                                                rawSql: SELECT count() / greatest(dateDiff('second', $__fromTime, $__toTime), 1) AS statements_per_s FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.600514481e+09
-                        links: []
-                        title: Statements/s
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: blue
-                                                  value: null
-                                        unit: reqps
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 temp-spill:
                     kind: Panel
@@ -1607,6 +1395,134 @@ spec:
                                     frameIndex: 0
                                     showHeader: true
                                     showTypeIcons: false
+                            version: ""
+                throughput:
+                    kind: Panel
+                    spec:
+                        data:
+                            kind: QueryGroup
+                            spec:
+                                queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: clickhouse
+                                            group: grafana-clickhouse-datasource
+                                            kind: DataQuery
+                                            spec:
+                                                editorType: sql
+                                                format: 1
+                                                queryType: table
+                                                rawSql: SELECT count() / greatest(dateDiff('second', $__fromTime, $__toTime), 1) AS statements_per_s FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
+                                            version: v0
+                                        refId: A
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: clickhouse
+                                            group: grafana-clickhouse-datasource
+                                            kind: DataQuery
+                                            spec:
+                                                editorType: sql
+                                                format: 1
+                                                queryType: table
+                                                rawSql: SELECT 100.0 * countIf(err_elevel >= 21) / greatest(count(), 1) AS error_pct FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: clickhouse
+                                            group: grafana-clickhouse-datasource
+                                            kind: DataQuery
+                                            spec:
+                                                editorType: sql
+                                                format: 1
+                                                queryType: table
+                                                rawSql: SELECT 100.0 * sum(shared_blks_hit) / greatest(sum(shared_blks_hit) + sum(shared_blks_read), 1) AS hit_pct FROM pg_stat_ch.events_raw WHERE $__timeFilter(ts) AND db_name IN (${db_name:singlequote}) AND application_name IN (${application_name:singlequote}) AND (${scope:raw} = 1 OR (application_name NOT IN ('cnpg-instance-manager', 'cnpg_metrics_exporter', 'PgDog', 'barman_cloud_backup', 'db-authz', 'pgroles') AND db_name != 'postgres'))
+                                            version: v0
+                                        refId: C
+                                queryOptions: {}
+                                transformations: []
+                        description: ""
+                        id: 9.58092415e+08
+                        links: []
+                        title: Throughput, errors and buffer hits
+                        vizConfig:
+                            group: stat
+                            kind: VizConfig
+                            spec:
+                                fieldConfig:
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Statements/s
+                                            - id: unit
+                                              value: reqps
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: blue
+                                                      value: null
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Error rate
+                                            - id: unit
+                                              value: percent
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 1
+                                                    - color: red
+                                                      value: 5
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: Buffer hit ratio
+                                            - id: unit
+                                              value: percent
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: red
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 90
+                                                    - color: green
+                                                      value: 99
+                                options:
+                                    colorMode: value
+                                    graphMode: area
+                                    justifyMode: auto
+                                    orientation: vertical
+                                    percentChangeColorMode: standard
+                                    reduceOptions:
+                                        calcs:
+                                            - lastNotNull
+                                    showPercentChange: false
+                                    textMode: value_and_name
+                                    wideLayout: true
                             version: ""
                 top-by-physical-reads:
                     kind: Panel
@@ -1806,7 +1722,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1853,7 +1769,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1900,7 +1816,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -1928,55 +1844,19 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: statements-per-s
+                                                name: throughput
                                             height: 5
-                                            width: 4
+                                            width: 12
                                             x: 0
                                             "y": 3
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: p50
+                                                name: latency
                                             height: 5
-                                            width: 4
-                                            x: 4
-                                            "y": 3
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: p95
-                                            height: 5
-                                            width: 4
-                                            x: 8
-                                            "y": 3
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: p99
-                                            height: 5
-                                            width: 4
+                                            width: 12
                                             x: 12
-                                            "y": 3
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: error-rate
-                                            height: 5
-                                            width: 4
-                                            x: 16
-                                            "y": 3
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: buffer-hit
-                                            height: 5
-                                            width: 4
-                                            x: 20
                                             "y": 3
                             title: Overview — health at a glance
                         - kind: RowsLayoutRow
@@ -2026,7 +1906,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: warnings-by-sqlstate
-                                            height: 7
+                                            height: 8
                                             width: 24
                                             x: 0
                                             "y": 16
@@ -2196,7 +2076,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: missing-application-name
-                                            height: 7
+                                            height: 8
                                             width: 24
                                             x: 0
                                             "y": 9

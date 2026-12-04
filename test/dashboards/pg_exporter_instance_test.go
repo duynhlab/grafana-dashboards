@@ -24,8 +24,8 @@ func TestPGExporterInstance(t *testing.T) {
 		t.Fatalf("expected 2 variables, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 61 {
-		t.Fatalf("expected 61 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 51 {
+		t.Fatalf("expected 51 panels, got %d", len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("pg-exporter-instance", postgres.PGExporterInstance()).Build()

@@ -131,7 +131,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -207,7 +207,7 @@ spec:
                                             group: prometheus
                                             kind: DataQuery
                                             spec:
-                                                expr: sum(rate(cnpg_pg_stat_checkpointer_checkpoint_write_time{cnpg_io_cluster=~"$cluster"}[5m]))
+                                                expr: sum(rate(cnpg_pg_stat_checkpointer_write_time{cnpg_io_cluster=~"$cluster"}[5m]))
                                                 legendFormat: write
                                             version: v0
                                         refId: A
@@ -220,7 +220,7 @@ spec:
                                             group: prometheus
                                             kind: DataQuery
                                             spec:
-                                                expr: sum(rate(cnpg_pg_stat_checkpointer_checkpoint_sync_time{cnpg_io_cluster=~"$cluster"}[5m]))
+                                                expr: sum(rate(cnpg_pg_stat_checkpointer_sync_time{cnpg_io_cluster=~"$cluster"}[5m]))
                                                 legendFormat: sync
                                                 range: true
                                             version: v0
@@ -245,7 +245,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -304,7 +304,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -349,7 +349,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -447,7 +447,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -492,7 +492,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -537,7 +537,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -605,7 +605,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -849,7 +849,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -868,29 +868,29 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: locks-by-mode
-                                            height: 8
-                                            width: 12
+                                                name: blocked
+                                            height: 4
+                                            width: 24
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: blocked
+                                                name: locks-by-mode
                                             height: 8
-                                            width: 6
-                                            x: 12
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: locks-by-db
                                             height: 8
-                                            width: 6
-                                            x: 18
-                                            "y": 0
+                                            width: 12
+                                            x: 12
+                                            "y": 4
                             title: Locks & Blocking
                         - kind: RowsLayoutRow
                           spec:
@@ -927,29 +927,29 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: dead-tuple-ratio
-                                            height: 8
-                                            width: 12
+                                                name: total-dead
+                                            height: 4
+                                            width: 24
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: total-dead
+                                                name: dead-tuple-ratio
                                             height: 8
-                                            width: 6
-                                            x: 12
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: autovacuum-runs
                                             height: 8
-                                            width: 6
-                                            x: 18
-                                            "y": 0
+                                            width: 12
+                                            x: 12
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -958,7 +958,7 @@ spec:
                                             height: 9
                                             width: 12
                                             x: 0
-                                            "y": 8
+                                            "y": 12
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -967,7 +967,7 @@ spec:
                                             height: 9
                                             width: 12
                                             x: 12
-                                            "y": 8
+                                            "y": 12
                             title: Autovacuum & Bloat
                         - kind: RowsLayoutRow
                           spec:
@@ -979,29 +979,29 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: oldest-tx
-                                            height: 8
-                                            width: 12
+                                                name: idle-in-tx
+                                            height: 4
+                                            width: 24
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: idle-in-tx
+                                                name: oldest-tx
                                             height: 8
-                                            width: 6
-                                            x: 12
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: longest-query
                                             height: 8
-                                            width: 6
-                                            x: 18
-                                            "y": 0
+                                            width: 12
+                                            x: 12
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -1010,7 +1010,7 @@ spec:
                                             height: 8
                                             width: 12
                                             x: 0
-                                            "y": 8
+                                            "y": 12
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -1019,7 +1019,7 @@ spec:
                                             height: 8
                                             width: 12
                                             x: 12
-                                            "y": 8
+                                            "y": 12
                             title: Transactions & Vacuum
             links: []
             preload: false

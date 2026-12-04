@@ -21,14 +21,16 @@ func PGQueryPerformance() cog.Builder[dashboardv2.Dashboard] {
 		QueryVariable(panels.QueryVar("datname", "Database", pgqueries.DatnameLabelValues))
 
 	b = b.
-		Panel("calls", panels.StatValue("Calls / sec", "ops", nil, pgqueries.CallsPerSec, "")).
-		Panel("mean-latency", panels.StatValue("Mean latency / call", "ms", []panels.Threshold{
-			panels.Thr("green", nil), panels.Thr("yellow", panels.Ptr(50)), panels.Thr("red", panels.Ptr(200)),
-		}, pgqueries.MeanLatency, "")).
-		Panel("rows", panels.StatValue("Rows / sec", "ops", nil, pgqueries.RowsPerSec, "")).
-		Panel("cache-hit", panels.StatValue("Cache hit ratio", "percentunit", []panels.Threshold{
-			panels.Thr("red", nil), panels.Thr("yellow", panels.Ptr(0.9)), panels.Thr("green", panels.Ptr(0.99)),
-		}, pgqueries.CacheHitRate, "")).
+		Panel("overview", panels.StatGroup("Statement overview",
+			panels.StatTile{Title: "Calls / sec", Unit: "ops", Query: panels.PromQuery(pgqueries.CallsPerSec, "")},
+			panels.StatTile{Title: "Mean latency / call", Unit: "ms", Steps: []panels.Threshold{
+				panels.Thr("green", nil), panels.Thr("yellow", panels.Ptr(50)), panels.Thr("red", panels.Ptr(200)),
+			}, Query: panels.PromQuery(pgqueries.MeanLatency, "")},
+			panels.StatTile{Title: "Rows / sec", Unit: "ops", Query: panels.PromQuery(pgqueries.RowsPerSec, "")},
+			panels.StatTile{Title: "Cache hit ratio", Unit: "percentunit", Steps: []panels.Threshold{
+				panels.Thr("red", nil), panels.Thr("yellow", panels.Ptr(0.9)), panels.Thr("green", panels.Ptr(0.99)),
+			}, Query: panels.PromQuery(pgqueries.CacheHitRate, "")},
+		)).
 		Panel("top-exec", panels.SeriesExpr("Top by exec time (ms/s)", "ms", pgqueries.TopByExecTime, "{{query}}")).
 		Panel("top-calls", panels.SeriesExpr("Top by calls / sec", "ops", pgqueries.TopByCalls, "{{query}}")).
 		Panel("top-mean", panels.SeriesExpr("Top by mean latency / call", "ms", pgqueries.TopByMeanLatency, "{{query}}")).
@@ -71,12 +73,9 @@ func PGQueryPerformance() cog.Builder[dashboardv2.Dashboard] {
 		Panel("top-rows-per-call", panels.SeriesExpr("Top queries by rows per call", "short", pgqueries.TopByRowsPerCall, "{{query}}"))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Overview",
-			panels.GridItem("calls", 0, 0, 6, 6),
-			panels.GridItem("mean-latency", 6, 0, 6, 6),
-			panels.GridItem("rows", 12, 0, 6, 6),
-			panels.GridItem("cache-hit", 18, 0, 6, 6),
-		),
+		panels.Row("Overview", panels.Stack(
+			panels.Full(6, "overview"),
+		)...),
 		panels.Row("Top statements",
 			panels.GridItem("top-exec", 0, 0, 12, 8),
 			panels.GridItem("top-calls", 12, 0, 12, 8),
@@ -90,10 +89,9 @@ func PGQueryPerformance() cog.Builder[dashboardv2.Dashboard] {
 		panels.Row("Statement detail",
 			panels.GridItem("stmt-table", 0, 0, 24, 10),
 		),
-		panels.Row("Block I/O time & row efficiency",
-			panels.GridItem("io-time", 0, 0, 12, 8),
-			panels.GridItem("top-io", 12, 0, 12, 8),
-			panels.GridItem("top-rows-per-call", 0, 8, 12, 8),
-		),
+		panels.Row("Block I/O time & row efficiency", panels.Stack(
+			panels.Half(8, "io-time", "top-io"),
+			panels.Full(8, "top-rows-per-call"),
+		)...),
 	))
 }

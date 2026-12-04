@@ -91,7 +91,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -136,7 +136,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -195,7 +195,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -305,7 +305,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -378,7 +378,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -436,7 +436,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -509,7 +509,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -582,7 +582,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -697,7 +697,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -717,8 +717,8 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: collector-up
-                                            height: 8
-                                            width: 4
+                                            height: 4
+                                            width: 24
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -727,18 +727,18 @@ spec:
                                                 kind: ElementReference
                                                 name: receiver-accepted
                                             height: 8
-                                            width: 10
-                                            x: 4
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 4
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: receiver-refused
                                             height: 8
-                                            width: 10
-                                            x: 14
-                                            "y": 0
+                                            width: 12
+                                            x: 12
+                                            "y": 4
                             title: Pipeline throughput
                         - kind: RowsLayoutRow
                           spec:
@@ -795,7 +795,7 @@ spec:
                                                 kind: ElementReference
                                                 name: collector-memory
                                             height: 8
-                                            width: 8
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -804,8 +804,8 @@ spec:
                                                 kind: ElementReference
                                                 name: collector-cpu
                                             height: 8
-                                            width: 8
-                                            x: 8
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -813,9 +813,9 @@ spec:
                                                 kind: ElementReference
                                                 name: deltatocumulative
                                             height: 8
-                                            width: 8
-                                            x: 16
-                                            "y": 0
+                                            width: 24
+                                            x: 0
+                                            "y": 8
                             title: Self
             links: []
             preload: false

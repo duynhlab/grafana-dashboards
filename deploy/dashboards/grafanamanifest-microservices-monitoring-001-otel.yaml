@@ -255,65 +255,6 @@ spec:
                                         mode: multi
                                         sort: none
                             version: ""
-                otel-apdex:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: (sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", le="0.5"}[$__rate_interval])) + 0.5 * (sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", le="2"}[$__rate_interval])) - sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", le="0.5"}[$__rate_interval])))) / (sum(rate(http_server_request_duration_seconds_count{service_name=~"$app"}[$__rate_interval])) > 0 or vector(1))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: 'User satisfaction score (0-1). Satisfying: <0.5s, Tolerating: 0.5-2s, Frustrated: >2s. Formula: (satisfying + 0.5 * tolerating) / total requests. Handles zero traffic gracefully.'
-                        id: 7.05660148e+08
-                        links: []
-                        title: Apdex Score
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        color:
-                                            mode: thresholds
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: red
-                                                  value: null
-                                                - color: yellow
-                                                  value: 0.5
-                                                - color: green
-                                                  value: 0.7
-                                        unit: percentunit
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: auto
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                        fields: ""
-                                        values: false
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
                 otel-db-errors:
                     kind: Panel
                     spec:
@@ -473,125 +414,6 @@ spec:
                                     tooltip:
                                         mode: multi
                                         sort: desc
-                            version: ""
-                otel-error-rate:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: |-
-                                                    (
-                                                      sum(rate(http_server_request_duration_seconds_count{service_name=~"$app", http_response_status_code=~"5.."}[$__rate_interval]))
-                                                      /
-                                                      sum(rate(http_server_request_duration_seconds_count{service_name=~"$app"}[$__rate_interval]))
-                                                    ) * 100
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: Server-fault error ratio — matches the MicroserviceHighErrorRate alert and the availability SLO (both 5xx-only). Client 4xx are the service answering correctly; they stay visible in Error RPS (4xx/5xx), the status pie, and Client Errors (4xx).
-                        id: 1.558175093e+09
-                        links: []
-                        title: Error Rate % (5xx)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        color:
-                                            mode: thresholds
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: 0
-                                                - color: yellow
-                                                  value: 1
-                                                - color: red
-                                                  value: 5
-                                        unit: percent
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: auto
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                        fields: ""
-                                        values: false
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                otel-error-rps:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(rate(http_server_request_duration_seconds_count{service_name=~"$app", http_response_status_code=~"4..|5.."}[$__rate_interval]))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: Failed requests per second (HTTP 4xx/5xx responses). Monitor this to detect issues quickly.
-                        id: 1.641249906e+09
-                        links: []
-                        title: Error RPS (4xx/5xx)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        color:
-                                            mode: thresholds
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: red
-                                                  value: null
-                                        unit: reqps
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: auto
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                        fields: ""
-                                        values: false
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 otel-go-alloc:
                     kind: Panel
@@ -1491,125 +1313,7 @@ spec:
                                         mode: multi
                                         sort: none
                             version: ""
-                otel-p50:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: histogram_quantile(0.5, sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", http_response_status_code=~"2.."}[$__rate_interval])) by (le))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: Median response time. Represents typical user experience.
-                        id: 1.9108631e+07
-                        links: []
-                        title: 50th Percentile Response Success
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        color:
-                                            mode: thresholds
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 0.2
-                                                - color: red
-                                                  value: 0.3
-                                        unit: s
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: auto
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                        fields: ""
-                                        values: false
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                otel-p95:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", http_response_status_code=~"2.."}[$__rate_interval])) by (le))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: 95% of requests complete faster than this. Key metric for user experience.
-                        id: 2.080732708e+09
-                        links: []
-                        title: 95th Percentile Response Success
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        color:
-                                            mode: thresholds
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 0.3
-                                                - color: red
-                                                  value: 0.5
-                                        unit: s
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: auto
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                        fields: ""
-                                        values: false
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                otel-p99:
+                otel-latency:
                     kind: Panel
                     spec:
                         data:
@@ -1626,14 +1330,63 @@ spec:
                                             kind: DataQuery
                                             spec:
                                                 expr: histogram_quantile(0.99, sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", http_response_status_code=~"2.."}[$__rate_interval])) by (le))
+                                                range: true
                                             version: v0
                                         refId: A
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", http_response_status_code=~"2.."}[$__rate_interval])) by (le))
+                                                range: true
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: histogram_quantile(0.5, sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", http_response_status_code=~"2.."}[$__rate_interval])) by (le))
+                                                range: true
+                                            version: v0
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: (sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", le="0.5"}[$__rate_interval])) + 0.5 * (sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", le="2"}[$__rate_interval])) - sum(rate(http_server_request_duration_seconds_bucket{service_name=~"$app", le="0.5"}[$__rate_interval])))) / (sum(rate(http_server_request_duration_seconds_count{service_name=~"$app"}[$__rate_interval])) > 0 or vector(1))
+                                                range: true
+                                            version: v0
+                                        refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: 99% of requests complete faster than this. Detects worst-case latency and outliers.
-                        id: 1.87940128e+09
+                        description: |-
+                            Response-time percentiles of successful requests and the Apdex score built on them.
+
+                            99th Percentile Response Success: 99% of requests complete faster than this. Detects worst-case latency and outliers.
+
+                            95th Percentile Response Success: 95% of requests complete faster than this. Key metric for user experience.
+
+                            50th Percentile Response Success: Median response time. Represents typical user experience.
+
+                            Apdex Score: User satisfaction score (0-1). Satisfying: <0.5s, Tolerating: 0.5-2s, Frustrated: >2s. Formula: (satisfying + 0.5 * tolerating) / total requests. Handles zero traffic gracefully.
+                        id: 2.117508932e+09
                         links: []
-                        title: 99th Percentile Response Success
+                        title: Latency & Apdex
                         vizConfig:
                             group: stat
                             kind: VizConfig
@@ -1647,12 +1400,79 @@ spec:
                                             steps:
                                                 - color: green
                                                   value: null
-                                                - color: yellow
-                                                  value: 0.5
-                                                - color: red
-                                                  value: 1
-                                        unit: s
-                                    overrides: []
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: 99th Percentile Response Success
+                                            - id: unit
+                                              value: s
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 0.5
+                                                    - color: red
+                                                      value: 1
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: 95th Percentile Response Success
+                                            - id: unit
+                                              value: s
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 0.3
+                                                    - color: red
+                                                      value: 0.5
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: 50th Percentile Response Success
+                                            - id: unit
+                                              value: s
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 0.2
+                                                    - color: red
+                                                      value: 0.3
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: Apdex Score
+                                            - id: unit
+                                              value: percentunit
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: red
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 0.5
+                                                    - color: green
+                                                      value: 0.7
                                 options:
                                     colorMode: value
                                     graphMode: area
@@ -1665,7 +1485,7 @@ spec:
                                         fields: ""
                                         values: false
                                     showPercentChange: false
-                                    textMode: auto
+                                    textMode: value_and_name
                                     wideLayout: true
                             version: ""
                 otel-pool-connect-failures:
@@ -2451,181 +2271,7 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
-                otel-success-rate:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: |-
-                                                    (
-                                                      sum(rate(http_server_request_duration_seconds_count{service_name=~"$app", http_response_status_code!~"5.."}[$__rate_interval]))
-                                                      /
-                                                      sum(rate(http_server_request_duration_seconds_count{service_name=~"$app"}[$__rate_interval]))
-                                                    ) * 100
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: 'Complement of Error Rate % (5xx): every request the service handled correctly, including 3xx/4xx responses to client mistakes. Success + Error = 100%.'
-                        id: 1.364395806e+09
-                        links: []
-                        title: Success Rate % (non-5xx)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        color:
-                                            mode: thresholds
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: red
-                                                  value: 0
-                                                - color: yellow
-                                                  value: 95
-                                                - color: green
-                                                  value: 99
-                                        unit: percent
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: auto
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                        fields: ""
-                                        values: false
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                otel-success-rps:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(rate(http_server_request_duration_seconds_count{service_name=~"$app", http_response_status_code=~"2.."}[$__rate_interval]))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: Successful requests per second (HTTP 2xx responses). This represents productive traffic.
-                        id: 1.816561495e+09
-                        links: []
-                        title: Success RPS (2xx)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        color:
-                                            mode: thresholds
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                        unit: reqps
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: auto
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                        fields: ""
-                                        values: false
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                otel-total-requests:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(increase(http_server_request_duration_seconds_count{service_name=~"$app"}[$__range]))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: Total requests in selected time range. Correlate with traffic spikes or incidents.
-                        id: 1.919668513e+09
-                        links: []
-                        title: Total Request
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        color:
-                                            mode: thresholds
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: blue
-                                                  value: null
-                                        unit: short
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: auto
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                        fields: ""
-                                        values: false
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                otel-total-rps:
+                otel-traffic:
                     kind: Panel
                     spec:
                         data:
@@ -2642,14 +2288,103 @@ spec:
                                             kind: DataQuery
                                             spec:
                                                 expr: sum(rate(http_server_request_duration_seconds_count{service_name=~"$app"}[$__rate_interval]))
+                                                range: true
                                             version: v0
                                         refId: A
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(rate(http_server_request_duration_seconds_count{service_name=~"$app", http_response_status_code=~"2.."}[$__rate_interval]))
+                                                range: true
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(rate(http_server_request_duration_seconds_count{service_name=~"$app", http_response_status_code=~"4..|5.."}[$__rate_interval]))
+                                                range: true
+                                            version: v0
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: |-
+                                                    (
+                                                      sum(rate(http_server_request_duration_seconds_count{service_name=~"$app", http_response_status_code!~"5.."}[$__rate_interval]))
+                                                      /
+                                                      sum(rate(http_server_request_duration_seconds_count{service_name=~"$app"}[$__rate_interval]))
+                                                    ) * 100
+                                                range: true
+                                            version: v0
+                                        refId: D
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: |-
+                                                    (
+                                                      sum(rate(http_server_request_duration_seconds_count{service_name=~"$app", http_response_status_code=~"5.."}[$__rate_interval]))
+                                                      /
+                                                      sum(rate(http_server_request_duration_seconds_count{service_name=~"$app"}[$__rate_interval]))
+                                                    ) * 100
+                                                range: true
+                                            version: v0
+                                        refId: E
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(increase(http_server_request_duration_seconds_count{service_name=~"$app"}[$__range]))
+                                                range: true
+                                            version: v0
+                                        refId: F
                                 queryOptions: {}
                                 transformations: []
-                        description: Total requests per second including all HTTP status codes (2xx, 4xx, 5xx). Use this to monitor overall traffic volume.
-                        id: 1.801498186e+09
+                        description: |-
+                            Request rates, success and error ratios, and the request count over the selected range.
+
+                            Total RPS (All Requests): Total requests per second including all HTTP status codes (2xx, 4xx, 5xx). Use this to monitor overall traffic volume.
+
+                            Success RPS (2xx): Successful requests per second (HTTP 2xx responses). This represents productive traffic.
+
+                            Error RPS (4xx/5xx): Failed requests per second (HTTP 4xx/5xx responses). Monitor this to detect issues quickly.
+
+                            Success Rate % (non-5xx): Complement of Error Rate % (5xx): every request the service handled correctly, including 3xx/4xx responses to client mistakes. Success + Error = 100%.
+
+                            Error Rate % (5xx): Server-fault error ratio — matches the MicroserviceHighErrorRate alert and the availability SLO (both 5xx-only). Client 4xx are the service answering correctly; they stay visible in Error RPS (4xx/5xx), the status pie, and Client Errors (4xx).
+
+                            Total Request: Total requests in selected time range. Correlate with traffic spikes or incidents.
+                        id: 2.47316187e+08
                         links: []
-                        title: Total RPS (All Requests)
+                        title: Traffic & Errors
                         vizConfig:
                             group: stat
                             kind: VizConfig
@@ -2661,10 +2396,101 @@ spec:
                                         thresholds:
                                             mode: absolute
                                             steps:
-                                                - color: blue
+                                                - color: green
                                                   value: null
-                                        unit: reqps
-                                    overrides: []
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Total RPS (All Requests)
+                                            - id: unit
+                                              value: reqps
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: blue
+                                                      value: null
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Success RPS (2xx)
+                                            - id: unit
+                                              value: reqps
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: Error RPS (4xx/5xx)
+                                            - id: unit
+                                              value: reqps
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: red
+                                                      value: null
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: Success Rate % (non-5xx)
+                                            - id: unit
+                                              value: percent
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: red
+                                                      value: 0
+                                                    - color: yellow
+                                                      value: 95
+                                                    - color: green
+                                                      value: 99
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: E
+                                          properties:
+                                            - id: displayName
+                                              value: Error Rate % (5xx)
+                                            - id: unit
+                                              value: percent
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: 0
+                                                    - color: yellow
+                                                      value: 1
+                                                    - color: red
+                                                      value: 5
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: F
+                                          properties:
+                                            - id: displayName
+                                              value: Total Request
+                                            - id: unit
+                                              value: short
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: blue
+                                                      value: null
                                 options:
                                     colorMode: value
                                     graphMode: area
@@ -2677,7 +2503,7 @@ spec:
                                         fields: ""
                                         values: false
                                     showPercentChange: false
-                                    textMode: auto
+                                    textMode: value_and_name
                                     wideLayout: true
                             version: ""
             layout:
@@ -2694,92 +2520,20 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: otel-p99
-                                            height: 4
-                                            width: 5
+                                                name: otel-latency
+                                            height: 5
+                                            width: 24
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: otel-p95
-                                            height: 4
-                                            width: 5
-                                            x: 5
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: otel-p50
-                                            height: 4
-                                            width: 5
-                                            x: 10
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: otel-total-rps
-                                            height: 4
-                                            width: 5
-                                            x: 15
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: otel-success-rps
-                                            height: 4
-                                            width: 4
-                                            x: 20
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: otel-error-rps
-                                            height: 4
-                                            width: 5
+                                                name: otel-traffic
+                                            height: 5
+                                            width: 24
                                             x: 0
-                                            "y": 4
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: otel-success-rate
-                                            height: 4
-                                            width: 5
-                                            x: 5
-                                            "y": 4
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: otel-error-rate
-                                            height: 4
-                                            width: 5
-                                            x: 10
-                                            "y": 4
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: otel-apdex
-                                            height: 4
-                                            width: 5
-                                            x: 15
-                                            "y": 4
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: otel-total-requests
-                                            height: 4
-                                            width: 4
-                                            x: 20
-                                            "y": 4
+                                            "y": 5
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
@@ -2788,7 +2542,7 @@ spec:
                                             height: 15
                                             width: 24
                                             x: 0
-                                            "y": 8
+                                            "y": 10
                             title: Overview & Key Metrics
                         - kind: RowsLayoutRow
                           spec:

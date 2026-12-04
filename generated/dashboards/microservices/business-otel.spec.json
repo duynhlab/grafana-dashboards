@@ -48,7 +48,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -111,7 +111,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -174,7 +174,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -237,7 +237,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -300,7 +300,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -363,7 +363,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -426,7 +426,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -593,7 +593,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -676,7 +676,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -813,7 +813,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -876,7 +876,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1178,7 +1178,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1319,7 +1319,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1382,7 +1382,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1445,7 +1445,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1508,7 +1508,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1653,7 +1653,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1820,7 +1820,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1883,7 +1883,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2028,7 +2028,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2091,7 +2091,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2154,7 +2154,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2311,7 +2311,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2455,7 +2455,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2518,7 +2518,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2581,7 +2581,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2644,7 +2644,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2707,7 +2707,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -2744,7 +2744,7 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 6,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -2755,26 +2755,13 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 6,
+                      "x": 12,
                       "y": 0,
-                      "width": 9,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "pay-authorization"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 15,
-                      "y": 0,
-                      "width": 9,
-                      "height": 8,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "pay-operations"
                       }
                     }
                   },
@@ -2787,7 +2774,7 @@
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "pay-provider-latency"
+                        "name": "pay-operations"
                       }
                     }
                   },
@@ -2801,6 +2788,19 @@
                       "element": {
                         "kind": "ElementReference",
                         "name": "pay-reconciliation"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "GridLayoutItem",
+                    "spec": {
+                      "x": 0,
+                      "y": 16,
+                      "width": 24,
+                      "height": 8,
+                      "element": {
+                        "kind": "ElementReference",
+                        "name": "pay-provider-latency"
                       }
                     }
                   }
@@ -2823,6 +2823,32 @@
                       "x": 0,
                       "y": 0,
                       "width": 12,
+                      "height": 5,
+                      "element": {
+                        "kind": "ElementReference",
+                        "name": "order-failed-compensations"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "GridLayoutItem",
+                    "spec": {
+                      "x": 12,
+                      "y": 0,
+                      "width": 12,
+                      "height": 5,
+                      "element": {
+                        "kind": "ElementReference",
+                        "name": "order-average-value"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "GridLayoutItem",
+                    "spec": {
+                      "x": 0,
+                      "y": 5,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -2834,25 +2860,12 @@
                     "kind": "GridLayoutItem",
                     "spec": {
                       "x": 12,
-                      "y": 0,
-                      "width": 6,
+                      "y": 5,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "order-failed-compensations"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 18,
-                      "y": 0,
-                      "width": 6,
-                      "height": 8,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "order-average-value"
+                        "name": "order-compensation-steps"
                       }
                     }
                   },
@@ -2860,7 +2873,7 @@
                     "kind": "GridLayoutItem",
                     "spec": {
                       "x": 0,
-                      "y": 8,
+                      "y": 13,
                       "width": 12,
                       "height": 8,
                       "element": {
@@ -2873,25 +2886,12 @@
                     "kind": "GridLayoutItem",
                     "spec": {
                       "x": 12,
-                      "y": 8,
+                      "y": 13,
                       "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "order-stock-reservation"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 0,
-                      "y": 16,
-                      "width": 24,
-                      "height": 8,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "order-compensation-steps"
                       }
                     }
                   }
@@ -2980,7 +2980,7 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 6,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -2991,26 +2991,13 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 6,
+                      "x": 12,
                       "y": 0,
-                      "width": 9,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "product-cache-gets"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 15,
-                      "y": 0,
-                      "width": 9,
-                      "height": 8,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "product-stock-reservation"
                       }
                     }
                   },
@@ -3037,6 +3024,19 @@
                       "element": {
                         "kind": "ElementReference",
                         "name": "product-cache-use-time"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "GridLayoutItem",
+                    "spec": {
+                      "x": 0,
+                      "y": 16,
+                      "width": 24,
+                      "height": 8,
+                      "element": {
+                        "kind": "ElementReference",
+                        "name": "product-stock-reservation"
                       }
                     }
                   }
@@ -3205,7 +3205,7 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 18,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -3216,9 +3216,9 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 18,
+                      "x": 12,
                       "y": 0,
-                      "width": 6,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -3298,7 +3298,7 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 6,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -3309,26 +3309,13 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 6,
+                      "x": 12,
                       "y": 0,
-                      "width": 9,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "checkout-sessions-expired"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 15,
-                      "y": 0,
-                      "width": 9,
-                      "height": 8,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "checkout-promo"
                       }
                     }
                   },
@@ -3341,7 +3328,7 @@
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "checkout-price-changed"
+                        "name": "checkout-promo"
                       }
                     }
                   },
@@ -3351,6 +3338,19 @@
                       "x": 12,
                       "y": 8,
                       "width": 12,
+                      "height": 8,
+                      "element": {
+                        "kind": "ElementReference",
+                        "name": "checkout-price-changed"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "GridLayoutItem",
+                    "spec": {
+                      "x": 0,
+                      "y": 16,
+                      "width": 24,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",

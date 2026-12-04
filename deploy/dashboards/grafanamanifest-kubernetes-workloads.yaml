@@ -64,7 +64,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -109,7 +109,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -154,7 +154,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -199,7 +199,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -244,7 +244,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -289,7 +289,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -334,7 +334,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -393,7 +393,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -438,7 +438,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -483,7 +483,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -528,7 +528,7 @@ spec:
                                         calcs: []
                                         displayMode: list
                                         placement: bottom
-                                        showLegend: false
+                                        showLegend: true
                                     tooltip:
                                         mode: ""
                                         sort: ""
@@ -549,7 +549,7 @@ spec:
                                                 kind: ElementReference
                                                 name: cpu-by-workload
                                             height: 8
-                                            width: 8
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -558,8 +558,8 @@ spec:
                                                 kind: ElementReference
                                                 name: memory-by-workload
                                             height: 8
-                                            width: 8
-                                            x: 8
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -567,9 +567,9 @@ spec:
                                                 kind: ElementReference
                                                 name: restarts-by-workload
                                             height: 8
-                                            width: 8
-                                            x: 16
-                                            "y": 0
+                                            width: 24
+                                            x: 0
+                                            "y": 8
                             title: Workloads in $namespace
                         - kind: RowsLayoutRow
                           spec:
@@ -583,7 +583,7 @@ spec:
                                                 kind: ElementReference
                                                 name: cpu-by-pod
                                             height: 8
-                                            width: 8
+                                            width: 24
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -592,18 +592,18 @@ spec:
                                                 kind: ElementReference
                                                 name: cpu-vs-requests
                                             height: 8
-                                            width: 8
-                                            x: 8
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: cpu-throttling
                                             height: 8
-                                            width: 8
-                                            x: 16
-                                            "y": 0
+                                            width: 12
+                                            x: 12
+                                            "y": 8
                             title: CPU
                         - kind: RowsLayoutRow
                           spec:

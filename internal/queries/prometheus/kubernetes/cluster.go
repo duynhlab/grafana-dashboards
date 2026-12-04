@@ -31,7 +31,7 @@ const (
 	CPURequestsVsCapacity  = `sum(kube_pod_container_resource_requests{resource="cpu"}) / sum(kube_node_status_allocatable{resource="cpu"})`
 	MemoryRequestsCapacity = `sum(kube_pod_container_resource_requests{resource="memory"}) / sum(kube_node_status_allocatable{resource="memory"})`
 
-	DeploymentMismatches  = `count(kube_deployment_spec_replicas != kube_deployment_status_ready_replicas)`
+	DeploymentMismatches  = `count(kube_deployment_spec_replicas != kube_deployment_status_replicas_ready)`
 	StatefulSetMismatches = `count(kube_statefulset_status_replicas_ready != kube_statefulset_status_replicas)`
 	CrashLoopingPods      = `count(max_over_time(kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"}[$__rate_interval]) == 1)`
 	OOMEvents1h           = `sum(increase(kube_pod_container_status_last_terminated_reason{reason="OOMKilled"}[1h]))`

@@ -5,7 +5,6 @@ import (
 	"github.com/grafana/grafana-foundation-sdk/go/dashboardv2"
 	"github.com/grafana/grafana-foundation-sdk/go/gauge"
 	"github.com/grafana/grafana-foundation-sdk/go/stat"
-	"github.com/grafana/grafana-foundation-sdk/go/timeseries"
 )
 
 func Stat(title, expr, legend string) cog.Builder[dashboardv2.PanelKind] {
@@ -26,7 +25,7 @@ func TimeSeries(title string, queries ...cog.Builder[dashboardv2.PanelQueryKind]
 	return dashboardv2.NewPanelBuilder().
 		Title(title).
 		Data(queryGroup(queries...)).
-		Visualization(timeseries.NewVisualizationV2Builder())
+		Visualization(seriesViz())
 }
 
 func TimeSeriesExpr(title, expr, legend string) cog.Builder[dashboardv2.PanelKind] {

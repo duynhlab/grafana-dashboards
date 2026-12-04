@@ -70,52 +70,47 @@ func KEDA() cog.Builder[dashboardv2.Dashboard] {
 		)).
 
 		// Row: KEDA health
-		Panel("operator-up", panels.StatValue("Operator up", "", []panels.Threshold{
-			panels.Thr("red", nil),
-			panels.Thr("green", panels.Ptr(1)),
-		}, k8squeries.KedaOperatorUp, "")).
-		Panel("metrics-adapter-up", panels.StatValue("Metrics adapter up", "", []panels.Threshold{
-			panels.Thr("red", nil),
-			panels.Thr("green", panels.Ptr(1)),
-		}, k8squeries.KedaMetricsAdapterUp, "")).
-		Panel("scaledobjects-registered", panels.StatValue("ScaledObjects registered", "", []panels.Threshold{
-			panels.Thr("green", nil),
-		}, k8squeries.KedaScaledObjectsRegistered, "")).
-		Panel("temporal-triggers-registered", panels.StatValue("temporal triggers registered", "", []panels.Threshold{
-			panels.Thr("green", nil),
-		}, k8squeries.KedaTemporalTriggersRegistered, "")).
-		Panel("keda-version", panels.StatValue("KEDA version", "none", []panels.Threshold{
-			panels.Thr("green", nil),
-		}, k8squeries.KedaBuildInfo, "")).
+		Panel("health", panels.StatGroup("KEDA health",
+			panels.StatTile{Title: "Operator up", Steps: []panels.Threshold{
+				panels.Thr("red", nil),
+				panels.Thr("green", panels.Ptr(1)),
+			}, Query: panels.PromQuery(k8squeries.KedaOperatorUp, "")},
+			panels.StatTile{Title: "Metrics adapter up", Steps: []panels.Threshold{
+				panels.Thr("red", nil),
+				panels.Thr("green", panels.Ptr(1)),
+			}, Query: panels.PromQuery(k8squeries.KedaMetricsAdapterUp, "")},
+			panels.StatTile{Title: "ScaledObjects registered", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+			}, Query: panels.PromQuery(k8squeries.KedaScaledObjectsRegistered, "")},
+			panels.StatTile{Title: "temporal triggers registered", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+			}, Query: panels.PromQuery(k8squeries.KedaTemporalTriggersRegistered, "")},
+			// Named from the series' version label, which the value (1) cannot show.
+			panels.StatTile{Title: "KEDA version ${__field.labels.version}", Unit: "none", Steps: []panels.Threshold{
+				panels.Thr("green", nil),
+			}, Query: panels.PromQuery(k8squeries.KedaBuildInfo, "")},
+		)).
 		Panel("scale-loop-latency", panels.Series("Scale-loop latency (internal)", "s",
 			panels.PromQuery(k8squeries.KedaScaleLoopLatency, "{{scaledObject}}"),
 		))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Scaler — what KEDA computed",
-			panels.GridItem("scaler-metric-value", 0, 0, 12, 8),
-			panels.GridItem("desired-vs-target", 12, 0, 12, 8),
-			panels.GridItem("scaler-active", 0, 8, 12, 6),
-			panels.GridItem("scaler-metric-latency", 12, 8, 12, 6),
-			panels.GridItem("scaler-errors", 0, 14, 12, 7),
-			panels.GridItem("scaledobject-errors", 12, 14, 12, 7),
-		),
+		panels.Row("Scaler — what KEDA computed", panels.Stack(
+			panels.Half(8, "scaler-metric-value", "desired-vs-target"),
+			panels.Half(8, "scaler-active", "scaler-metric-latency"),
+			panels.Half(8, "scaler-errors", "scaledobject-errors"),
+		)...),
 		panels.Row("Scale target — what the HPA did",
 			panels.GridItem("current-vs-max-replicas", 0, 0, 12, 8),
 			panels.GridItem("replica-changes", 12, 0, 12, 8),
 		),
-		panels.Row("Temporal — the signal being scaled on",
-			panels.GridItem("taskqueue-backlog", 0, 0, 8, 8),
-			panels.GridItem("worker-replicas", 8, 0, 8, 8),
-			panels.GridItem("schedule-to-start-p99", 16, 0, 8, 8),
-		),
-		panels.Row("KEDA health",
-			panels.GridItem("operator-up", 0, 0, 4, 5),
-			panels.GridItem("metrics-adapter-up", 4, 0, 4, 5),
-			panels.GridItem("scaledobjects-registered", 8, 0, 4, 5),
-			panels.GridItem("temporal-triggers-registered", 12, 0, 4, 5),
-			panels.GridItem("keda-version", 16, 0, 8, 5),
-			panels.GridItem("scale-loop-latency", 0, 5, 24, 6),
-		),
+		panels.Row("Temporal — the signal being scaled on", panels.Stack(
+			panels.Half(8, "taskqueue-backlog", "schedule-to-start-p99"),
+			panels.Full(8, "worker-replicas"),
+		)...),
+		panels.Row("KEDA health", panels.Stack(
+			panels.Full(5, "health"),
+			panels.Full(8, "scale-loop-latency"),
+		)...),
 	))
 }

@@ -24,8 +24,16 @@ func TestRedSpanMetrics(t *testing.T) {
 		t.Fatalf("expected 1 variable, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 8 {
-		t.Fatalf("expected 8 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 5 {
+		t.Fatalf("expected 5 panels, got %d", len(dash.Elements))
+	}
+	for _, gone := range []string{"spanmetrics-total-rps", "spanmetrics-error-rate", "spanmetrics-p95", "spanmetrics-services-reporting"} {
+		if _, ok := dash.Elements[gone]; ok {
+			t.Fatalf("element %s should be folded into spanmetrics-overview", gone)
+		}
+	}
+	if _, ok := dash.Elements["spanmetrics-overview"]; !ok {
+		t.Fatalf("missing element spanmetrics-overview")
 	}
 
 	manifest, err := dashboardv2.Manifest("red-spanmetrics", microservices.RedSpanMetrics()).Build()

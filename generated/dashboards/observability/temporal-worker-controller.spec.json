@@ -48,7 +48,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -131,7 +131,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -297,7 +297,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -504,7 +504,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -567,7 +567,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -650,7 +650,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -713,7 +713,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -724,6 +724,8 @@
             "fieldConfig": {
               "defaults": {
                 "unit": "percentunit",
+                "min": 0,
+                "max": 1,
                 "custom": {}
               },
               "overrides": []
@@ -776,7 +778,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -859,7 +861,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -922,7 +924,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -985,7 +987,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1068,7 +1070,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1151,7 +1153,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1214,7 +1216,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1297,7 +1299,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {
@@ -1380,7 +1382,7 @@
               "legend": {
                 "displayMode": "list",
                 "placement": "bottom",
-                "showLegend": false,
+                "showLegend": true,
                 "calcs": []
               },
               "tooltip": {

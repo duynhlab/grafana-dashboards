@@ -12,19 +12,12 @@ import (
 )
 
 // otelSourcePanelTitles is every panel of the helm-charts source board, in its
-// order. The port is 1:1, so the generated board must carry exactly these.
+// order, except that the source's ten overview tiles are folded into two stat
+// panels (otelFoldedTiles). The generated board must carry exactly these.
 var otelSourcePanelTitles = []string{
 	// Overview & Key Metrics
-	"99th Percentile Response Success",
-	"95th Percentile Response Success",
-	"50th Percentile Response Success",
-	"Total RPS (All Requests)",
-	"Success RPS (2xx)",
-	"Error RPS (4xx/5xx)",
-	"Success Rate % (non-5xx)",
-	"Error Rate % (5xx)",
-	"Apdex Score",
-	"Total Request",
+	"Latency & Apdex",
+	"Traffic & Errors",
 	// Traffic & Requests
 	"Status Code Distribution",
 	"Total Requests by Endpoint",
@@ -66,7 +59,7 @@ var otelSourcePanelTitles = []string{
 // otelAddedPanels are the panels the board adds to the port, keyed by the
 // source title they follow.
 var otelAddedPanels = map[string][]string{
-	"Total Request":                      {"Running versions"},
+	"Traffic & Errors":                   {"Running versions"},
 	"Pool contention (waiting acquires)": {"Pool dead connections replaced", "Pool connect failures"},
 }
 
@@ -83,6 +76,27 @@ var otelLinkedPanels = map[string]string{
 	"DB operation errors":                "${__field.labels.service_name}",
 	"Pool dead connections replaced":     "${__field.labels.service_name}",
 	"Pool connect failures":              "${__field.labels.service_name}",
+}
+
+// otelFoldedTiles are the source's overview stat tiles, by the panel that now
+// carries them, in the order the panel shows them. Each tile must survive as a
+// displayName override on its own ref id, with its description kept in the
+// panel's description.
+var otelFoldedTiles = map[string][]string{
+	"Latency & Apdex": {
+		"99th Percentile Response Success",
+		"95th Percentile Response Success",
+		"50th Percentile Response Success",
+		"Apdex Score",
+	},
+	"Traffic & Errors": {
+		"Total RPS (All Requests)",
+		"Success RPS (2xx)",
+		"Error RPS (4xx/5xx)",
+		"Success Rate % (non-5xx)",
+		"Error Rate % (5xx)",
+		"Total Request",
+	},
 }
 
 var otelSourceRowTitles = []string{
@@ -224,6 +238,38 @@ func TestMicroservicesOTel(t *testing.T) {
 			if strings.Contains(q.Spec.Query.Spec.Expr, "[$rate]") {
 				t.Errorf("%q: still uses the legacy $rate window", title)
 			}
+		}
+	}
+
+	// Each folded tile keeps its own query, name, unit, thresholds and
+	// description inside the panel that carries it.
+	for group, tiles := range otelFoldedTiles {
+		panel := byTitle[group]
+		if len(panel.Spec.Data.Spec.Queries) != len(tiles) {
+			t.Fatalf("%q: expected %d queries, got %d", group, len(tiles), len(panel.Spec.Data.Spec.Queries))
+		}
+		overrides := panel.Spec.VizConfig.Spec.FieldConfig.Overrides
+		if len(overrides) != len(tiles) {
+			t.Fatalf("%q: expected %d overrides, got %d", group, len(tiles), len(overrides))
+		}
+		for i, tile := range tiles {
+			o := overrides[i]
+			if o.Matcher.ID != "byFrameRefID" || o.Matcher.Options != string(rune('A'+i)) {
+				t.Errorf("%q: tile %q matcher %+v", group, tile, o.Matcher)
+			}
+			props := map[string]any{}
+			for _, p := range o.Properties {
+				props[p.ID] = p.Value
+			}
+			if props["displayName"] != tile || props["unit"] == nil || props["thresholds"] == nil {
+				t.Errorf("%q: tile %q override %v", group, tile, props)
+			}
+			if !strings.Contains(panel.Spec.Description, tile+": ") {
+				t.Errorf("%q: description lost tile %q", group, tile)
+			}
+		}
+		if !strings.Contains(string(panel.Spec.VizConfig.Spec.Options), `"graphMode":"area"`) {
+			t.Errorf("%q: lost the tile sparkline", group)
 		}
 	}
 

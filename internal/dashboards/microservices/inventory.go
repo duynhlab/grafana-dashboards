@@ -47,13 +47,12 @@ func InventoryOverview() cog.Builder[dashboardv2.Dashboard] {
 			panels.GridItem("inventory-reservation-outcomes", 0, 3, 12, 8),
 			panels.GridItem("inventory-check-outcomes", 12, 3, 12, 8),
 		),
-		panels.Row("gRPC RED — InventoryService",
-			panels.GridItem("inventory-grpc-rate", 0, 0, 8, 8),
-			panels.GridItem("inventory-grpc-error-ratio", 8, 0, 8, 8),
-			panels.GridItem("inventory-grpc-p95", 16, 0, 8, 8),
-		),
-		panels.Row("Database (product-db via PgDog)",
-			panels.GridItem("inventory-db-p95", 0, 0, 12, 8),
-		),
+		panels.Row("gRPC RED — InventoryService", panels.Stack(
+			panels.Half(8, "inventory-grpc-rate", "inventory-grpc-error-ratio"),
+			panels.Full(8, "inventory-grpc-p95"),
+		)...),
+		panels.Row("Database (product-db via PgDog)", panels.Stack(
+			panels.Full(8, "inventory-db-p95"),
+		)...),
 	))
 }
