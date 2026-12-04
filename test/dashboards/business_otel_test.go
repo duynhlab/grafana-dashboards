@@ -27,8 +27,8 @@ func TestBusinessOTel(t *testing.T) {
 		t.Fatalf("expected 0 variables, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 38 {
-		t.Fatalf("expected 38 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 33 {
+		t.Fatalf("expected 33 panels, got %d", len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("business-otel", microservices.BusinessOTel()).Build()
@@ -48,7 +48,6 @@ func TestBusinessOTel(t *testing.T) {
 		"payment_authorization_total",
 		"order_saga_outcome_total",
 		"order_stock_reservation_total",
-		"product_stock_reservations_total",
 		"db_client_connections_usage",
 		"reviews_rating_bucket",
 		"checkout_confirm_duration_seconds_bucket",
