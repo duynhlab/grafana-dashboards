@@ -36,3 +36,26 @@ func thresholdsConfig(steps []Threshold) dashboardv2.ThresholdsConfig {
 	}
 	return dashboardv2.ThresholdsConfig{Mode: dashboardv2.ThresholdsModeAbsolute, Steps: out}
 }
+
+// axisRanged pins a panel's min and max, applied to the built panel like
+// Describe so any helper can take it.
+type axisRanged struct {
+	panel    cog.Builder[dashboardv2.PanelKind]
+	min, max float64
+}
+
+func (a axisRanged) Build() (dashboardv2.PanelKind, error) {
+	p, err := a.panel.Build()
+	if err != nil {
+		return dashboardv2.PanelKind{}, err
+	}
+	p.Spec.VizConfig.Spec.FieldConfig.Defaults.Min = Ptr(a.min)
+	p.Spec.VizConfig.Spec.FieldConfig.Defaults.Max = Ptr(a.max)
+	return p, nil
+}
+
+// AxisRange fixes a panel's value range. Use it on a ratio: unbounded, an
+// all-zero percentunit series auto-scales to 0..100 and reads 0–10000 %.
+func AxisRange(min, max float64, panel cog.Builder[dashboardv2.PanelKind]) cog.Builder[dashboardv2.PanelKind] {
+	return axisRanged{panel: panel, min: min, max: max}
+}

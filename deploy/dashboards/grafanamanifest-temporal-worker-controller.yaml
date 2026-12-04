@@ -529,6 +529,8 @@ spec:
                                 fieldConfig:
                                     defaults:
                                         custom: {}
+                                        max: 1
+                                        min: 0
                                         unit: percentunit
                                     overrides: []
                                 options:
