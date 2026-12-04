@@ -1,6 +1,8 @@
 package microservices
 
 import (
+	"strings"
+
 	"github.com/grafana/grafana-foundation-sdk/go/cog"
 	"github.com/grafana/grafana-foundation-sdk/go/common"
 	"github.com/grafana/grafana-foundation-sdk/go/dashboardv2"
@@ -45,22 +47,51 @@ func otelColor(mode dashboardv2.FieldColorModeId) cog.Builder[dashboardv2.FieldC
 	return dashboardv2.NewFieldColorBuilder().Mode(mode)
 }
 
-// otelStat is the overview tile: the value coloured by its thresholds over an
-// area sparkline, reduced to the last non-null sample.
-func otelStat(title, description, unit string, steps []panels.Threshold, expr string) cog.Builder[dashboardv2.PanelKind] {
+// otelStatTile is one overview figure: what the source drew as a stat panel
+// of its own, with its title, description, unit and thresholds.
+type otelStatTile struct {
+	Title       string
+	Description string
+	Unit        string
+	Steps       []panels.Threshold
+	Expr        string
+}
+
+// otelStatGroup folds a line of overview tiles into one stat panel, keeping the
+// source tile's look: each value coloured by its own thresholds over an area
+// sparkline, reduced to the last non-null sample. Title, unit and thresholds
+// are overrides on the tile's ref id (A, B, C...), and the tile descriptions
+// are combined into the panel description so none is lost.
+func otelStatGroup(title, description string, tiles ...otelStatTile) cog.Builder[dashboardv2.PanelKind] {
 	viz := stat.NewVisualizationV2Builder().
-		Unit(unit).
 		ColorScheme(otelColor(dashboardv2.FieldColorModeIdThresholds)).
-		Thresholds(otelThresholds(steps)).
+		Thresholds(otelThresholds([]panels.Threshold{panels.Thr("green", nil)})).
 		ColorMode(common.BigValueColorModeValue).
 		GraphMode(common.BigValueGraphModeArea).
 		JustifyMode(common.BigValueJustifyModeAuto).
+		TextMode(common.BigValueTextModeValueAndName).
 		Orientation(common.VizOrientationAuto).
 		ReduceOptions(common.NewReduceDataOptionsBuilder().
 			Calcs([]string{"lastNotNull"}).
 			Fields("").
 			Values(false))
-	return otelPanel(title, description, viz, panels.PromQuery(expr, ""))
+	queries := make([]cog.Builder[dashboardv2.PanelQueryKind], 0, len(tiles))
+	lines := []string{description}
+	for i, tile := range tiles {
+		refID := string(rune('A' + i))
+		queries = append(queries, panels.Query(refID, tile.Expr, ""))
+		steps := make([]dashboardv2.Threshold, 0, len(tile.Steps))
+		for _, st := range tile.Steps {
+			steps = append(steps, dashboardv2.Threshold{Color: st.Color, Value: st.Value})
+		}
+		viz = viz.OverrideByQuery(refID, []dashboardv2.DynamicConfigValue{
+			{Id: "displayName", Value: tile.Title},
+			{Id: "unit", Value: tile.Unit},
+			{Id: "thresholds", Value: dashboardv2.ThresholdsConfig{Mode: dashboardv2.ThresholdsModeAbsolute, Steps: steps}},
+		})
+		lines = append(lines, tile.Title+": "+tile.Description)
+	}
+	return otelPanel(title, strings.Join(lines, "\n\n"), viz, queries...)
 }
 
 // otelPie is a categorical breakdown with a table legend showing both the value

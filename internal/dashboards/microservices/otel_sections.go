@@ -14,60 +14,108 @@ import (
 func otelOverview(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuilder {
 	return b.
 		Panel("otel-running-versions", otelRunningVersions()).
-		Panel("otel-p99", otelStat("99th Percentile Response Success",
-			"99% of requests complete faster than this. Detects worst-case latency and outliers.",
-			"s", []panels.Threshold{
-				panels.Thr("green", nil),
-				panels.Thr("yellow", panels.Ptr(0.5)),
-				panels.Thr("red", panels.Ptr(1)),
-			}, msqueries.OTelP99SuccessLatency)).
-		Panel("otel-p95", otelStat("95th Percentile Response Success",
-			"95% of requests complete faster than this. Key metric for user experience.",
-			"s", []panels.Threshold{
-				panels.Thr("green", nil),
-				panels.Thr("yellow", panels.Ptr(0.3)),
-				panels.Thr("red", panels.Ptr(0.5)),
-			}, msqueries.OTelP95SuccessLatency)).
-		Panel("otel-p50", otelStat("50th Percentile Response Success",
-			"Median response time. Represents typical user experience.",
-			"s", []panels.Threshold{
-				panels.Thr("green", nil),
-				panels.Thr("yellow", panels.Ptr(0.2)),
-				panels.Thr("red", panels.Ptr(0.3)),
-			}, msqueries.OTelP50SuccessLatency)).
-		Panel("otel-total-rps", otelStat("Total RPS (All Requests)",
-			"Total requests per second including all HTTP status codes (2xx, 4xx, 5xx). Use this to monitor overall traffic volume.",
-			"reqps", []panels.Threshold{panels.Thr("blue", nil)}, msqueries.OTelTotalRPS)).
-		Panel("otel-success-rps", otelStat("Success RPS (2xx)",
-			"Successful requests per second (HTTP 2xx responses). This represents productive traffic.",
-			"reqps", []panels.Threshold{panels.Thr("green", nil)}, msqueries.OTelSuccessRPS)).
-		Panel("otel-error-rps", otelStat("Error RPS (4xx/5xx)",
-			"Failed requests per second (HTTP 4xx/5xx responses). Monitor this to detect issues quickly.",
-			"reqps", []panels.Threshold{panels.Thr("red", nil)}, msqueries.OTelErrorRPS)).
-		Panel("otel-success-rate", otelStat("Success Rate % (non-5xx)",
-			"Complement of Error Rate % (5xx): every request the service handled correctly, including 3xx/4xx responses to client mistakes. Success + Error = 100%.",
-			"percent", []panels.Threshold{
-				panels.Thr("red", panels.Ptr(0)),
-				panels.Thr("yellow", panels.Ptr(95)),
-				panels.Thr("green", panels.Ptr(99)),
-			}, msqueries.OTelSuccessRatePct)).
-		Panel("otel-error-rate", otelStat("Error Rate % (5xx)",
-			"Server-fault error ratio — matches the MicroserviceHighErrorRate alert and the availability SLO (both 5xx-only). Client 4xx are the service answering correctly; they stay visible in Error RPS (4xx/5xx), the status pie, and Client Errors (4xx).",
-			"percent", []panels.Threshold{
-				panels.Thr("green", panels.Ptr(0)),
-				panels.Thr("yellow", panels.Ptr(1)),
-				panels.Thr("red", panels.Ptr(5)),
-			}, msqueries.OTelErrorRatePct)).
-		Panel("otel-apdex", otelStat("Apdex Score",
-			"User satisfaction score (0-1). Satisfying: <0.5s, Tolerating: 0.5-2s, Frustrated: >2s. Formula: (satisfying + 0.5 * tolerating) / total requests. Handles zero traffic gracefully.",
-			"percentunit", []panels.Threshold{
-				panels.Thr("red", nil),
-				panels.Thr("yellow", panels.Ptr(0.5)),
-				panels.Thr("green", panels.Ptr(0.7)),
-			}, msqueries.OTelApdex)).
-		Panel("otel-total-requests", otelStat("Total Request",
-			"Total requests in selected time range. Correlate with traffic spikes or incidents.",
-			"short", []panels.Threshold{panels.Thr("blue", nil)}, msqueries.OTelTotalRequests))
+		// The source's ten overview tiles, folded into two panels so each grid
+		// line holds one panel: latency with Apdex, then traffic and errors.
+		Panel("otel-latency", otelStatGroup("Latency & Apdex",
+			"Response-time percentiles of successful requests and the Apdex score built on them.",
+			otelStatTile{
+				Title:       "99th Percentile Response Success",
+				Description: "99% of requests complete faster than this. Detects worst-case latency and outliers.",
+				Unit:        "s",
+				Steps: []panels.Threshold{
+					panels.Thr("green", nil),
+					panels.Thr("yellow", panels.Ptr(0.5)),
+					panels.Thr("red", panels.Ptr(1)),
+				},
+				Expr: msqueries.OTelP99SuccessLatency,
+			},
+			otelStatTile{
+				Title:       "95th Percentile Response Success",
+				Description: "95% of requests complete faster than this. Key metric for user experience.",
+				Unit:        "s",
+				Steps: []panels.Threshold{
+					panels.Thr("green", nil),
+					panels.Thr("yellow", panels.Ptr(0.3)),
+					panels.Thr("red", panels.Ptr(0.5)),
+				},
+				Expr: msqueries.OTelP95SuccessLatency,
+			},
+			otelStatTile{
+				Title:       "50th Percentile Response Success",
+				Description: "Median response time. Represents typical user experience.",
+				Unit:        "s",
+				Steps: []panels.Threshold{
+					panels.Thr("green", nil),
+					panels.Thr("yellow", panels.Ptr(0.2)),
+					panels.Thr("red", panels.Ptr(0.3)),
+				},
+				Expr: msqueries.OTelP50SuccessLatency,
+			},
+			otelStatTile{
+				Title:       "Apdex Score",
+				Description: "User satisfaction score (0-1). Satisfying: <0.5s, Tolerating: 0.5-2s, Frustrated: >2s. Formula: (satisfying + 0.5 * tolerating) / total requests. Handles zero traffic gracefully.",
+				Unit:        "percentunit",
+				Steps: []panels.Threshold{
+					panels.Thr("red", nil),
+					panels.Thr("yellow", panels.Ptr(0.5)),
+					panels.Thr("green", panels.Ptr(0.7)),
+				},
+				Expr: msqueries.OTelApdex,
+			},
+		)).
+		Panel("otel-traffic", otelStatGroup("Traffic & Errors",
+			"Request rates, success and error ratios, and the request count over the selected range.",
+			otelStatTile{
+				Title:       "Total RPS (All Requests)",
+				Description: "Total requests per second including all HTTP status codes (2xx, 4xx, 5xx). Use this to monitor overall traffic volume.",
+				Unit:        "reqps",
+				Steps:       []panels.Threshold{panels.Thr("blue", nil)},
+				Expr:        msqueries.OTelTotalRPS,
+			},
+			otelStatTile{
+				Title:       "Success RPS (2xx)",
+				Description: "Successful requests per second (HTTP 2xx responses). This represents productive traffic.",
+				Unit:        "reqps",
+				Steps:       []panels.Threshold{panels.Thr("green", nil)},
+				Expr:        msqueries.OTelSuccessRPS,
+			},
+			otelStatTile{
+				Title:       "Error RPS (4xx/5xx)",
+				Description: "Failed requests per second (HTTP 4xx/5xx responses). Monitor this to detect issues quickly.",
+				Unit:        "reqps",
+				Steps:       []panels.Threshold{panels.Thr("red", nil)},
+				Expr:        msqueries.OTelErrorRPS,
+			},
+			otelStatTile{
+				Title:       "Success Rate % (non-5xx)",
+				Description: "Complement of Error Rate % (5xx): every request the service handled correctly, including 3xx/4xx responses to client mistakes. Success + Error = 100%.",
+				Unit:        "percent",
+				Steps: []panels.Threshold{
+					panels.Thr("red", panels.Ptr(0)),
+					panels.Thr("yellow", panels.Ptr(95)),
+					panels.Thr("green", panels.Ptr(99)),
+				},
+				Expr: msqueries.OTelSuccessRatePct,
+			},
+			otelStatTile{
+				Title:       "Error Rate % (5xx)",
+				Description: "Server-fault error ratio — matches the MicroserviceHighErrorRate alert and the availability SLO (both 5xx-only). Client 4xx are the service answering correctly; they stay visible in Error RPS (4xx/5xx), the status pie, and Client Errors (4xx).",
+				Unit:        "percent",
+				Steps: []panels.Threshold{
+					panels.Thr("green", panels.Ptr(0)),
+					panels.Thr("yellow", panels.Ptr(1)),
+					panels.Thr("red", panels.Ptr(5)),
+				},
+				Expr: msqueries.OTelErrorRatePct,
+			},
+			otelStatTile{
+				Title:       "Total Request",
+				Description: "Total requests in selected time range. Correlate with traffic spikes or incidents.",
+				Unit:        "short",
+				Steps:       []panels.Threshold{panels.Thr("blue", nil)},
+				Expr:        msqueries.OTelTotalRequests,
+			},
+		))
 }
 
 func otelTraffic(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuilder {

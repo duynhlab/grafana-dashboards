@@ -48,19 +48,17 @@ func CutoverBaseline() cog.Builder[dashboardv2.Dashboard] {
 		))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Checkout confirm — read-path cutover gate",
-			panels.GridItem("cutover-confirm-success-bounce", 0, 0, 8, 8),
-			panels.GridItem("cutover-confirm-p95", 8, 0, 8, 8),
-			panels.GridItem("cutover-saga-reserve-stock", 16, 0, 8, 8),
-		),
+		panels.Row("Checkout confirm — read-path cutover gate", panels.Stack(
+			panels.Half(8, "cutover-confirm-success-bounce", "cutover-confirm-p95"),
+			panels.Full(8, "cutover-saga-reserve-stock"),
+		)...),
 		panels.Row("Product stock surface — what phases 2-4 replace",
 			panels.GridItem("cutover-product-rpc-p95", 0, 0, 12, 8),
 			panels.GridItem("cutover-product-rpc-error", 12, 0, 12, 8),
 		),
-		panels.Row("Order saga + payment money hop",
-			panels.GridItem("cutover-saga-outcomes", 0, 0, 8, 8),
-			panels.GridItem("cutover-saga-compensation", 8, 0, 8, 8),
-			panels.GridItem("cutover-payment-provider", 16, 0, 8, 8),
-		),
+		panels.Row("Order saga + payment money hop", panels.Stack(
+			panels.Half(8, "cutover-saga-outcomes", "cutover-saga-compensation"),
+			panels.Full(8, "cutover-payment-provider"),
+		)...),
 	))
 }

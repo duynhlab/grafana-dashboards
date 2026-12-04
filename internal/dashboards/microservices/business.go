@@ -39,34 +39,33 @@ func BusinessOTel() cog.Builder[dashboardv2.Dashboard] {
 	b = businessCheckout(b)
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Payments",
-			panels.GridItem("pay-decline-rate", 0, 0, 6, 8),
-			panels.GridItem("pay-authorization", 6, 0, 9, 8),
-			panels.GridItem("pay-operations", 15, 0, 9, 8),
-			panels.GridItem("pay-provider-latency", 0, 8, 12, 8),
-			panels.GridItem("pay-reconciliation", 12, 8, 12, 8),
-		),
-		panels.Row("Orders / Saga",
-			panels.GridItem("order-saga-outcomes", 0, 0, 12, 8),
-			panels.GridItem("order-failed-compensations", 12, 0, 6, 8),
-			panels.GridItem("order-average-value", 18, 0, 6, 8),
-			panels.GridItem("order-payment-activity", 0, 8, 12, 8),
-			panels.GridItem("order-stock-reservation", 12, 8, 12, 8),
-			panels.GridItem("order-compensation-steps", 0, 16, 24, 8),
-		),
+		// The decline-rate stat sits beside the authorization outcomes it
+		// summarises; money operations pair with their reconciliation.
+		panels.Row("Payments", panels.Stack(
+			panels.Half(8, "pay-decline-rate", "pay-authorization"),
+			panels.Half(8, "pay-operations", "pay-reconciliation"),
+			panels.Full(8, "pay-provider-latency"),
+		)...),
+		// The two stats open the row; saga outcomes pair with the
+		// compensation steps that follow a failed saga.
+		panels.Row("Orders / Saga", panels.Stack(
+			panels.Half(5, "order-failed-compensations", "order-average-value"),
+			panels.Half(8, "order-saga-outcomes", "order-compensation-steps"),
+			panels.Half(8, "order-payment-activity", "order-stock-reservation"),
+		)...),
 		panels.CollapsedRow("Auth",
 			panels.GridItem("auth-registrations", 0, 0, 12, 8),
 			panels.GridItem("auth-refresh-rotations", 12, 0, 12, 8),
 			panels.GridItem("auth-family-revocations", 0, 8, 12, 8),
 			panels.GridItem("auth-bcrypt-latency", 12, 8, 12, 8),
 		),
-		panels.CollapsedRow("Product",
-			panels.GridItem("product-cache-hit-ratio", 0, 0, 6, 8),
-			panels.GridItem("product-cache-gets", 6, 0, 9, 8),
-			panels.GridItem("product-stock-reservation", 15, 0, 9, 8),
-			panels.GridItem("product-cache-pool", 0, 8, 12, 8),
-			panels.GridItem("product-cache-use-time", 12, 8, 12, 8),
-		),
+		// The cache panels stay together; stock reservation takes the
+		// full-width line below them.
+		panels.CollapsedRow("Product", panels.Stack(
+			panels.Half(8, "product-cache-hit-ratio", "product-cache-gets"),
+			panels.Half(8, "product-cache-pool", "product-cache-use-time"),
+			panels.Full(8, "product-stock-reservation"),
+		)...),
 		panels.CollapsedRow("Cart",
 			panels.GridItem("cart-items-added", 0, 0, 12, 8),
 			panels.GridItem("cart-cleared", 12, 0, 12, 8),
@@ -81,21 +80,18 @@ func BusinessOTel() cog.Builder[dashboardv2.Dashboard] {
 			panels.GridItem("user-profile-updates", 0, 0, 12, 8),
 			panels.GridItem("user-profile-lookups", 12, 0, 12, 8),
 		),
-		panels.CollapsedRow("Review",
-			panels.GridItem("review-rating-distribution", 0, 0, 18, 8),
-			panels.GridItem("review-average-rating", 18, 0, 6, 8),
-			panels.GridItem("review-quality-signals", 0, 8, 24, 8),
-		),
+		panels.CollapsedRow("Review", panels.Stack(
+			panels.Half(8, "review-rating-distribution", "review-average-rating"),
+			panels.Full(8, "review-quality-signals"),
+		)...),
 		panels.CollapsedRow("Notification",
 			panels.GridItem("notification-reads", 0, 0, 12, 8),
 			panels.GridItem("notification-send-latency", 12, 0, 12, 8),
 		),
-		panels.CollapsedRow("Checkout",
-			panels.GridItem("checkout-sessions-confirmed", 0, 0, 6, 8),
-			panels.GridItem("checkout-sessions-expired", 6, 0, 9, 8),
-			panels.GridItem("checkout-promo", 15, 0, 9, 8),
-			panels.GridItem("checkout-price-changed", 0, 8, 12, 8),
-			panels.GridItem("checkout-confirm-latency", 12, 8, 12, 8),
-		),
+		panels.CollapsedRow("Checkout", panels.Stack(
+			panels.Half(8, "checkout-sessions-confirmed", "checkout-sessions-expired"),
+			panels.Half(8, "checkout-promo", "checkout-price-changed"),
+			panels.Full(8, "checkout-confirm-latency"),
+		)...),
 	))
 }

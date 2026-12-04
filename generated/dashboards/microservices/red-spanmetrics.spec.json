@@ -67,11 +67,11 @@
         }
       }
     },
-    "spanmetrics-error-rate": {
+    "spanmetrics-overview": {
       "kind": "Panel",
       "spec": {
-        "id": 868747118,
-        "title": "Overall error rate",
+        "id": 396066210,
+        "title": "RED overview (SERVER spans)",
         "description": "",
         "links": [],
         "data": {
@@ -89,10 +89,64 @@
                       "name": "prometheus"
                     },
                     "spec": {
-                      "expr": "100 * (sum(rate(spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",status_code=\"STATUS_CODE_ERROR\",service_name=~\"$service\"}[$__rate_interval])) or vector(0)) / sum(rate(spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",service_name=~\"$service\"}[$__rate_interval]))"
+                      "expr": "sum(rate(spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",service_name=~\"$service\"}[$__rate_interval]))"
                     }
                   },
                   "refId": "A",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "100 * (sum(rate(spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",status_code=\"STATUS_CODE_ERROR\",service_name=~\"$service\"}[$__rate_interval])) or vector(0)) / sum(rate(spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",service_name=~\"$service\"}[$__rate_interval]))"
+                    }
+                  },
+                  "refId": "B",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "histogram_quantile(0.95, sum by (le) (rate(spanmetrics_duration_milliseconds_bucket{span_kind=\"SPAN_KIND_SERVER\",service_name=~\"$service\"}[$__rate_interval])))"
+                    }
+                  },
+                  "refId": "C",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "count(count by (service_name) (rate(spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",service_name=~\"$service\"}[$__rate_interval])))"
+                    }
+                  },
+                  "refId": "D",
                   "hidden": false
                 }
               }
@@ -110,7 +164,7 @@
               "graphMode": "area",
               "colorMode": "value",
               "justifyMode": "auto",
-              "textMode": "auto",
+              "textMode": "value_and_name",
               "wideLayout": true,
               "showPercentChange": false,
               "reduceOptions": {
@@ -122,27 +176,137 @@
               "orientation": ""
             },
             "fieldConfig": {
-              "defaults": {
-                "unit": "percent",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+              "defaults": {},
+              "overrides": [
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "A"
+                  },
+                  "properties": [
                     {
-                      "value": null,
-                      "color": "green"
+                      "id": "displayName",
+                      "value": "Total request rate (SERVER)"
                     },
                     {
-                      "value": 1,
-                      "color": "yellow"
+                      "id": "unit",
+                      "value": "reqps"
                     },
                     {
-                      "value": 5,
-                      "color": "red"
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "B"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Overall error rate"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percent"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 1,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 5,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "C"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Overall latency p95"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "ms"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 250,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 1000,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "D"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Services reporting"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "short"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "blue"
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
-              },
-              "overrides": []
+              ]
             }
           }
         }
@@ -244,87 +408,6 @@
               "defaults": {
                 "unit": "ms",
                 "custom": {}
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "spanmetrics-p95": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1707164413,
-        "title": "Overall latency p95",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "histogram_quantile(0.95, sum by (le) (rate(spanmetrics_duration_milliseconds_bucket{span_kind=\"SPAN_KIND_SERVER\",service_name=~\"$service\"}[$__rate_interval])))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "ms",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    },
-                    {
-                      "value": 250,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 1000,
-                      "color": "red"
-                    }
-                  ]
-                }
               },
               "overrides": []
             }
@@ -457,152 +540,6 @@
           }
         }
       }
-    },
-    "spanmetrics-services-reporting": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1830946374,
-        "title": "Services reporting",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "count(count by (service_name) (rate(spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",service_name=~\"$service\"}[$__rate_interval])))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "short",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "blue"
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "spanmetrics-total-rps": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1992399371,
-        "title": "Total request rate (SERVER)",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "sum(rate(spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",service_name=~\"$service\"}[$__rate_interval]))"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "reqps",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
     }
   },
   "layout": {
@@ -622,50 +559,11 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 6,
+                      "width": 24,
                       "height": 4,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "spanmetrics-total-rps"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 6,
-                      "y": 0,
-                      "width": 6,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "spanmetrics-error-rate"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 12,
-                      "y": 0,
-                      "width": 6,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "spanmetrics-p95"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 18,
-                      "y": 0,
-                      "width": 6,
-                      "height": 4,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "spanmetrics-services-reporting"
+                        "name": "spanmetrics-overview"
                       }
                     }
                   }

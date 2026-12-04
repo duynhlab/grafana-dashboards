@@ -371,7 +371,7 @@ spec:
                                                 kind: ElementReference
                                                 name: inventory-grpc-rate
                                             height: 8
-                                            width: 8
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -380,8 +380,8 @@ spec:
                                                 kind: ElementReference
                                                 name: inventory-grpc-error-ratio
                                             height: 8
-                                            width: 8
-                                            x: 8
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -389,9 +389,9 @@ spec:
                                                 kind: ElementReference
                                                 name: inventory-grpc-p95
                                             height: 8
-                                            width: 8
-                                            x: 16
-                                            "y": 0
+                                            width: 24
+                                            x: 0
+                                            "y": 8
                             title: gRPC RED — InventoryService
                         - kind: RowsLayoutRow
                           spec:
@@ -405,7 +405,7 @@ spec:
                                                 kind: ElementReference
                                                 name: inventory-db-p95
                                             height: 8
-                                            width: 12
+                                            width: 24
                                             x: 0
                                             "y": 0
                             title: Database (product-db via PgDog)

@@ -69,7 +69,7 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
-                spanmetrics-error-rate:
+                spanmetrics-overview:
                     kind: Panel
                     spec:
                         data:
@@ -85,32 +85,122 @@ spec:
                                             group: prometheus
                                             kind: DataQuery
                                             spec:
-                                                expr: 100 * (sum(rate(spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR",service_name=~"$service"}[$__rate_interval])) or vector(0)) / sum(rate(spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER",service_name=~"$service"}[$__rate_interval]))
+                                                expr: sum(rate(spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER",service_name=~"$service"}[$__rate_interval]))
                                             version: v0
                                         refId: A
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: 100 * (sum(rate(spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR",service_name=~"$service"}[$__rate_interval])) or vector(0)) / sum(rate(spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER",service_name=~"$service"}[$__rate_interval]))
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: histogram_quantile(0.95, sum by (le) (rate(spanmetrics_duration_milliseconds_bucket{span_kind="SPAN_KIND_SERVER",service_name=~"$service"}[$__rate_interval])))
+                                            version: v0
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: count(count by (service_name) (rate(spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER",service_name=~"$service"}[$__rate_interval])))
+                                            version: v0
+                                        refId: D
                                 queryOptions: {}
                                 transformations: []
                         description: ""
-                        id: 8.68747118e+08
+                        id: 3.9606621e+08
                         links: []
-                        title: Overall error rate
+                        title: RED overview (SERVER spans)
                         vizConfig:
                             group: stat
                             kind: VizConfig
                             spec:
                                 fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 1
-                                                - color: red
-                                                  value: 5
-                                        unit: percent
-                                    overrides: []
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Total request rate (SERVER)
+                                            - id: unit
+                                              value: reqps
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Overall error rate
+                                            - id: unit
+                                              value: percent
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 1
+                                                    - color: red
+                                                      value: 5
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: Overall latency p95
+                                            - id: unit
+                                              value: ms
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 250
+                                                    - color: red
+                                                      value: 1000
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: Services reporting
+                                            - id: unit
+                                              value: short
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: blue
+                                                      value: null
                                 options:
                                     colorMode: value
                                     graphMode: area
@@ -121,7 +211,7 @@ spec:
                                         calcs:
                                             - lastNotNull
                                     showPercentChange: false
-                                    textMode: auto
+                                    textMode: value_and_name
                                     wideLayout: true
                             version: ""
                 spanmetrics-p50-p95-p99:
@@ -196,61 +286,6 @@ spec:
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                spanmetrics-p95:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: histogram_quantile(0.95, sum by (le) (rate(spanmetrics_duration_milliseconds_bucket{span_kind="SPAN_KIND_SERVER",service_name=~"$service"}[$__rate_interval])))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.707164413e+09
-                        links: []
-                        title: Overall latency p95
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 250
-                                                - color: red
-                                                  value: 1000
-                                        unit: ms
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 spanmetrics-p95-by-service:
                     kind: Panel
@@ -342,108 +377,6 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
-                spanmetrics-services-reporting:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: count(count by (service_name) (rate(spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER",service_name=~"$service"}[$__rate_interval])))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.830946374e+09
-                        links: []
-                        title: Services reporting
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: blue
-                                                  value: null
-                                        unit: short
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                spanmetrics-total-rps:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(rate(spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER",service_name=~"$service"}[$__rate_interval]))
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.992399371e+09
-                        links: []
-                        title: Total request rate (SERVER)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                        unit: reqps
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
             layout:
                 kind: RowsLayout
                 spec:
@@ -458,37 +391,10 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: spanmetrics-total-rps
+                                                name: spanmetrics-overview
                                             height: 4
-                                            width: 6
+                                            width: 24
                                             x: 0
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: spanmetrics-error-rate
-                                            height: 4
-                                            width: 6
-                                            x: 6
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: spanmetrics-p95
-                                            height: 4
-                                            width: 6
-                                            x: 12
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: spanmetrics-services-reporting
-                                            height: 4
-                                            width: 6
-                                            x: 18
                                             "y": 0
                             title: Overview
                         - kind: RowsLayoutRow
