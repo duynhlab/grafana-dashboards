@@ -439,11 +439,11 @@
         }
       }
     },
-    "edge-availability": {
+    "edge-golden": {
       "kind": "Panel",
       "spec": {
-        "id": 1752598452,
-        "title": "Availability (dashboard window)",
+        "id": 111676758,
+        "title": "Edge golden signals",
         "description": "",
         "links": [],
         "data": {
@@ -461,77 +461,14 @@
                       "name": "prometheus"
                     },
                     "spec": {
-                      "expr": "1 - (sum(increase(envoy_http_downstream_rq_xx{job=\"envoy-gateway\",envoy_http_conn_manager_prefix=~\"https?-.*\",envoy_response_code_class=\"5\"}[$__range])) / sum(increase(envoy_http_downstream_rq_xx{job=\"envoy-gateway\",envoy_http_conn_manager_prefix=~\"https?-.*\"}[$__range])))",
-                      "legendFormat": "availability"
+                      "expr": "sum(rate(envoy_http_downstream_rq_total{job=\"envoy-gateway\",envoy_http_conn_manager_prefix=~\"https?-.*\"}[$__rate_interval]))",
+                      "legendFormat": "RPS"
                     }
                   },
                   "refId": "A",
                   "hidden": false
                 }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
               },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "percentunit",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "red"
-                    },
-                    {
-                      "value": 0.99,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 0.999,
-                      "color": "green"
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "edge-error-rate": {
-      "kind": "Panel",
-      "spec": {
-        "id": 235168544,
-        "title": "Error rate (5xx)",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
               {
                 "kind": "PanelQuery",
                 "spec": {
@@ -547,7 +484,45 @@
                       "legendFormat": "5xx ratio"
                     }
                   },
-                  "refId": "A",
+                  "refId": "B",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "histogram_quantile(0.99, sum by (le) (rate(envoy_http_downstream_rq_time_bucket{job=\"envoy-gateway\",envoy_http_conn_manager_prefix=~\"https?-.*\"}[$__rate_interval])))",
+                      "legendFormat": "p99"
+                    }
+                  },
+                  "refId": "C",
+                  "hidden": false
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "query": {
+                    "kind": "DataQuery",
+                    "group": "prometheus",
+                    "version": "v0",
+                    "datasource": {
+                      "name": "prometheus"
+                    },
+                    "spec": {
+                      "expr": "1 - (sum(increase(envoy_http_downstream_rq_xx{job=\"envoy-gateway\",envoy_http_conn_manager_prefix=~\"https?-.*\",envoy_response_code_class=\"5\"}[$__range])) / sum(increase(envoy_http_downstream_rq_xx{job=\"envoy-gateway\",envoy_http_conn_manager_prefix=~\"https?-.*\"}[$__range])))",
+                      "legendFormat": "availability"
+                    }
+                  },
+                  "refId": "D",
                   "hidden": false
                 }
               }
@@ -565,7 +540,7 @@
               "graphMode": "area",
               "colorMode": "value",
               "justifyMode": "auto",
-              "textMode": "auto",
+              "textMode": "value_and_name",
               "wideLayout": true,
               "showPercentChange": false,
               "reduceOptions": {
@@ -577,27 +552,145 @@
               "orientation": ""
             },
             "fieldConfig": {
-              "defaults": {
-                "unit": "percentunit",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+              "defaults": {},
+              "overrides": [
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "A"
+                  },
+                  "properties": [
                     {
-                      "value": null,
-                      "color": "green"
+                      "id": "displayName",
+                      "value": "Requests / sec (edge)"
                     },
                     {
-                      "value": 0.01,
-                      "color": "yellow"
+                      "id": "unit",
+                      "value": "reqps"
                     },
                     {
-                      "value": 0.05,
-                      "color": "red"
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "B"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Error rate (5xx)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percentunit"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 0.01,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 0.05,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "C"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "P99 latency (edge)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "ms"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "green"
+                          },
+                          {
+                            "value": 500,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 1000,
+                            "color": "red"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byFrameRefID",
+                    "options": "D"
+                  },
+                  "properties": [
+                    {
+                      "id": "displayName",
+                      "value": "Availability (dashboard window)"
+                    },
+                    {
+                      "id": "unit",
+                      "value": "percentunit"
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "value": null,
+                            "color": "red"
+                          },
+                          {
+                            "value": 0.99,
+                            "color": "yellow"
+                          },
+                          {
+                            "value": 0.999,
+                            "color": "green"
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
-              },
-              "overrides": []
+              ]
             }
           }
         }
@@ -718,162 +811,6 @@
                 "custom": {
                   "lineWidth": 0,
                   "fillOpacity": 70
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "edge-p99": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1836196043,
-        "title": "P99 latency (edge)",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "histogram_quantile(0.99, sum by (le) (rate(envoy_http_downstream_rq_time_bucket{job=\"envoy-gateway\",envoy_http_conn_manager_prefix=~\"https?-.*\"}[$__rate_interval])))",
-                      "legendFormat": "p99"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "ms",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    },
-                    {
-                      "value": 500,
-                      "color": "yellow"
-                    },
-                    {
-                      "value": 1000,
-                      "color": "red"
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            }
-          }
-        }
-      }
-    },
-    "edge-rps": {
-      "kind": "Panel",
-      "spec": {
-        "id": 1572548014,
-        "title": "Requests / sec (edge)",
-        "description": "",
-        "links": [],
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "query": {
-                    "kind": "DataQuery",
-                    "group": "prometheus",
-                    "version": "v0",
-                    "datasource": {
-                      "name": "prometheus"
-                    },
-                    "spec": {
-                      "expr": "sum(rate(envoy_http_downstream_rq_total{job=\"envoy-gateway\",envoy_http_conn_manager_prefix=~\"https?-.*\"}[$__rate_interval]))",
-                      "legendFormat": "RPS"
-                    }
-                  },
-                  "refId": "A",
-                  "hidden": false
-                }
-              }
-            ],
-            "transformations": [],
-            "queryOptions": {}
-          }
-        },
-        "vizConfig": {
-          "kind": "VizConfig",
-          "group": "stat",
-          "version": "",
-          "spec": {
-            "options": {
-              "graphMode": "area",
-              "colorMode": "value",
-              "justifyMode": "auto",
-              "textMode": "auto",
-              "wideLayout": true,
-              "showPercentChange": false,
-              "reduceOptions": {
-                "calcs": [
-                  "lastNotNull"
-                ]
-              },
-              "percentChangeColorMode": "standard",
-              "orientation": ""
-            },
-            "fieldConfig": {
-              "defaults": {
-                "unit": "reqps",
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "value": null,
-                      "color": "green"
-                    }
-                  ]
                 }
               },
               "overrides": []
@@ -1795,50 +1732,11 @@
                     "spec": {
                       "x": 0,
                       "y": 6,
-                      "width": 6,
+                      "width": 24,
                       "height": 5,
                       "element": {
                         "kind": "ElementReference",
-                        "name": "edge-rps"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 6,
-                      "y": 6,
-                      "width": 6,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "edge-error-rate"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 12,
-                      "y": 6,
-                      "width": 6,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "edge-p99"
-                      }
-                    }
-                  },
-                  {
-                    "kind": "GridLayoutItem",
-                    "spec": {
-                      "x": 18,
-                      "y": 6,
-                      "width": 6,
-                      "height": 5,
-                      "element": {
-                        "kind": "ElementReference",
-                        "name": "edge-availability"
+                        "name": "edge-golden"
                       }
                     }
                   }
@@ -2042,7 +1940,7 @@
                     "spec": {
                       "x": 0,
                       "y": 0,
-                      "width": 8,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -2053,9 +1951,9 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 8,
+                      "x": 12,
                       "y": 0,
-                      "width": 8,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -2066,9 +1964,9 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 16,
-                      "y": 0,
-                      "width": 8,
+                      "x": 0,
+                      "y": 8,
+                      "width": 12,
                       "height": 8,
                       "element": {
                         "kind": "ElementReference",
@@ -2079,10 +1977,10 @@
                   {
                     "kind": "GridLayoutItem",
                     "spec": {
-                      "x": 0,
+                      "x": 12,
                       "y": 8,
-                      "width": 24,
-                      "height": 6,
+                      "width": 12,
+                      "height": 8,
                       "element": {
                         "kind": "ElementReference",
                         "name": "pod-restarts-container-cpu"

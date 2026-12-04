@@ -142,110 +142,7 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
-                keda-version:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: max(keda_build_info) by (version)
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 7.98840963e+08
-                        links: []
-                        title: KEDA version
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                        unit: none
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                metrics-adapter-up:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: min(up{job=~".*keda-metrics-apiserver.*|.*keda-operator-metrics-apiserver.*"})
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 2.121930402e+09
-                        links: []
-                        title: Metrics adapter up
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: red
-                                                  value: null
-                                                - color: green
-                                                  value: 1
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                operator-up:
+                health:
                     kind: Panel
                     spec:
                         data:
@@ -264,26 +161,133 @@ spec:
                                                 expr: min(up{job=~".*keda-operator.*"})
                                             version: v0
                                         refId: A
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: min(up{job=~".*keda-metrics-apiserver.*|.*keda-operator-metrics-apiserver.*"})
+                                            version: v0
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(keda_resource_registered_total{type="scaled_object"})
+                                            version: v0
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum(keda_trigger_registered_total{type="temporal"})
+                                            version: v0
+                                        refId: D
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: max(keda_build_info) by (version)
+                                            version: v0
+                                        refId: E
                                 queryOptions: {}
                                 transformations: []
                         description: ""
-                        id: 1.04067453e+08
+                        id: 1.805184399e+09
                         links: []
-                        title: Operator up
+                        title: KEDA health
                         vizConfig:
                             group: stat
                             kind: VizConfig
                             spec:
                                 fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: red
-                                                  value: null
-                                                - color: green
-                                                  value: 1
-                                    overrides: []
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Operator up
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: red
+                                                      value: null
+                                                    - color: green
+                                                      value: 1
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Metrics adapter up
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: red
+                                                      value: null
+                                                    - color: green
+                                                      value: 1
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: ScaledObjects registered
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: temporal triggers registered
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: E
+                                          properties:
+                                            - id: displayName
+                                              value: KEDA version ${__field.labels.version}
+                                            - id: unit
+                                              value: none
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
                                 options:
                                     colorMode: value
                                     graphMode: area
@@ -294,7 +298,7 @@ spec:
                                         calcs:
                                             - lastNotNull
                                     showPercentChange: false
-                                    textMode: auto
+                                    textMode: value_and_name
                                     wideLayout: true
                             version: ""
                 replica-changes:
@@ -431,56 +435,6 @@ spec:
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                scaledobjects-registered:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(keda_resource_registered_total{type="scaled_object"})
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.23019056e+09
-                        links: []
-                        title: ScaledObjects registered
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 scaler-active:
                     kind: Panel
@@ -765,56 +719,6 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
-                temporal-triggers-registered:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(keda_trigger_registered_total{type="temporal"})
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.74052746e+08
-                        links: []
-                        title: temporal triggers registered
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
                 worker-replicas:
                     kind: Panel
                     spec:
@@ -893,7 +797,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: scaler-active
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 0
                                             "y": 8
@@ -902,7 +806,7 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: scaler-metric-latency
-                                            height: 6
+                                            height: 8
                                             width: 12
                                             x: 12
                                             "y": 8
@@ -911,19 +815,19 @@ spec:
                                             element:
                                                 kind: ElementReference
                                                 name: scaler-errors
-                                            height: 7
+                                            height: 8
                                             width: 12
                                             x: 0
-                                            "y": 14
+                                            "y": 16
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: scaledobject-errors
-                                            height: 7
+                                            height: 8
                                             width: 12
                                             x: 12
-                                            "y": 14
+                                            "y": 16
                             title: Scaler — what KEDA computed
                         - kind: RowsLayoutRow
                           spec:
@@ -962,17 +866,8 @@ spec:
                                                 kind: ElementReference
                                                 name: taskqueue-backlog
                                             height: 8
-                                            width: 8
+                                            width: 12
                                             x: 0
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: worker-replicas
-                                            height: 8
-                                            width: 8
-                                            x: 8
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -980,9 +875,18 @@ spec:
                                                 kind: ElementReference
                                                 name: schedule-to-start-p99
                                             height: 8
-                                            width: 8
-                                            x: 16
+                                            width: 12
+                                            x: 12
                                             "y": 0
+                                        - kind: GridLayoutItem
+                                          spec:
+                                            element:
+                                                kind: ElementReference
+                                                name: worker-replicas
+                                            height: 8
+                                            width: 24
+                                            x: 0
+                                            "y": 8
                             title: Temporal — the signal being scaled on
                         - kind: RowsLayoutRow
                           spec:
@@ -994,53 +898,17 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: operator-up
+                                                name: health
                                             height: 5
-                                            width: 4
+                                            width: 24
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: metrics-adapter-up
-                                            height: 5
-                                            width: 4
-                                            x: 4
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: scaledobjects-registered
-                                            height: 5
-                                            width: 4
-                                            x: 8
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: temporal-triggers-registered
-                                            height: 5
-                                            width: 4
-                                            x: 12
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: keda-version
-                                            height: 5
-                                            width: 8
-                                            x: 16
-                                            "y": 0
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
                                                 name: scale-loop-latency
-                                            height: 6
+                                            height: 8
                                             width: 24
                                             x: 0
                                             "y": 5

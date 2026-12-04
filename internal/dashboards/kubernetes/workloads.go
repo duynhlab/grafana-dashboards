@@ -39,16 +39,14 @@ func Workloads() cog.Builder[dashboardv2.Dashboard] {
 		Panel("waiting-reasons", panels.SeriesExpr("Containers Waiting by Reason", "short", k8squeries.WorkloadsContainersWaitingByReason, "{{pod}} · {{reason}}"))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Workloads in $namespace",
-			panels.GridItem("cpu-by-workload", 0, 0, 8, 8),
-			panels.GridItem("memory-by-workload", 8, 0, 8, 8),
-			panels.GridItem("restarts-by-workload", 16, 0, 8, 8),
-		),
-		panels.Row("CPU",
-			panels.GridItem("cpu-by-pod", 0, 0, 8, 8),
-			panels.GridItem("cpu-vs-requests", 8, 0, 8, 8),
-			panels.GridItem("cpu-throttling", 16, 0, 8, 8),
-		),
+		panels.Row("Workloads in $namespace", panels.Stack(
+			panels.Half(8, "cpu-by-workload", "memory-by-workload"),
+			panels.Full(8, "restarts-by-workload"),
+		)...),
+		panels.Row("CPU", panels.Stack(
+			panels.Full(8, "cpu-by-pod"),
+			panels.Half(8, "cpu-vs-requests", "cpu-throttling"),
+		)...),
 		panels.Row("Memory",
 			panels.GridItem("memory-by-pod", 0, 0, 12, 8),
 			panels.GridItem("memory-vs-limits", 12, 0, 12, 8),

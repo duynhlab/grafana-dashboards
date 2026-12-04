@@ -180,160 +180,11 @@
           }
         }
       },
-      "keda-version": {
+      "health": {
         "kind": "Panel",
         "spec": {
-          "id": 798840963,
-          "title": "KEDA version",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "max(keda_build_info) by (version)"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "none",
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "green"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "metrics-adapter-up": {
-        "kind": "Panel",
-        "spec": {
-          "id": 2121930402,
-          "title": "Metrics adapter up",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "min(up{job=~\".*keda-metrics-apiserver.*|.*keda-operator-metrics-apiserver.*\"})"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "red"
-                      },
-                      {
-                        "value": 1,
-                        "color": "green"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "operator-up": {
-        "kind": "Panel",
-        "spec": {
-          "id": 104067453,
-          "title": "Operator up",
+          "id": 1805184399,
+          "title": "KEDA health",
           "description": "",
           "links": [],
           "data": {
@@ -357,6 +208,78 @@
                     "refId": "A",
                     "hidden": false
                   }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "min(up{job=~\".*keda-metrics-apiserver.*|.*keda-operator-metrics-apiserver.*\"})"
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "sum(keda_resource_registered_total{type=\"scaled_object\"})"
+                      }
+                    },
+                    "refId": "C",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "sum(keda_trigger_registered_total{type=\"temporal\"})"
+                      }
+                    },
+                    "refId": "D",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "max(keda_build_info) by (version)"
+                      }
+                    },
+                    "refId": "E",
+                    "hidden": false
+                  }
                 }
               ],
               "transformations": [],
@@ -372,7 +295,7 @@
                 "graphMode": "area",
                 "colorMode": "value",
                 "justifyMode": "auto",
-                "textMode": "auto",
+                "textMode": "value_and_name",
                 "wideLayout": true,
                 "showPercentChange": false,
                 "reduceOptions": {
@@ -384,22 +307,141 @@
                 "orientation": ""
               },
               "fieldConfig": {
-                "defaults": {
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
+                "defaults": {},
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "A"
+                    },
+                    "properties": [
                       {
-                        "value": null,
-                        "color": "red"
+                        "id": "displayName",
+                        "value": "Operator up"
                       },
                       {
-                        "value": 1,
-                        "color": "green"
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "value": null,
+                              "color": "red"
+                            },
+                            {
+                              "value": 1,
+                              "color": "green"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "B"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Metrics adapter up"
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "value": null,
+                              "color": "red"
+                            },
+                            {
+                              "value": 1,
+                              "color": "green"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "C"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "ScaledObjects registered"
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "value": null,
+                              "color": "green"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "D"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "temporal triggers registered"
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "value": null,
+                              "color": "green"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byFrameRefID",
+                      "options": "E"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "KEDA version ${__field.labels.version}"
+                      },
+                      {
+                        "id": "unit",
+                        "value": "none"
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "value": null,
+                              "color": "green"
+                            }
+                          ]
+                        }
                       }
                     ]
                   }
-                },
-                "overrides": []
+                ]
               }
             }
           }
@@ -587,78 +629,6 @@
                 "defaults": {
                   "unit": "ops",
                   "custom": {}
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "scaledobjects-registered": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1230190560,
-          "title": "ScaledObjects registered",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "sum(keda_resource_registered_total{type=\"scaled_object\"})"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "green"
-                      }
-                    ]
-                  }
                 },
                 "overrides": []
               }
@@ -1064,78 +1034,6 @@
           }
         }
       },
-      "temporal-triggers-registered": {
-        "kind": "Panel",
-        "spec": {
-          "id": 174052746,
-          "title": "temporal triggers registered",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "spec": {
-                        "expr": "sum(keda_trigger_registered_total{type=\"temporal\"})"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "graphMode": "area",
-                "colorMode": "value",
-                "justifyMode": "auto",
-                "textMode": "auto",
-                "wideLayout": true,
-                "showPercentChange": false,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ]
-                },
-                "percentChangeColorMode": "standard",
-                "orientation": ""
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "green"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
       "worker-replicas": {
         "kind": "Panel",
         "spec": {
@@ -1244,7 +1142,7 @@
                         "x": 0,
                         "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "scaler-active"
@@ -1257,7 +1155,7 @@
                         "x": 12,
                         "y": 8,
                         "width": 12,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "scaler-metric-latency"
@@ -1268,9 +1166,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 0,
-                        "y": 14,
+                        "y": 16,
                         "width": 12,
-                        "height": 7,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "scaler-errors"
@@ -1281,9 +1179,9 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 14,
+                        "y": 16,
                         "width": 12,
-                        "height": 7,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "scaledobject-errors"
@@ -1347,7 +1245,7 @@
                       "spec": {
                         "x": 0,
                         "y": 0,
-                        "width": 8,
+                        "width": 12,
                         "height": 8,
                         "element": {
                           "kind": "ElementReference",
@@ -1358,26 +1256,26 @@
                     {
                       "kind": "GridLayoutItem",
                       "spec": {
-                        "x": 8,
+                        "x": 12,
                         "y": 0,
-                        "width": 8,
+                        "width": 12,
                         "height": 8,
                         "element": {
                           "kind": "ElementReference",
-                          "name": "worker-replicas"
+                          "name": "schedule-to-start-p99"
                         }
                       }
                     },
                     {
                       "kind": "GridLayoutItem",
                       "spec": {
-                        "x": 16,
-                        "y": 0,
-                        "width": 8,
+                        "x": 0,
+                        "y": 8,
+                        "width": 24,
                         "height": 8,
                         "element": {
                           "kind": "ElementReference",
-                          "name": "schedule-to-start-p99"
+                          "name": "worker-replicas"
                         }
                       }
                     }
@@ -1399,63 +1297,11 @@
                       "spec": {
                         "x": 0,
                         "y": 0,
-                        "width": 4,
+                        "width": 24,
                         "height": 5,
                         "element": {
                           "kind": "ElementReference",
-                          "name": "operator-up"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 4,
-                        "y": 0,
-                        "width": 4,
-                        "height": 5,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "metrics-adapter-up"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 8,
-                        "y": 0,
-                        "width": 4,
-                        "height": 5,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "scaledobjects-registered"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 12,
-                        "y": 0,
-                        "width": 4,
-                        "height": 5,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "temporal-triggers-registered"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 16,
-                        "y": 0,
-                        "width": 8,
-                        "height": 5,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "keda-version"
+                          "name": "health"
                         }
                       }
                     },
@@ -1465,7 +1311,7 @@
                         "x": 0,
                         "y": 5,
                         "width": 24,
-                        "height": 6,
+                        "height": 8,
                         "element": {
                           "kind": "ElementReference",
                           "name": "scale-loop-latency"

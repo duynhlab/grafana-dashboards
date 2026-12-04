@@ -17,30 +17,22 @@ func ClusterOverview() cog.Builder[dashboardv2.Dashboard] {
 		TimeSettings(standards.TimeSettings("now-1h", "now", "30s")).
 		QueryVariable(panels.QueryVar("namespace", "Namespace", k8squeries.NamespaceValues))
 
-	panelIDs := []struct {
-		id, title, expr, legend string
-	}{
-		{"nodes", "Nodes", k8squeries.NodeCount, "Nodes"},
-		{"running-pods", "Running Pods", k8squeries.RunningPods, "Running Pods"},
-		{"pending-pods", "Pending Pods", k8squeries.PendingPods, "Pending Pods"},
-		{"failed-pods", "Failed Pods", k8squeries.FailedPods, "Failed Pods"},
-		{"cpu-req-cap", "CPU Requests vs Capacity", k8squeries.CPURequestsVsCapacity, ""},
-		{"mem-req-cap", "Memory Requests vs Capacity", k8squeries.MemoryRequestsCapacity, ""},
-		{"deploy-mismatch", "Deployment Mismatches", k8squeries.DeploymentMismatches, ""},
-		{"sts-mismatch", "StatefulSet Mismatches", k8squeries.StatefulSetMismatches, ""},
-		{"crashloop", "CrashLooping Pods", k8squeries.CrashLoopingPods, ""},
-		{"oom", "OOM Events (1h)", k8squeries.OOMEvents1h, ""},
-		{"pvc-risk", "PVCs at Risk (>80% used)", k8squeries.PVCsAtRisk, ""},
-	}
-
-	for _, p := range panelIDs {
-		switch p.id {
-		case "cpu-req-cap", "mem-req-cap":
-			b = b.Panel(p.id, panels.Gauge(p.title, p.expr, p.legend))
-		default:
-			b = b.Panel(p.id, panels.Stat(p.title, p.expr, p.legend))
-		}
-	}
+	b = b.
+		Panel("cluster-summary", panels.StatGroup("Nodes and pods",
+			panels.StatTile{Title: "Nodes", Query: panels.PromQuery(k8squeries.NodeCount, "Nodes")},
+			panels.StatTile{Title: "Running Pods", Query: panels.PromQuery(k8squeries.RunningPods, "Running Pods")},
+			panels.StatTile{Title: "Pending Pods", Query: panels.PromQuery(k8squeries.PendingPods, "Pending Pods")},
+			panels.StatTile{Title: "Failed Pods", Query: panels.PromQuery(k8squeries.FailedPods, "Failed Pods")},
+		)).
+		Panel("cpu-req-cap", panels.Gauge("CPU Requests vs Capacity", k8squeries.CPURequestsVsCapacity, "")).
+		Panel("mem-req-cap", panels.Gauge("Memory Requests vs Capacity", k8squeries.MemoryRequestsCapacity, "")).
+		Panel("workload-health", panels.StatGroup("Workload health",
+			panels.StatTile{Title: "Deployment Mismatches", Query: panels.PromQuery(k8squeries.DeploymentMismatches, "")},
+			panels.StatTile{Title: "StatefulSet Mismatches", Query: panels.PromQuery(k8squeries.StatefulSetMismatches, "")},
+			panels.StatTile{Title: "CrashLooping Pods", Query: panels.PromQuery(k8squeries.CrashLoopingPods, "")},
+			panels.StatTile{Title: "OOM Events (1h)", Query: panels.PromQuery(k8squeries.OOMEvents1h, "")},
+		)).
+		Panel("pvc-risk", panels.Stat("PVCs at Risk (>80% used)", k8squeries.PVCsAtRisk, ""))
 
 	b = b.
 		Panel("pod-restarts", panels.TimeSeriesExpr("Pod Restarts by Namespace", k8squeries.PodRestartsByNamespace, "{{namespace}}")).
@@ -61,23 +53,15 @@ func ClusterOverview() cog.Builder[dashboardv2.Dashboard] {
 	b = clusterOverviewNodeSectionPanels(b)
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Cluster Overview",
-			panels.GridItem("nodes", 0, 0, 4, 4),
-			panels.GridItem("running-pods", 4, 0, 4, 4),
-			panels.GridItem("pending-pods", 8, 0, 4, 4),
-			panels.GridItem("failed-pods", 12, 0, 4, 4),
-			panels.GridItem("cpu-req-cap", 16, 0, 4, 4),
-			panels.GridItem("mem-req-cap", 20, 0, 4, 4),
-		),
-		panels.Row("Workload Health",
-			panels.GridItem("deploy-mismatch", 0, 0, 6, 4),
-			panels.GridItem("sts-mismatch", 6, 0, 6, 4),
-			panels.GridItem("crashloop", 12, 0, 6, 4),
-			panels.GridItem("oom", 18, 0, 6, 4),
-			panels.GridItem("pod-restarts", 0, 4, 12, 8),
-			panels.GridItem("pod-status", 12, 4, 12, 8),
-			panels.GridItem("node-pressure", 0, 12, 24, 8),
-		),
+		panels.Row("Cluster Overview", panels.Stack(
+			panels.Full(4, "cluster-summary"),
+			panels.Half(4, "cpu-req-cap", "mem-req-cap"),
+		)...),
+		panels.Row("Workload Health", panels.Stack(
+			panels.Full(4, "workload-health"),
+			panels.Half(8, "pod-restarts", "pod-status"),
+			panels.Full(8, "node-pressure"),
+		)...),
 		panels.Row("Resource Utilization",
 			panels.GridItem("cpu-usage", 0, 0, 12, 8),
 			panels.GridItem("mem-usage", 12, 0, 12, 8),
@@ -88,10 +72,9 @@ func ClusterOverview() cog.Builder[dashboardv2.Dashboard] {
 			panels.GridItem("packets-dropped", 0, 24, 12, 8),
 			panels.GridItem("pods-per-node", 12, 24, 12, 8),
 		),
-		panels.Row("Storage",
-			panels.GridItem("pvc-table", 0, 0, 16, 8),
-			panels.GridItem("pvc-used-ts", 0, 8, 16, 8),
-			panels.GridItem("pvc-risk", 16, 0, 8, 4),
-		),
+		panels.Row("Storage", panels.Stack(
+			panels.Half(8, "pvc-risk", "pvc-table"),
+			panels.Full(8, "pvc-used-ts"),
+		)...),
 	))
 }

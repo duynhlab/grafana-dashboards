@@ -333,7 +333,7 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
-                edge-availability:
+                edge-golden:
                     kind: Panel
                     spec:
                         data:
@@ -349,53 +349,10 @@ spec:
                                             group: prometheus
                                             kind: DataQuery
                                             spec:
-                                                expr: 1 - (sum(increase(envoy_http_downstream_rq_xx{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*",envoy_response_code_class="5"}[$__range])) / sum(increase(envoy_http_downstream_rq_xx{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*"}[$__range])))
-                                                legendFormat: availability
+                                                expr: sum(rate(envoy_http_downstream_rq_total{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*"}[$__rate_interval]))
+                                                legendFormat: RPS
                                             version: v0
                                         refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.752598452e+09
-                        links: []
-                        title: Availability (dashboard window)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: red
-                                                  value: null
-                                                - color: yellow
-                                                  value: 0.99
-                                                - color: green
-                                                  value: 0.999
-                                        unit: percentunit
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                edge-error-rate:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
                                     - kind: PanelQuery
                                       spec:
                                         hidden: false
@@ -408,30 +365,114 @@ spec:
                                                 expr: sum(rate(envoy_http_downstream_rq_xx{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*",envoy_response_code_class="5"}[$__rate_interval])) / sum(rate(envoy_http_downstream_rq_xx{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*"}[$__rate_interval]))
                                                 legendFormat: 5xx ratio
                                             version: v0
-                                        refId: A
+                                        refId: B
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: histogram_quantile(0.99, sum by (le) (rate(envoy_http_downstream_rq_time_bucket{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*"}[$__rate_interval])))
+                                                legendFormat: p99
+                                            version: v0
+                                        refId: C
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: 1 - (sum(increase(envoy_http_downstream_rq_xx{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*",envoy_response_code_class="5"}[$__range])) / sum(increase(envoy_http_downstream_rq_xx{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*"}[$__range])))
+                                                legendFormat: availability
+                                            version: v0
+                                        refId: D
                                 queryOptions: {}
                                 transformations: []
                         description: ""
-                        id: 2.35168544e+08
+                        id: 1.11676758e+08
                         links: []
-                        title: Error rate (5xx)
+                        title: Edge golden signals
                         vizConfig:
                             group: stat
                             kind: VizConfig
                             spec:
                                 fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 0.01
-                                                - color: red
-                                                  value: 0.05
-                                        unit: percentunit
-                                    overrides: []
+                                    defaults: {}
+                                    overrides:
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: A
+                                          properties:
+                                            - id: displayName
+                                              value: Requests / sec (edge)
+                                            - id: unit
+                                              value: reqps
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: B
+                                          properties:
+                                            - id: displayName
+                                              value: Error rate (5xx)
+                                            - id: unit
+                                              value: percentunit
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 0.01
+                                                    - color: red
+                                                      value: 0.05
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: C
+                                          properties:
+                                            - id: displayName
+                                              value: P99 latency (edge)
+                                            - id: unit
+                                              value: ms
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: green
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 500
+                                                    - color: red
+                                                      value: 1000
+                                        - matcher:
+                                            id: byFrameRefID
+                                            options: D
+                                          properties:
+                                            - id: displayName
+                                              value: Availability (dashboard window)
+                                            - id: unit
+                                              value: percentunit
+                                            - id: thresholds
+                                              value:
+                                                mode: absolute
+                                                steps:
+                                                    - color: red
+                                                      value: null
+                                                    - color: yellow
+                                                      value: 0.99
+                                                    - color: green
+                                                      value: 0.999
                                 options:
                                     colorMode: value
                                     graphMode: area
@@ -442,7 +483,7 @@ spec:
                                         calcs:
                                             - lastNotNull
                                     showPercentChange: false
-                                    textMode: auto
+                                    textMode: value_and_name
                                     wideLayout: true
                             version: ""
                 edge-health:
@@ -530,114 +571,6 @@ spec:
                                     tooltip:
                                         mode: ""
                                         sort: ""
-                            version: ""
-                edge-p99:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: histogram_quantile(0.99, sum by (le) (rate(envoy_http_downstream_rq_time_bucket{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*"}[$__rate_interval])))
-                                                legendFormat: p99
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.836196043e+09
-                        links: []
-                        title: P99 latency (edge)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                                - color: yellow
-                                                  value: 500
-                                                - color: red
-                                                  value: 1000
-                                        unit: ms
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
-                            version: ""
-                edge-rps:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum(rate(envoy_http_downstream_rq_total{job="envoy-gateway",envoy_http_conn_manager_prefix=~"https?-.*"}[$__rate_interval]))
-                                                legendFormat: RPS
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.572548014e+09
-                        links: []
-                        title: Requests / sec (edge)
-                        vizConfig:
-                            group: stat
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        thresholds:
-                                            mode: absolute
-                                            steps:
-                                                - color: green
-                                                  value: null
-                                        unit: reqps
-                                    overrides: []
-                                options:
-                                    colorMode: value
-                                    graphMode: area
-                                    justifyMode: auto
-                                    orientation: ""
-                                    percentChangeColorMode: standard
-                                    reduceOptions:
-                                        calcs:
-                                            - lastNotNull
-                                    showPercentChange: false
-                                    textMode: auto
-                                    wideLayout: true
                             version: ""
                 gateway-httproute-status:
                     kind: Panel
@@ -1295,37 +1228,10 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: edge-rps
+                                                name: edge-golden
                                             height: 5
-                                            width: 6
+                                            width: 24
                                             x: 0
-                                            "y": 6
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: edge-error-rate
-                                            height: 5
-                                            width: 6
-                                            x: 6
-                                            "y": 6
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: edge-p99
-                                            height: 5
-                                            width: 6
-                                            x: 12
-                                            "y": 6
-                                        - kind: GridLayoutItem
-                                          spec:
-                                            element:
-                                                kind: ElementReference
-                                                name: edge-availability
-                                            height: 5
-                                            width: 6
-                                            x: 18
                                             "y": 6
                             title: Edge Overview
                         - kind: RowsLayoutRow
@@ -1462,7 +1368,7 @@ spec:
                                                 kind: ElementReference
                                                 name: control-plane-cpu
                                             height: 8
-                                            width: 8
+                                            width: 12
                                             x: 0
                                             "y": 0
                                         - kind: GridLayoutItem
@@ -1471,8 +1377,8 @@ spec:
                                                 kind: ElementReference
                                                 name: memory-eg-envoy
                                             height: 8
-                                            width: 8
-                                            x: 8
+                                            width: 12
+                                            x: 12
                                             "y": 0
                                         - kind: GridLayoutItem
                                           spec:
@@ -1480,17 +1386,17 @@ spec:
                                                 kind: ElementReference
                                                 name: edge-health
                                             height: 8
-                                            width: 8
-                                            x: 16
-                                            "y": 0
+                                            width: 12
+                                            x: 0
+                                            "y": 8
                                         - kind: GridLayoutItem
                                           spec:
                                             element:
                                                 kind: ElementReference
                                                 name: pod-restarts-container-cpu
-                                            height: 6
-                                            width: 24
-                                            x: 0
+                                            height: 8
+                                            width: 12
+                                            x: 12
                                             "y": 8
                             title: Infrastructure
             links: []

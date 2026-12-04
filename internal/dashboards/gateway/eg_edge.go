@@ -30,30 +30,32 @@ func EGEdge() cog.Builder[dashboardv2.Dashboard] {
 		Panel("readme", panels.Text("README — how to read this dashboard", egEdgeReadme)).
 
 		// Edge Overview.
-		Panel("edge-rps", panels.StatValue("Requests / sec (edge)", "reqps",
-			[]panels.Threshold{panels.Thr("green", nil)},
-			gwqueries.EGEdgeRequestsPerSec, "RPS")).
-		Panel("edge-error-rate", panels.StatValue("Error rate (5xx)", "percentunit",
-			[]panels.Threshold{
-				panels.Thr("green", nil),
-				panels.Thr("yellow", panels.Ptr(0.01)),
-				panels.Thr("red", panels.Ptr(0.05)),
-			},
-			gwqueries.EGEdgeErrorRate5xx, "5xx ratio")).
-		Panel("edge-p99", panels.StatValue("P99 latency (edge)", "ms",
-			[]panels.Threshold{
-				panels.Thr("green", nil),
-				panels.Thr("yellow", panels.Ptr(500)),
-				panels.Thr("red", panels.Ptr(1000)),
-			},
-			gwqueries.EGEdgeP99Latency, "p99")).
-		Panel("edge-availability", panels.StatValue("Availability (dashboard window)", "percentunit",
-			[]panels.Threshold{
-				panels.Thr("red", nil),
-				panels.Thr("yellow", panels.Ptr(0.99)),
-				panels.Thr("green", panels.Ptr(0.999)),
-			},
-			gwqueries.EGEdgeAvailabilityWindow, "availability")).
+		Panel("edge-golden", panels.StatGroup("Edge golden signals",
+			panels.StatTile{Title: "Requests / sec (edge)", Unit: "reqps",
+				Steps: []panels.Threshold{panels.Thr("green", nil)},
+				Query: panels.PromQuery(gwqueries.EGEdgeRequestsPerSec, "RPS")},
+			panels.StatTile{Title: "Error rate (5xx)", Unit: "percentunit",
+				Steps: []panels.Threshold{
+					panels.Thr("green", nil),
+					panels.Thr("yellow", panels.Ptr(0.01)),
+					panels.Thr("red", panels.Ptr(0.05)),
+				},
+				Query: panels.PromQuery(gwqueries.EGEdgeErrorRate5xx, "5xx ratio")},
+			panels.StatTile{Title: "P99 latency (edge)", Unit: "ms",
+				Steps: []panels.Threshold{
+					panels.Thr("green", nil),
+					panels.Thr("yellow", panels.Ptr(500)),
+					panels.Thr("red", panels.Ptr(1000)),
+				},
+				Query: panels.PromQuery(gwqueries.EGEdgeP99Latency, "p99")},
+			panels.StatTile{Title: "Availability (dashboard window)", Unit: "percentunit",
+				Steps: []panels.Threshold{
+					panels.Thr("red", nil),
+					panels.Thr("yellow", panels.Ptr(0.99)),
+					panels.Thr("green", panels.Ptr(0.999)),
+				},
+				Query: panels.PromQuery(gwqueries.EGEdgeAvailabilityWindow, "availability")},
+		)).
 
 		// Data Plane.
 		Panel("route-request-rate", panels.SeriesExpr("Request rate by route (upstream cluster)", "reqps",
@@ -127,13 +129,10 @@ func EGEdge() cog.Builder[dashboardv2.Dashboard] {
 		))
 
 	return b.RowsLayout(panels.RowsLayout(
-		panels.Row("Edge Overview",
-			panels.GridItem("readme", 0, 0, 24, 6),
-			panels.GridItem("edge-rps", 0, 6, 6, 5),
-			panels.GridItem("edge-error-rate", 6, 6, 6, 5),
-			panels.GridItem("edge-p99", 12, 6, 6, 5),
-			panels.GridItem("edge-availability", 18, 6, 6, 5),
-		),
+		panels.Row("Edge Overview", panels.Stack(
+			panels.Full(6, "readme"),
+			panels.Full(5, "edge-golden"),
+		)...),
 		panels.Row("Data Plane",
 			panels.GridItem("route-request-rate", 0, 0, 12, 8),
 			panels.GridItem("edge-4xx-5xx", 12, 0, 12, 8),
@@ -150,11 +149,9 @@ func EGEdge() cog.Builder[dashboardv2.Dashboard] {
 			panels.GridItem("gateway-httproute-status", 0, 16, 12, 8),
 			panels.GridItem("control-plane-panics-certwatcher", 12, 16, 12, 8),
 		),
-		panels.Row("Infrastructure",
-			panels.GridItem("control-plane-cpu", 0, 0, 8, 8),
-			panels.GridItem("memory-eg-envoy", 8, 0, 8, 8),
-			panels.GridItem("edge-health", 16, 0, 8, 8),
-			panels.GridItem("pod-restarts-container-cpu", 0, 8, 24, 6),
-		),
+		panels.Row("Infrastructure", panels.Stack(
+			panels.Half(8, "control-plane-cpu", "memory-eg-envoy"),
+			panels.Half(8, "edge-health", "pod-restarts-container-cpu"),
+		)...),
 	))
 }
