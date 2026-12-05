@@ -45,6 +45,7 @@ func TestEGEdge(t *testing.T) {
 	for _, needle := range []string{
 		"envoy_http_downstream_rq_time_bucket",
 		"watchable_subscribe_duration_seconds_bucket",
+		"watchable_subscribe_total",
 		"envoy_cluster_upstream_rq_retry",
 	} {
 		if !strings.Contains(s, needle) {

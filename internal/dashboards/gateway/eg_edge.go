@@ -88,16 +88,14 @@ func EGEdge() cog.Builder[dashboardv2.Dashboard] {
 		)).
 		Panel("watchable-subscribe-duration", panels.SeriesExpr("Watchable subscribe duration p99 by runner", "s",
 			gwqueries.EGEdgeWatchableSubscribeDurationP99, "{{runner}}")).
-		Panel("watchable-queue-depth", panels.SeriesExpr("Watchable queue depth by runner", "short",
-			gwqueries.EGEdgeWatchableQueueDepth, "{{runner}}")).
+		Panel("watchable-subscribes", panels.SeriesExpr("Watchable subscribes by runner", "ops",
+			gwqueries.EGEdgeWatchableSubscribes, "{{runner}}")).
 		Panel("xds-snapshot", panels.Series("xDS snapshot creates / updates", "short",
 			panels.PromQuery(gwqueries.EGEdgeXDSSnapshotCreates, "create {{status}}"),
 			panels.Query("B", gwqueries.EGEdgeXDSSnapshotUpdates, "update {{nodeID}} {{status}}"),
 		)).
-		Panel("gateway-httproute-status", panels.Series("Gateway / HTTPRoute status updates", "ops",
-			panels.PromQuery(gwqueries.EGEdgeGatewayStatusUpdates, "status_update {{kind}}"),
-			panels.Query("B", gwqueries.EGEdgeProviderStatusQueueDepth, "fallback: provider {{message}} queue depth"),
-		)).
+		Panel("gateway-httproute-status", panels.SeriesExpr("Gateway / HTTPRoute status updates", "ops",
+			gwqueries.EGEdgeGatewayStatusUpdates, "status_update {{kind}}")).
 		Panel("control-plane-panics-certwatcher", panels.Series("Control-plane panics & cert watcher", "short",
 			panels.PromQuery(gwqueries.EGEdgeWatchablePanicsRecovered, "watchable panics recovered"),
 			panels.Query("B", gwqueries.EGEdgeCertWatcherReadErrors, "certwatcher read errors"),
@@ -144,7 +142,7 @@ func EGEdge() cog.Builder[dashboardv2.Dashboard] {
 		panels.Row("Control Plane (Envoy Gateway)",
 			panels.GridItem("watchable-events-publishes", 0, 0, 12, 8),
 			panels.GridItem("watchable-subscribe-duration", 12, 0, 12, 8),
-			panels.GridItem("watchable-queue-depth", 0, 8, 12, 8),
+			panels.GridItem("watchable-subscribes", 0, 8, 12, 8),
 			panels.GridItem("xds-snapshot", 12, 8, 12, 8),
 			panels.GridItem("gateway-httproute-status", 0, 16, 12, 8),
 			panels.GridItem("control-plane-panics-certwatcher", 12, 16, 12, 8),
