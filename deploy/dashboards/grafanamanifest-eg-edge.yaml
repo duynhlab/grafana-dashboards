@@ -592,20 +592,6 @@ spec:
                                                 legendFormat: status_update {{kind}}
                                             version: v0
                                         refId: A
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum by (message) (watchable_depth{job="envoy-gateway-controller",runner="provider",message=~".*-status"})
-                                                legendFormat: 'fallback: provider {{message}} queue depth'
-                                                range: true
-                                            version: v0
-                                        refId: B
                                 queryOptions: {}
                                 transformations: []
                         description: ""
@@ -1056,51 +1042,6 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
-                watchable-queue-depth:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: sum by (runner) (watchable_depth{job="envoy-gateway-controller"})
-                                                legendFormat: '{{runner}}'
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        description: ""
-                        id: 1.109660526e+09
-                        links: []
-                        title: Watchable queue depth by runner
-                        vizConfig:
-                            group: timeseries
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        custom: {}
-                                        unit: short
-                                    overrides: []
-                                options:
-                                    legend:
-                                        calcs: []
-                                        displayMode: list
-                                        placement: bottom
-                                        showLegend: true
-                                    tooltip:
-                                        mode: ""
-                                        sort: ""
-                            version: ""
                 watchable-subscribe-duration:
                     kind: Panel
                     spec:
@@ -1135,6 +1076,51 @@ spec:
                                     defaults:
                                         custom: {}
                                         unit: s
+                                    overrides: []
+                                options:
+                                    legend:
+                                        calcs: []
+                                        displayMode: list
+                                        placement: bottom
+                                        showLegend: true
+                                    tooltip:
+                                        mode: ""
+                                        sort: ""
+                            version: ""
+                watchable-subscribes:
+                    kind: Panel
+                    spec:
+                        data:
+                            kind: QueryGroup
+                            spec:
+                                queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: sum by (runner) (rate(watchable_subscribe_total{job="envoy-gateway-controller"}[$__rate_interval]))
+                                                legendFormat: '{{runner}}'
+                                            version: v0
+                                        refId: A
+                                queryOptions: {}
+                                transformations: []
+                        description: ""
+                        id: 1.246204542e+09
+                        links: []
+                        title: Watchable subscribes by runner
+                        vizConfig:
+                            group: timeseries
+                            kind: VizConfig
+                            spec:
+                                fieldConfig:
+                                    defaults:
+                                        custom: {}
+                                        unit: ops
                                     overrides: []
                                 options:
                                     legend:
@@ -1323,7 +1309,7 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: watchable-queue-depth
+                                                name: watchable-subscribes
                                             height: 8
                                             width: 12
                                             x: 0

@@ -67,7 +67,10 @@ const (
 
 	EGEdgeWatchableSubscribeDurationP99 = `histogram_quantile(0.99, sum by (le, runner) (rate(watchable_subscribe_duration_seconds_bucket{job="envoy-gateway-controller"}[$__rate_interval])))`
 
-	EGEdgeWatchableQueueDepth = `sum by (runner) (watchable_depth{job="envoy-gateway-controller"})`
+	// EGEdgeWatchableSubscribes is subscriptions served per runner. Envoy
+	// Gateway v1.10.0 removed the watchable_depth gauge, and upstream's own
+	// dashboard moved to this counter.
+	EGEdgeWatchableSubscribes = `sum by (runner) (rate(watchable_subscribe_total{job="envoy-gateway-controller"}[$__rate_interval]))`
 
 	EGEdgeXDSSnapshotCreates = `sum by (status) (increase(xds_snapshot_create_total{job="envoy-gateway-controller"}[$__rate_interval]))`
 	EGEdgeXDSSnapshotUpdates = `sum by (nodeID, status) (increase(xds_snapshot_update_total{job="envoy-gateway-controller"}[$__rate_interval]))`
@@ -76,10 +79,6 @@ const (
 	// Kubernetes provider emits when it writes Gateway/HTTPRoute status; it stays
 	// empty when Envoy Gateway runs outside Kubernetes.
 	EGEdgeGatewayStatusUpdates = `sum by (kind) (rate(status_update_total{job="envoy-gateway-controller"}[$__rate_interval]))`
-	// EGEdgeProviderStatusQueueDepth is the fallback for the query above: the
-	// provider runner's own *-status watchable queue depths, which exist in
-	// every install and read 0 once status work drains.
-	EGEdgeProviderStatusQueueDepth = `sum by (message) (watchable_depth{job="envoy-gateway-controller",runner="provider",message=~".*-status"})`
 
 	// EGEdgeWatchablePanicsRecovered falls back to vector(0) so the series stays
 	// drawable before the first (hopefully nonexistent) recovered panic.

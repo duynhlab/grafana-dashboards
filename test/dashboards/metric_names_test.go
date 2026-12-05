@@ -66,6 +66,9 @@ var retiredMetricNames = map[string]string{
 	// product-service dropped ReserveStock in 1.7.0; reservations are
 	// inventory_reservation_total on inventory-overview.
 	"product_stock_reservations_total": "inventory-overview",
+	// Envoy Gateway v1.10.0 removed the watchable queue-depth gauge; upstream
+	// keys its dashboard variables on watchable_subscribe_total instead.
+	"watchable_depth": "eg-edge (watchable_subscribe_total)",
 }
 
 // TestNoRetiredMetricNames keeps the names above off every board and alert.
