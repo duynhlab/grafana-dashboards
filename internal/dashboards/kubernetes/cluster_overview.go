@@ -45,7 +45,7 @@ func ClusterOverview() cog.Builder[dashboardv2.Dashboard] {
 		Panel("pvc-risk", panels.Stat("PVCs at Risk (>80% used)", anyIsRed, k8squeries.PVCsAtRisk, ""))
 
 	b = b.
-		Panel("pod-restarts", panels.TimeSeriesExpr("Pod Restarts by Namespace", k8squeries.PodRestartsByNamespace, "{{namespace}}")).
+		Panel("pod-restarts", panels.Subtitle("Restarts in the trailing hour at each point, not per scrape", panels.TimeSeriesExpr("Pod Restarts by Namespace", k8squeries.PodRestartsByNamespace, "{{namespace}}"))).
 		Panel("pod-status", panels.TimeSeriesExpr("Pod Status by Namespace", k8squeries.PodStatusByNamespace, "{{namespace}} {{phase}}")).
 		Panel("cpu-usage", panels.TimeSeriesExpr("CPU Usage by Namespace", k8squeries.CPUUsageByNamespace, "{{namespace}}")).
 		Panel("mem-usage", panels.TimeSeriesExpr("Memory Usage by Namespace", k8squeries.MemoryUsageByNS, "{{namespace}}")).

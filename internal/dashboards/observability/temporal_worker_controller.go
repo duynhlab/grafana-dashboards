@@ -60,7 +60,7 @@ func TemporalWorkerController() cog.Builder[dashboardv2.Dashboard] {
 		// Slot utilization per version
 		Panel("slot-utilization-per-version", panels.Describe(
 			"Used ÷ (used + available) task slots per build ID (service_version) and worker type; 0 is idle, 1 saturated. Local-activity slots are excluded.",
-			panels.AxisRange(0, 1, panels.SeriesExpr("Slot utilization per version", "percentunit",
+			panels.Saturation(panels.SeriesExpr("Slot utilization per version", "percentunit",
 				obsqueries.TWCSlotUtilizationPerVersion, "{{service_name}} {{service_version}} {{worker_type}}")),
 		)).
 

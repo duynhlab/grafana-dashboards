@@ -16,6 +16,10 @@ func TestPGQueryTelemetry(t *testing.T) {
 		t.Fatalf("build dashboard: %v", err)
 	}
 
+	if p := dash.Elements["top-by-total-time"].PanelKind; p == nil || p.Spec.Subtitle == nil || !strings.Contains(*p.Spec.Subtitle, "application_name") {
+		t.Errorf("top-by-total-time: subtitle must state the caveat a reader would otherwise miss")
+	}
+
 	if dash.Title != "PostgreSQL — Query telemetry (pg_stat_ch)" {
 		t.Fatalf("unexpected title: %s", dash.Title)
 	}

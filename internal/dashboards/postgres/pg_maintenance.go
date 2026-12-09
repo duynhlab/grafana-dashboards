@@ -34,7 +34,7 @@ func PGMaintenance() cog.Builder[dashboardv2.Dashboard] {
 			panels.PromQuery(pgqueries.CheckpointWriteTime, "write"),
 			panels.Query("B", pgqueries.CheckpointSyncTime, "sync"),
 		)).
-		Panel("dead-tuple-ratio", panels.SeriesExpr("Dead-tuple ratio — top tables", "percentunit", pgqueries.DeadTupleRatioTopTables, "{{datname}}/{{relname}}")).
+		Panel("dead-tuple-ratio", panels.Saturation(panels.SeriesExpr("Dead-tuple ratio — top tables", "percentunit", pgqueries.DeadTupleRatioTopTables, "{{datname}}/{{relname}}"))).
 		Panel("total-dead", panels.StatValue("Total dead tuples", "short", panels.Neutral(), pgqueries.TotalDeadTuples, "")).
 		Panel("autovacuum-runs", panels.SeriesExpr("Autovacuum runs / sec", "ops", pgqueries.AutovacuumRuns, "{{datname}}")).
 		Panel("top-tables", panels.Table("Top tables by size",

@@ -103,7 +103,7 @@ func PGQueryTelemetry() cog.Builder[dashboardv2.Dashboard] {
 		Panel("wal-records-fpi", panels.Series("WAL records and full-page images per second", "short", panels.ClickHouseSeries("A", chqueries.WALRecordsAndFPI))).
 		Panel("blocks-dirtied", panels.Series("Blocks dirtied per second", "short", panels.ClickHouseSeries("A", chqueries.BlocksDirtied))).
 		// Top statements (by query_id fingerprint, shared with pg_stat_statements).
-		Panel("top-by-total-time", panels.Describe("Read from the 5-minute rollup, which has no application_name column: the application_name variable does not filter this table, and Workload only hides only the postgres database.",
+		Panel("top-by-total-time", panels.Subtitle("5-minute rollup: the application_name filter does not apply", panels.Describe("Read from the 5-minute rollup, which has no application_name column: the application_name variable does not filter this table, and Workload only hides only the postgres database.",
 			panels.Table("Top statements by total time",
 				[]cog.Builder[dashboardv2.PanelQueryKind]{panels.ClickHouseTable("A", chqueries.TopStatementsByTotalTime)}, nil,
 				panels.Column{Name: "avg_ms", Unit: "ms"},
@@ -112,7 +112,7 @@ func PGQueryTelemetry() cog.Builder[dashboardv2.Dashboard] {
 				panels.Column{Name: "max_ms", Unit: "ms"},
 				panels.Column{Name: "hit_pct", Unit: "percent", Gauge: true},
 				panels.Column{Name: "query_text", Width: panels.Ptr(520)},
-			))).
+			)))).
 		Panel("top-by-physical-reads", panels.Table("Top statements by physical reads",
 			[]cog.Builder[dashboardv2.PanelQueryKind]{panels.ClickHouseTable("A", chqueries.TopStatementsByPhysicalReads)}, nil,
 			panels.Column{Name: "avg_ms", Unit: "ms"},

@@ -38,20 +38,20 @@ func TestDescribeWithAnEmptyStringLeavesNoDescription(t *testing.T) {
 	}
 }
 
-func TestAxisRangeBoundsTheField(t *testing.T) {
-	p, err := AxisRange(0, 1, SeriesExpr("t", "percentunit", "x", "")).Build()
+func TestSubtitleSetsThePanelSubtitle(t *testing.T) {
+	p, err := Subtitle("trailing hour", Text("t", "body")).Build()
 	if err != nil {
 		t.Fatal(err)
 	}
-	d := p.Spec.VizConfig.Spec.FieldConfig.Defaults
-	if d.Min == nil || *d.Min != 0 || d.Max == nil || *d.Max != 1 {
-		t.Errorf("min=%v max=%v, want 0 and 1", d.Min, d.Max)
+	if p.Spec.Subtitle == nil || *p.Spec.Subtitle != "trailing hour" {
+		t.Errorf("subtitle = %v, want %q", p.Spec.Subtitle, "trailing hour")
 	}
-	if d.Unit == nil || *d.Unit != "percentunit" {
-		t.Errorf("unit = %v, want the helper's unit kept", d.Unit)
+	empty, err := Subtitle("", Text("t", "body")).Build()
+	if err != nil {
+		t.Fatal(err)
 	}
-	if _, err := AxisRange(0, 1, failingPanel{}).Build(); err == nil {
-		t.Fatal("expected the inner build error to propagate")
+	if empty.Spec.Subtitle != nil {
+		t.Errorf("empty subtitle = %q, want unset", *empty.Spec.Subtitle)
 	}
 }
 

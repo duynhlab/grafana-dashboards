@@ -11,7 +11,7 @@ OCI artifact.
 | **Delivery** | `GrafanaManifest` + `GrafanaAlertRuleGroup` CRs, published to `ghcr.io/duynhlab/grafana-dashboards-as-code`, applied by Flux |
 | **Inventory** | 19 dashboards · 6 folders · 4 alert rules |
 | **Toolchain** | Go `1.27.1` (`go.mod`), Foundation SDK `v0.0.22` |
-| **Tested against** | Grafana `13.2.0` on Grafana Operator `5.25.0` in Kind (`make e2e-kind`) |
+| **Tested against** | Grafana `13.3.2` on Grafana Operator `5.25.0` in Kind (`make e2e-kind`) |
 | **Quality gates** | `gofmt` + `go vet`, 90% coverage, byte-identical regeneration, read-back of every board |
 | **Latest release** | tag `v0.9.3` (there are no GitHub Releases; tags are the versions) |
 | **Consumer** | [`duynhlab/homelab`](https://github.com/duynhlab/homelab), pinned to `semver: "0.9.3"` |
@@ -218,7 +218,7 @@ condition kstatus expects.
 | End to end | `make e2e-kind` | The bundle works on a real Grafana Operator |
 
 `make e2e-kind` creates a Kind cluster, installs Grafana Operator `5.25.0` and
-Grafana `13.2.0`, applies `deploy/folders` and then `deploy/dashboards`, and
+Grafana `13.3.2`, applies `deploy/folders` and then `deploy/dashboards`, and
 waits for every `GrafanaManifest` to report `ManifestSynchronized`. It then
 **reads every board back** through
 `/apis/dashboard.grafana.app/v2/namespaces/default/dashboards/<uid>` and compares

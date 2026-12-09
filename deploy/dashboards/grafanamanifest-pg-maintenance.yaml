@@ -335,7 +335,12 @@ spec:
                             spec:
                                 fieldConfig:
                                     defaults:
+                                        color:
+                                            mode: continuous-YlRd
+                                            seriesBy: max
                                         custom: {}
+                                        max: 1
+                                        min: 0
                                         unit: percentunit
                                     overrides: []
                                 options:

@@ -42,12 +42,3 @@ func thresholdsConfig(steps []Threshold) dashboardv2.ThresholdsConfig {
 	}
 	return dashboardv2.ThresholdsConfig{Mode: dashboardv2.ThresholdsModeAbsolute, Steps: out}
 }
-
-// AxisRange fixes a panel's value range. Use it on a ratio: unbounded, an
-// all-zero percentunit series auto-scales to 0..100 and reads 0–10000 %.
-func AxisRange(min, max float64, panel cog.Builder[dashboardv2.PanelKind]) cog.Builder[dashboardv2.PanelKind] {
-	return modified{panel: panel, apply: func(p *dashboardv2.PanelKind) {
-		p.Spec.VizConfig.Spec.FieldConfig.Defaults.Min = Ptr(min)
-		p.Spec.VizConfig.Spec.FieldConfig.Defaults.Max = Ptr(max)
-	}}
-}
