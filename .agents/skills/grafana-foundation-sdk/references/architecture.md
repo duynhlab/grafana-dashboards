@@ -42,12 +42,13 @@ registry entry and alert rule sets both.
 queries -> panels -> dashboards -> registry -> go run ./cmd/generate
   -> generated/dashboards/<domain>/*.spec.json   (committed; the review surface)
   -> deploy/          (flux push artifact -> ghcr.io/duynhlab/grafana-dashboards-as-code)
-  -> Flux pulls the bundle -> Grafana Operator 5.25 -> Grafana 13
+  -> Flux pulls the bundle -> Grafana Operator 5.26 -> Grafana 13
 ```
 
 The generator writes `GrafanaManifest` CRs that carry the App Platform object inline in
 `spec.template`. `GrafanaDashboard` cannot be used: it posts through the legacy
-`/api/dashboards/db` envelope and Grafana answers 400 on a v2 payload in either shape.
+`/api/dashboards/db` envelope and Grafana answers 400 on a v2 payload in either shape
+(operator 5.26.0+ rejects it earlier, as `InvalidSpec`).
 `GrafanaManifest` in turn has no content sources at all, so there is no `spec.oci` and
 no OCI environment variables; the spec is inlined and bounded by the ~1 MiB etcd limit.
 

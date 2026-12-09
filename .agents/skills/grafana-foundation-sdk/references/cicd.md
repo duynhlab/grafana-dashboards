@@ -70,5 +70,5 @@ Private GHCR is a Flux concern now, not a generator one: there is no `spec.oci` 
 ## Tools
 
 - flux push artifact: https://fluxcd.io/flux/cmd/flux_push_artifact/
-- Grafana Operator Helm chart 5.25.0, Grafana 13.x (12.x does not serve
+- Grafana Operator Helm chart 5.26.0, Grafana 13.x (12.x does not serve
   `dashboard.grafana.app/v2`)
