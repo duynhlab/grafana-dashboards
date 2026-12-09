@@ -11,7 +11,7 @@ OCI artifact.
 | **Delivery** | `GrafanaManifest` CRs, published to `ghcr.io/duynhlab/grafana-dashboards-as-code`, applied by Flux |
 | **Inventory** | 19 dashboards · 6 folders; alerts are VMAlert's, read onto 12 boards |
 | **Toolchain** | Go `1.27.1` (`go.mod`), Foundation SDK `v0.0.22` |
-| **Tested against** | Grafana `13.3.2` on Grafana Operator `5.25.0` in Kind (`make e2e-kind`) |
+| **Tested against** | Grafana `13.3.2` on Grafana Operator `5.26.0` in Kind (`make e2e-kind`) |
 | **Quality gates** | `gofmt` + `go vet`, 90% coverage, byte-identical regeneration, read-back of every board |
 | **Latest release** | tag `v0.9.3` (there are no GitHub Releases; tags are the versions) |
 | **Consumer** | [`duynhlab/homelab`](https://github.com/duynhlab/homelab), pinned to `semver: "0.9.3"` |
@@ -70,7 +70,7 @@ whenever a resource is added, removed, or renamed.
 |---|---|---|
 | Go | as in `go.mod` (`1.27.1`) | everything |
 | Grafana | 13 or newer | serving `dashboard.grafana.app/v2` |
-| Grafana Operator | 5.x (tested on `5.25.0`) | applying the CRs |
+| Grafana Operator | 5.x (tested on `5.26.0`) | applying the CRs |
 | Flux CLI | 2.x | publishing the OCI artifact |
 | Kind, kubectl, Helm, python3 | recent | `make e2e-kind` |
 
@@ -179,7 +179,9 @@ envelope; its content sources (`oci`, `url`, `configMapRef`, `json`,
 is refused either way: the bare spec returns `400 dashboard appears to be in v2
 format`, and the wrapped object that error asks for returns `400 The k8s style
 dashboard must not include an id on the root element`. The operator sets an `id`
-on every model before posting, so that cannot be fixed from this side.
+on every model before posting, so that cannot be fixed from this side. Since
+operator 5.26.0 it no longer gets that far: a `GrafanaDashboard` whose model has
+a root `apiVersion` or `kind` is marked `InvalidSpec` before any Grafana call.
 
 `GrafanaManifest` applies its payload with a discovery-based dynamic client
 against `/apis`, the protocol the schema speaks. The trade-off is that it has no
@@ -219,7 +221,7 @@ condition kstatus expects.
 | Determinism | `make generated-check` | Regeneration is byte-identical to what is committed |
 | End to end | `make e2e-kind` | The bundle works on a real Grafana Operator |
 
-`make e2e-kind` creates a Kind cluster, installs Grafana Operator `5.25.0` and
+`make e2e-kind` creates a Kind cluster, installs Grafana Operator `5.26.0` and
 Grafana `13.3.2`, applies `deploy/folders` and then `deploy/dashboards`, and
 waits for every `GrafanaManifest` to report `ManifestSynchronized`. It then
 **reads every board back** through

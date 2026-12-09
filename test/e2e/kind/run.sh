@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 CLUSTER_NAME="grafana-as-code-e2e"
 KIND_CONFIG="${ROOT}/test/e2e/kind/kind-config.yaml"
-OPERATOR_CHART_VERSION="5.25.0"
+OPERATOR_CHART_VERSION="5.26.0"
 # Grafana 12.0.0 is not good enough to test against. Its legacy save path
 # accepts fairly arbitrary JSON, so a v2 payload posted through the classic
 # GrafanaDashboard kind reports DashboardSynchronized=True while storing
