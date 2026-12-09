@@ -25,11 +25,11 @@ func Workloads() cog.Builder[dashboardv2.Dashboard] {
 		QueryVariable(panels.QueryVar("workload", "Workload", k8squeries.WorkloadsWorkloadLabelValues)).
 		Panel("cpu-by-pod", panels.SeriesExpr("CPU by Pod", "short", k8squeries.WorkloadsCPUByPod, "{{pod}}")).
 		Panel("cpu-by-workload", panels.SeriesExpr("CPU by Workload", "short", k8squeries.WorkloadsCPUByWorkload, "{{workload_type}}/{{workload}}")).
-		Panel("cpu-throttling", panels.SeriesExpr("CPU Throttling by Pod", "percentunit", k8squeries.WorkloadsCPUThrottlingByPod, "{{pod}}")).
+		Panel("cpu-throttling", panels.Saturation(panels.SeriesExpr("CPU Throttling by Pod", "percentunit", k8squeries.WorkloadsCPUThrottlingByPod, "{{pod}}"))).
 		Panel("cpu-vs-requests", panels.SeriesExpr("CPU Usage vs Requests by Pod", "percentunit", k8squeries.WorkloadsCPUUsageVsRequestsByPod, "{{pod}}")).
 		Panel("memory-by-pod", panels.SeriesExpr("Memory by Pod", "decbytes", k8squeries.WorkloadsMemoryByPod, "{{pod}}")).
 		Panel("memory-by-workload", panels.SeriesExpr("Memory by Workload", "decbytes", k8squeries.WorkloadsMemoryByWorkload, "{{workload_type}}/{{workload}}")).
-		Panel("memory-vs-limits", panels.SeriesExpr("Memory Usage vs Limits by Pod", "percentunit", k8squeries.WorkloadsMemoryUsageVsLimitsByPod, "{{pod}}")).
+		Panel("memory-vs-limits", panels.Saturation(panels.SeriesExpr("Memory Usage vs Limits by Pod", "percentunit", k8squeries.WorkloadsMemoryUsageVsLimitsByPod, "{{pod}}"))).
 		Panel("network-io", panels.Series("Network I/O by Pod", "Bps",
 			panels.PromQuery(k8squeries.WorkloadsNetworkReceiveByPod, "RX {{pod}}"),
 			panels.Query("B", k8squeries.WorkloadsNetworkTransmitByPod, "TX {{pod}}"),

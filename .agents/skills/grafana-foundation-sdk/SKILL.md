@@ -77,6 +77,8 @@ go doc github.com/grafana/grafana-foundation-sdk/go/dashboardv2 DashboardBuilder
 | strip of stat tiles | `panels.StatGroup(title, panels.StatTile{Title, Unit, Steps, Query}...)`: one stat panel, one value per tile, per-tile unit and thresholds (every tile sets `Steps`) |
 | time series | `panels.SeriesExpr(title, unit, expr, legend)`, `panels.Series(title, unit, queries...)`, `panels.TimeSeriesExpr` |
 | threshold line | `panels.SeriesThresholdLine` with `panels.Thr`, `panels.Ptr` |
+| panel caveat | `panels.Describe(text, panel)` for the "i" tooltip; `panels.Subtitle(text, panel)` for a one-line caveat under the title (a variable that does not apply, a fixed window). Both leave the field unset when empty |
+| 0–1 utilization | `panels.Saturation(panel)`: yellow→red by each series' peak on a pinned 0..1 scale. Only where higher is strictly worse; never on error, hit or progress ratios (`TestContinuousColorsHaveAFixedScale`) |
 | table | `panels.Table` + `panels.QueryTable`, `panels.Merge`, `panels.Organize`, `panels.SortBy` |
 | multi-target panel | `panels.PromQuery(expr, legend)` for ref A, `panels.Query("B", expr, legend)` for the rest |
 | template variable | `panels.QueryVar(name, label, definition)` |
@@ -85,6 +87,21 @@ go doc github.com/grafana/grafana-foundation-sdk/go/dashboardv2 DashboardBuilder
 | layout | `panels.RowsLayout(panels.Row(title, panels.Stack(panels.Full(h, id), panels.Half(h, left, right))...))`; `panels.GridItem(id, x, y, w, h)` for hand placement. Each grid row is one `w` 24 or two `w` 12 panels (`TestDashboardLayoutRule`) |
 | time / datasource | `standards.TimeSettings(from, to, refresh)`, `standards.PrometheusDatasource()`, `standards.ClickHouseDatasource()` (logical name `clickhouse`) |
 | alert | `alerts.Rule{...}` with `standards.Label*` and `standards.Annotation*` keys |
+
+### Colors, verified on Grafana 13.3.2 (2026-12-09)
+
+Checked by posting a v2 board through the API of a local `grafana/grafana:13.3.2`
+container and rendering it in both themes:
+
+- Keep the default `palette-classic` for series identity. `palette-colorblind` keeps
+  about 8 colors after its contrast filter, so ten services repeat colors.
+- Do not use `palette-categorical-next*`: Grafana lists them as *Experimental*,
+  applies no contrast filter, and some are near-invisible on the light theme.
+- Do not use the `gradient` mode (`GradientColorTo`): only the pie chart interpolates;
+  every other panel draws one fixed color, and a pie loses the hue that maps a slice
+  to its legend.
+- A `continuous-*` scheme needs a fixed min and max, or the busiest series reads red
+  at any level. `panels.Saturation` sets both.
 
 ## Dashboard skeleton
 

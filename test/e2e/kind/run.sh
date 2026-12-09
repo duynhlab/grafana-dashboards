@@ -11,7 +11,7 @@ OPERATOR_CHART_VERSION="5.25.0"
 # something that is not a usable dashboard. Any assertion on the CR condition
 # alone passes there and proves nothing. 13.x serves dashboard.grafana.app/v2,
 # which is what the generated manifests declare.
-GRAFANA_VERSION="13.2.0"
+GRAFANA_VERSION="13.3.2"
 GRAFANA_PORT="3000"
 PF_PID=""
 

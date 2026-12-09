@@ -455,6 +455,12 @@
             "fieldConfig": {
               "defaults": {
                 "unit": "percentunit",
+                "min": 0,
+                "max": 1,
+                "color": {
+                  "mode": "continuous-YlRd",
+                  "seriesBy": "max"
+                },
                 "custom": {}
               },
               "overrides": []

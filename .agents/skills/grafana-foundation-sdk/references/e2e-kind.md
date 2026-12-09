@@ -10,7 +10,7 @@ minutes.
    back to `v1.32.0` when that image cannot be pulled. The 1.36 node image is not
    published yet, so today every run takes the fallback path.
 2. Installs Grafana Operator Helm chart `5.25.0` into `grafana-operator`.
-3. Applies a `Grafana` CR (`spec.version: 13.2.0`), waits for `status.stage=complete`
+3. Applies a `Grafana` CR (`spec.version: 13.3.2`), waits for `status.stage=complete`
    and for the Grafana Deployment to be Available. The controllers skip an instance
    whose pod is not serving yet.
 4. `go run ./cmd/generate`, then applies the two waves in order: `deploy/folders`,

@@ -282,6 +282,12 @@
             "fieldConfig": {
               "defaults": {
                 "unit": "percentunit",
+                "min": 0,
+                "max": 1,
+                "color": {
+                  "mode": "continuous-YlRd",
+                  "seriesBy": "max"
+                },
                 "custom": {}
               },
               "overrides": []
@@ -542,6 +548,12 @@
             "fieldConfig": {
               "defaults": {
                 "unit": "percentunit",
+                "min": 0,
+                "max": 1,
+                "color": {
+                  "mode": "continuous-YlRd",
+                  "seriesBy": "max"
+                },
                 "custom": {}
               },
               "overrides": []
@@ -956,6 +968,7 @@
       "spec": {
         "id": 1530114667,
         "title": "Pod Restarts by Namespace",
+        "subtitle": "Restarts in the trailing hour at each point, not per scrape",
         "links": [],
         "data": {
           "kind": "QueryGroup",

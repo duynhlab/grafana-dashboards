@@ -1594,6 +1594,7 @@ spec:
                         description: 'Read from the 5-minute rollup, which has no application_name column: the application_name variable does not filter this table, and Workload only hides only the postgres database.'
                         id: 6.61790061e+08
                         links: []
+                        subtitle: '5-minute rollup: the application_name filter does not apply'
                         title: Top statements by total time
                         vizConfig:
                             group: table

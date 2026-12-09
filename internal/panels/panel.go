@@ -75,3 +75,15 @@ func Describe(description string, panel cog.Builder[dashboardv2.PanelKind]) cog.
 		}
 	}}
 }
+
+// Subtitle puts a short line under the panel title. Keep it for a caveat a
+// reader would otherwise miss, such as a dashboard variable that does not
+// apply or a window that ignores the time picker; longer context belongs in
+// Describe. An empty subtitle leaves the field unset.
+func Subtitle(subtitle string, panel cog.Builder[dashboardv2.PanelKind]) cog.Builder[dashboardv2.PanelKind] {
+	return modified{panel: panel, apply: func(p *dashboardv2.PanelKind) {
+		if subtitle != "" {
+			p.Spec.Subtitle = &subtitle
+		}
+	}}
+}

@@ -15,8 +15,8 @@ import (
 // under the line-count guideline.
 func clusterOverviewNodeSectionPanels(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuilder {
 	return b.
-		Panel("cpu-req-alloc-node", panels.SeriesExpr("CPU Requests vs Allocatable by Node", "percentunit", k8squeries.CPURequestsVsAllocatableByNode, "{{node}}")).
-		Panel("mem-req-alloc-node", panels.SeriesExpr("Memory Requests vs Allocatable by Node", "percentunit", k8squeries.MemoryRequestsVsAllocatableByNode, "{{node}}")).
+		Panel("cpu-req-alloc-node", panels.Saturation(panels.SeriesExpr("CPU Requests vs Allocatable by Node", "percentunit", k8squeries.CPURequestsVsAllocatableByNode, "{{node}}"))).
+		Panel("mem-req-alloc-node", panels.Saturation(panels.SeriesExpr("Memory Requests vs Allocatable by Node", "percentunit", k8squeries.MemoryRequestsVsAllocatableByNode, "{{node}}"))).
 		Panel("node-pressure", panels.Series("Node Pressure Conditions", "short",
 			panels.PromQuery(k8squeries.NodeMemoryPressure, "{{node}} MemoryPressure"),
 			panels.Query("B", k8squeries.NodeDiskPressure, "{{node}} DiskPressure"),

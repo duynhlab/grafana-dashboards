@@ -16,6 +16,10 @@ func TestKubernetesClusterOverview(t *testing.T) {
 		t.Fatalf("build dashboard: %v", err)
 	}
 
+	if p := dash.Elements["pod-restarts"].PanelKind; p == nil || p.Spec.Subtitle == nil || !strings.Contains(*p.Spec.Subtitle, "hour") {
+		t.Errorf("pod-restarts: subtitle must state the caveat a reader would otherwise miss")
+	}
+
 	if dash.Title != "Kubernetes Cluster Overview" {
 		t.Fatalf("unexpected title: %s", dash.Title)
 	}

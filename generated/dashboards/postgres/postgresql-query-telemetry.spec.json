@@ -2289,6 +2289,7 @@
         "id": 661790061,
         "title": "Top statements by total time",
         "description": "Read from the 5-minute rollup, which has no application_name column: the application_name variable does not filter this table, and Workload only hides only the postgres database.",
+        "subtitle": "5-minute rollup: the application_name filter does not apply",
         "links": [],
         "data": {
           "kind": "QueryGroup",
