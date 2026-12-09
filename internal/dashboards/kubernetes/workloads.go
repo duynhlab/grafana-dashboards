@@ -38,7 +38,11 @@ func Workloads() cog.Builder[dashboardv2.Dashboard] {
 		Panel("restarts-by-workload", panels.SeriesExpr("Restarts by Workload", "short", k8squeries.WorkloadsRestartsByWorkload, "{{workload_type}}/{{workload}}")).
 		Panel("waiting-reasons", panels.SeriesExpr("Containers Waiting by Reason", "short", k8squeries.WorkloadsContainersWaitingByReason, "{{pod}} · {{reason}}"))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(k8squeries.WorkloadsAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(k8squeries.WorkloadsAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Workloads in $namespace", panels.Stack(
 			panels.Half(8, "cpu-by-workload", "memory-by-workload"),
 			panels.Full(8, "restarts-by-workload"),

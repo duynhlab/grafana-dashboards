@@ -84,7 +84,11 @@ func CertManager() cog.Builder[dashboardv2.Dashboard] {
 		Panel("memory-by-component", panels.SeriesExpr("Memory (RSS) by component", "bytes",
 			platformqueries.CertManagerMemoryByComponent, "{{job}}"))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(platformqueries.CertManagerAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(platformqueries.CertManagerAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Certificate health", panels.Stack(
 			panels.Full(4, "certs-health"),
 			panels.Half(8, "expiry-table", "renewal-table"),

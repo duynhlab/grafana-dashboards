@@ -24,8 +24,8 @@ func TestPGDog(t *testing.T) {
 		t.Fatalf("expected 7 variables, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 30 {
-		t.Fatalf("expected 30 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 31 {
+		t.Fatalf("expected 31 panels, got %d", len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("pgdog", postgres.PGDog()).Build()

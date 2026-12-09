@@ -62,7 +62,11 @@ func ClusterOverview() cog.Builder[dashboardv2.Dashboard] {
 
 	b = clusterOverviewNodeSectionPanels(b)
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(k8squeries.ClusterAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(k8squeries.ClusterAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Cluster Overview", panels.Stack(
 			panels.Full(4, "cluster-summary"),
 			panels.Half(4, "cpu-req-cap", "mem-req-cap"),

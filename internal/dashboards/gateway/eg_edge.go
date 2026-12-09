@@ -126,7 +126,11 @@ func EGEdge() cog.Builder[dashboardv2.Dashboard] {
 			panels.Query("C", gwqueries.EGEdgeEnvoyUptimeFallback, "fallback: Envoy uptime (local)"),
 		))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(gwqueries.EGEdgeAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(gwqueries.EGEdgeAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Edge Overview", panels.Stack(
 			panels.Full(6, "readme"),
 			panels.Full(5, "edge-golden"),

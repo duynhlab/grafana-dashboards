@@ -94,7 +94,11 @@ func KEDA() cog.Builder[dashboardv2.Dashboard] {
 			panels.PromQuery(k8squeries.KedaScaleLoopLatency, "{{scaledObject}}"),
 		))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(k8squeries.KEDAAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(k8squeries.KEDAAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Scaler — what KEDA computed", panels.Stack(
 			panels.Half(8, "scaler-metric-value", "desired-vs-target"),
 			panels.Half(8, "scaler-active", "scaler-metric-latency"),

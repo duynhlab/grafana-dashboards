@@ -104,7 +104,11 @@ func KeycloakIdentity() cog.Builder[dashboardv2.Dashboard] {
 			panels.Thr("green", panels.Ptr(300)),
 		}, platformqueries.KeycloakProcessUptime, "uptime"))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(platformqueries.KeycloakAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(platformqueries.KeycloakAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Overview", panels.Stack(
 			panels.Full(6, "readme"),
 			panels.Full(5, "auth-health"),

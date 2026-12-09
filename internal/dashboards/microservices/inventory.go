@@ -41,7 +41,11 @@ func InventoryOverview() cog.Builder[dashboardv2.Dashboard] {
 		Panel("inventory-db-p95", panels.SeriesExpr("DB query p95", "s",
 			msqueries.InventoryDBOperationDurationP95_5m, "p95"))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(msqueries.InventoryAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(msqueries.InventoryAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Reservation FSM — stock authority",
 			panels.GridItem("inventory-readme", 0, 0, 24, 3),
 			panels.GridItem("inventory-reservation-outcomes", 0, 3, 12, 8),

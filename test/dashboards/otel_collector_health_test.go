@@ -24,8 +24,8 @@ func TestOTelCollectorHealth(t *testing.T) {
 		t.Fatalf("expected 0 variables, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 10 {
-		t.Fatalf("expected 10 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 11 {
+		t.Fatalf("expected 11 panels, got %d", len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("otel-collector-health", observability.OTelCollectorHealth()).Build()

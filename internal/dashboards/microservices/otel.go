@@ -30,7 +30,7 @@ func MicroservicesOTel() cog.Builder[dashboardv2.Dashboard] {
 		Tags([]string{"prometheus", "kubernetes", "microservices", "go", "observability", "rfc-0014", "generated", "foundation-sdk"}).
 		TimeSettings(standards.TimeSettings("now-30m", "now", "")).
 		QueryVariable(panels.QueryVar("app", "App", msqueries.OTelAppLabelValues)).
-		Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{otelDeployMarkers()})
+		Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{otelDeployMarkers(), panels.FiringAlertsAnnotation(msqueries.OTelAlertMatcher)})
 
 	b = otelOverview(b)
 	b = otelTraffic(b)
@@ -40,7 +40,10 @@ func MicroservicesOTel() cog.Builder[dashboardv2.Dashboard] {
 	b = otelGRPCPerCallee(b)
 	b = otelDatabase(b)
 
+	b = b.Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(msqueries.OTelAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Overview & Key Metrics", panels.Stack(
 			panels.Full(5, "otel-latency"),
 			panels.Full(5, "otel-traffic"),

@@ -9,7 +9,36 @@
     }
   },
   "spec": {
-    "annotations": [],
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "prometheus",
+            "version": "v0",
+            "datasource": {
+              "name": "prometheus"
+            },
+            "spec": {
+              "expr": "ALERTS{alertstate=\"firing\", alertname=~\"CertManager.*\"}",
+              "refId": "Anno"
+            }
+          },
+          "enable": true,
+          "hide": false,
+          "iconColor": "red",
+          "name": "Firing alerts (VMAlert)",
+          "builtIn": false,
+          "legacyOptions": {
+            "expr": "ALERTS{alertstate=\"firing\", alertname=~\"CertManager.*\"}",
+            "step": "60s",
+            "textFormat": "severity={{severity}}",
+            "titleFormat": "{{alertname}}"
+          }
+        }
+      }
+    ],
     "cursorSync": "Off",
     "description": "cert-manager health: certificate readiness and time-to-expiry, controller sync throughput and errors, client-go work queues, ACME client traffic (empty under a local CA issuer), and per-component resource usage.",
     "editable": true,
@@ -679,6 +708,131 @@
           }
         }
       },
+      "firing-alerts": {
+        "kind": "Panel",
+        "spec": {
+          "id": 715495966,
+          "title": "Firing alerts",
+          "description": "Alerts VMAlert is firing now for this area. Rules live in homelab (prometheusrules/); Grafana only reads their state. Empty is healthy.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "expr": "time() - ALERTS_FOR_STATE{alertname=~\"CertManager.*\"} and ignoring(alertstate) ALERTS{alertstate=\"firing\", alertname=~\"CertManager.*\"}",
+                        "format": "table",
+                        "instant": true
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "organize",
+                  "spec": {
+                    "options": {
+                      "excludeByName": {
+                        "Time": true,
+                        "__name__": true,
+                        "alertgroup": true,
+                        "prometheus": true
+                      },
+                      "renameByName": {
+                        "Value": "Firing for",
+                        "alertname": "Alert",
+                        "severity": "Severity"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "sortBy",
+                  "spec": {
+                    "options": {
+                      "fields": {},
+                      "sort": [
+                        {
+                          "desc": true,
+                          "field": "Firing for"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "",
+            "spec": {
+              "options": {
+                "frameIndex": 0,
+                "showHeader": true,
+                "showTypeIcons": false,
+                "footer": {
+                  "show": false,
+                  "reducer": null,
+                  "countRows": false
+                },
+                "cellHeight": "sm"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "custom": {
+                    "align": "auto",
+                    "inspect": false
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Firing for"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "dtdurations"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Alert"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.width",
+                        "value": 260
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
       "memory-by-component": {
         "kind": "Panel",
         "spec": {
@@ -1109,6 +1263,32 @@
       "kind": "RowsLayout",
       "spec": {
         "rows": [
+          {
+            "kind": "RowsLayoutRow",
+            "spec": {
+              "title": "Firing alerts",
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 24,
+                        "height": 8,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "firing-alerts"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
           {
             "kind": "RowsLayoutRow",
             "spec": {

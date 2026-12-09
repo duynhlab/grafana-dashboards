@@ -12,7 +12,6 @@ import (
 
 	"github.com/duynhlab/grafana-dashboards/internal/panels"
 	msqueries "github.com/duynhlab/grafana-dashboards/internal/queries/prometheus/microservices"
-	"github.com/duynhlab/grafana-dashboards/internal/standards"
 )
 
 // Additions to the OTel board that the helm-charts source does not have: deploy
@@ -89,39 +88,8 @@ const (
 // otelDeployMarkers marks the first sample of every new service_version on
 // each panel's time axis.
 func otelDeployMarkers() cog.Builder[dashboardv2.AnnotationQueryKind] {
-	return dashboardv2.NewAnnotationQueryBuilder().
-		Name("Deploys").
-		Enable(true).
-		IconColor("blue").
-		Query(annotationQuery{expr: msqueries.OTelVersionFirstSeen}).
-		// The Prometheus datasource reads these from the annotation itself.
-		LegacyOptions(map[string]any{
-			"expr":        msqueries.OTelVersionFirstSeen,
-			"step":        "60s",
-			"titleFormat": "{{service_name}} {{service_version}}",
-			"textFormat":  "first sample of this version",
-		})
-}
-
-type annotationQuery struct {
-	expr string
-}
-
-func (q annotationQuery) Build() (dashboardv2.DataQueryKind, error) {
-	datasource, err := standards.PrometheusDatasource().Build()
-	if err != nil {
-		return dashboardv2.DataQueryKind{}, err
-	}
-	return dashboardv2.DataQueryKind{
-		Kind:       "DataQuery",
-		Group:      standards.PrometheusPlugin,
-		Version:    "v0",
-		Datasource: &datasource,
-		Spec: map[string]any{
-			"expr":  q.expr,
-			"refId": "Anno",
-		},
-	}, nil
+	return panels.PromAnnotation("Deploys", "blue", msqueries.OTelVersionFirstSeen,
+		"{{service_name}} {{service_version}}", "first sample of this version")
 }
 
 // otelRunningVersions lists every service with the version its instances

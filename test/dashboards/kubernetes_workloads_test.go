@@ -24,8 +24,8 @@ func TestKubernetesWorkloads(t *testing.T) {
 		t.Fatalf("expected 3 variables, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 11 {
-		t.Fatalf("expected 11 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 12 {
+		t.Fatalf("expected 12 panels, got %d", len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("kubernetes-workloads", kubernetes.Workloads()).Build()

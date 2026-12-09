@@ -29,8 +29,8 @@ func TestPGQueryTelemetry(t *testing.T) {
 		t.Fatalf("expected 4 variables, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 30 {
-		t.Fatalf("expected 30 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 31 {
+		t.Fatalf("expected 31 panels, got %d", len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("postgresql-query-telemetry", postgres.PGQueryTelemetry()).Build()
