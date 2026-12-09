@@ -18,7 +18,8 @@ lowers the total. Every dashboard ships with a test.
 
 ```text
 test/dashboards/<name>_test.go     one per dashboard (package dashboards_test)
-test/dashboards/alerts_test.go     TestAlertRegistry, TestDomainFolders
+test/dashboards/registry_test.go   TestDomainFolders, TestRetiredDashboardsStayUnregistered
+test/dashboards/alerts_on_boards_test.go TestBoardsShowTheirFiringAlerts
 test/dashboards/layout_test.go     TestDashboardLayoutRule, over every registered board
 test/dashboards/thresholds_test.go TestStatAndGaugeValuesHaveThresholds, over every registered board
 internal/generate/output_test.go   renderer: determinism, stale-file removal, OCI env, error paths
@@ -44,10 +45,9 @@ stat or gauge value, per query ref id in a `StatGroup`, carries explicit steps, 
 none falls back to Grafana's default (green, red at 80). A value with nothing to
 judge takes `panels.Neutral()`, one blue base step.
 
-Alerts (covered by `TestAlertRegistry` for all rules):
-- UID unique, required fields set
-- labels `severity`, `domain`, `component`
-- annotations `summary`, `description`, `dashboard_uid` resolving to a registered dashboard
+Alerts: `TestBoardsShowTheirFiringAlerts` pins the firing-alerts table, annotation
+and first row on every board in `boardAlertMatchers`. The generator test fails if
+the bundle carries a Grafana-managed alert.
 
 Folders: `TestDomainFolders` asserts each `standards.Folder*` constant is produced by
 `registry.Folders()` and that no dashboard uses a catch-all folder. Extend the `want`

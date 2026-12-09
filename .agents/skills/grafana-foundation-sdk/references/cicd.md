@@ -10,7 +10,8 @@ Workflow: `.github/workflows/as-code.yml`. Actions `actions/checkout@v7`,
 2. `go run ./cmd/generate`
 3. `git diff --exit-code -- generated/ deploy/`
 4. `kubectl kustomize` on each of `deploy/`, `deploy/folders/`, `deploy/dashboards/`.
-   The bundle must contain `GrafanaManifest` and `GrafanaAlertRuleGroup`, the folders
+   The bundle must contain `GrafanaManifest` and no `GrafanaAlertRuleGroup` (alerts
+   are VMAlert's), the folders
    overlay must carry `folder.grafana.app/v1` and the dashboards overlay
    `dashboard.grafana.app/v2`, and a `GrafanaDashboard` anywhere in the render is a
    hard failure: that kind cannot carry a v2 board.
@@ -48,7 +49,7 @@ The `deploy/` kustomization, three overlays:
 ```text
 deploy/folders/      GrafanaManifest -> folder.grafana.app/v1 Folder, one per domain
 deploy/dashboards/   GrafanaManifest -> dashboard.grafana.app/v2 Dashboard, one per
-                     board, plus one GrafanaAlertRuleGroup per group
+                     board
 deploy/              both, for a single apply where nothing is racing
 ```
 

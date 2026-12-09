@@ -3,14 +3,14 @@
 A domain is a Grafana folder plus the Go packages that feed it. Folder title equals the
 `standards.Folder*` constant; the CR name is the lowercase slug.
 
-| Folder | Packages | Dashboards (UID) | Alert group |
-|---|---|---|---|
-| `Kubernetes` | `queries/prometheus/kubernetes`, `dashboards/kubernetes`, `alerts/kubernetes.go` | `kubernetes-cluster-overview`, `keda` | `kubernetes` |
-| `Databases` | `queries/prometheus/postgres`, `queries/clickhouse/postgres`, `dashboards/postgres`, `alerts/postgres.go` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pgdog`, `postgresql-query-telemetry` | `databases` |
-| `Observability` | `queries/prometheus/observability`, `dashboards/observability` | `temporal-worker`, `temporal-worker-controller`, `otel-collector-health` | none yet |
-| `Microservices` | `queries/prometheus/microservices`, `dashboards/microservices` | `microservices-monitoring-001-otel`, `business-otel`, `red-spanmetrics`, `rfc0021-baseline`, `inventory-overview` | none yet |
-| `Platform` | `queries/prometheus/platform`, `dashboards/platform` | `cert-manager`, `keycloak-identity` | none yet |
-| `API Gateway` | `queries/prometheus/gateway`, `dashboards/gateway` | `eg-edge` | none yet |
+| Folder | Packages | Dashboards (UID) |
+|---|---|---|
+| `Kubernetes` | `queries/prometheus/kubernetes`, `dashboards/kubernetes` | `kubernetes-cluster-overview`, `keda` |
+| `Databases` | `queries/prometheus/postgres`, `queries/clickhouse/postgres`, `dashboards/postgres` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pgdog`, `postgresql-query-telemetry` |
+| `Observability` | `queries/prometheus/observability`, `dashboards/observability` | `temporal-worker`, `temporal-worker-controller`, `otel-collector-health` |
+| `Microservices` | `queries/prometheus/microservices`, `dashboards/microservices` | `microservices-monitoring-001-otel`, `business-otel`, `red-spanmetrics`, `rfc0021-baseline`, `inventory-overview` |
+| `Platform` | `queries/prometheus/platform`, `dashboards/platform` | `cert-manager`, `keycloak-identity` |
+| `API Gateway` | `queries/prometheus/gateway`, `dashboards/gateway` | `eg-edge` |
 
 The domain slug and the folder title differ wherever the folder reads better to a human
 than the package does: `postgres` -> `Databases`, `gateway` -> `API Gateway`.
@@ -75,7 +75,7 @@ file so the next reader can diff against the original.
 3. Rewrite the board with the `panels.*` helpers. Do not aim for v1 schema parity; drop
    panels that only existed because of v1 limitations.
 4. Keep the legacy UID when the board replaces the legacy one, otherwise choose a new slug.
-5. Add the contract test and register. Add alerts when the board has operational thresholds.
+5. Add the contract test and register. When homelab has VMAlert rules for it, show them (see alerts.md).
 
 Already ported: `kubernetes-cluster-overview`, `pg-io-waits`, `pg-maintenance`,
 `pg-query-performance`, `pgdog`, `temporal`, and from the helm-charts chart,

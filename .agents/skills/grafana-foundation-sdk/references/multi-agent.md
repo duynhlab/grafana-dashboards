@@ -1,7 +1,7 @@
 # Working with several agents
 
 Read this when a task is large enough to split (porting several boards, adding a domain
-with several dashboards and alerts) or when you are a subagent that received a slice.
+with several dashboards) or when you are a subagent that received a slice.
 The rules are harness-neutral: they hold for Claude Code subagents, Codex subagents,
 Cursor, or several humans on one branch.
 
@@ -22,11 +22,10 @@ those in one pair of hands and parallel work does not conflict.
   `make generate` once, runs `make validate` once, fixes cross-slice conflicts
 - never has two workers on the same dashboard or the same query file
 
-**Worker** (one per dashboard or alert group)
+**Worker** (one per dashboard)
 - may create or edit only:
   `internal/queries/prometheus/<domain>/<name>.go`,
   `internal/dashboards/<domain>/<name>.go` (and `<name>_sections.go`),
-  `internal/alerts/<domain>.go` only when the brief says the alert group is theirs,
   `test/dashboards/<name>_test.go`
 - may read anything; must read the skill's SKILL.md and `domains.md` first
 - reuses existing helpers; if a new shared helper or a standards change is needed, it
@@ -69,13 +68,12 @@ Open questions: <none | ...>
 
 ## Orchestrator merge steps
 
-1. Add every registry line in one edit of `internal/registry/dashboards.go` (and
-   `alerts.go`).
+1. Add every registry line in one edit of `internal/registry/dashboards.go`.
 2. Apply accepted shared-helper proposals yourself, then tell affected workers to rebase.
 3. `make generate`, review the diff in `generated/` and `deploy/`.
 4. `make validate`. If coverage drops under 90%, the slice missing a test goes back
    to its worker.
-5. `make e2e-kind` only if `deploy/` shape changed (new folder, new alert group).
+5. `make e2e-kind` only if `deploy/` shape changed (new folder).
 
 ## Do not parallelise
 

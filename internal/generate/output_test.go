@@ -12,20 +12,18 @@ import (
 	"github.com/grafana/grafana-foundation-sdk/go/dashboardv2"
 	"gopkg.in/yaml.v3"
 
-	"github.com/duynhlab/grafana-dashboards/internal/alerts"
 	"github.com/duynhlab/grafana-dashboards/internal/registry"
-	"github.com/duynhlab/grafana-dashboards/internal/standards"
 )
 
 func TestNewRejectsEmptyRoot(t *testing.T) {
-	if _, err := New(" ", nil, nil); err == nil {
+	if _, err := New(" ", nil); err == nil {
 		t.Fatal("expected empty root error")
 	}
 }
 
 func TestGeneratorProducesDeterministicBundleAndRemovesStaleFiles(t *testing.T) {
 	root := t.TempDir()
-	generator, err := New(root, registry.Dashboards, registry.Alerts)
+	generator, err := New(root, registry.Dashboards)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,10 +65,6 @@ func TestGeneratorProducesDeterministicBundleAndRemovesStaleFiles(t *testing.T) 
 		"deploy/dashboards/grafanamanifest-pg-query-performance.yaml",
 		"deploy/dashboards/grafanamanifest-pgdog.yaml",
 		"deploy/dashboards/grafanamanifest-temporal-worker.yaml",
-		"deploy/dashboards/grafanaalertrulegroup-kubernetes.yaml",
-		"deploy/dashboards/grafanaalertrulegroup-databases.yaml",
-		"generated/alerts/kubernetes/kubernetes_crashlooping_pods.json",
-		"generated/alerts/postgres/postgres_backends_waiting.json",
 		"generated/dashboards/kubernetes/kubernetes-cluster-overview.spec.json",
 		"generated/dashboards/postgres/pg-io-waits.manifest.json",
 		"generated/dashboards/microservices/business-otel.spec.json",
@@ -88,7 +82,14 @@ func TestGeneratorProducesDeterministicBundleAndRemovesStaleFiles(t *testing.T) 
 
 	assertDashboardManifest(t, second["deploy/dashboards/grafanamanifest-kubernetes-cluster-overview.yaml"], "kubernetes-cluster-overview", "kubernetes")
 	assertFolderManifest(t, second["deploy/folders/grafanamanifest-databases-folder.yaml"], "databases", "Databases")
-	assertAlertGroup(t, second["deploy/dashboards/grafanaalertrulegroup-databases.yaml"], "databases")
+
+	// Alerts are VMAlert's (homelab prometheusrules/); Grafana evaluates none,
+	// so the bundle carries no alert rule group and no alert definition.
+	for name, data := range second {
+		if strings.Contains(name, "alert") || bytes.Contains(data, []byte("GrafanaAlertRuleGroup")) {
+			t.Errorf("%s: the bundle must not ship Grafana-managed alerts", name)
+		}
+	}
 }
 
 func TestRunUsesCurrentDirectory(t *testing.T) {
@@ -114,27 +115,17 @@ func TestRunUsesCurrentDirectory(t *testing.T) {
 	}
 }
 
-// A dashboard or alert without a domain would silently collapse its path back
+// A dashboard without a domain would silently collapse its path back
 // to the flat layout, so the generator refuses it.
 func TestGeneratorRejectsMissingDomain(t *testing.T) {
 	dashboard := registry.Dashboards[0]
 	dashboard.Domain = ""
-	generator, err := New(t.TempDir(), []registry.DashboardDefinition{dashboard}, nil)
+	generator, err := New(t.TempDir(), []registry.DashboardDefinition{dashboard})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := generator.Run(); err == nil {
 		t.Fatal("expected an error for a dashboard with no domain")
-	}
-
-	rule := registry.Alerts[0]
-	rule.Domain = ""
-	generator, err = New(t.TempDir(), nil, []alerts.Rule{rule})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := generator.Run(); err == nil {
-		t.Fatal("expected an error for an alert with no domain")
 	}
 }
 
@@ -142,7 +133,7 @@ func TestGeneratorRejectsMissingDomain(t *testing.T) {
 // domain directory must not survive a regeneration either.
 func TestGeneratorRemovesStaleDomainFiles(t *testing.T) {
 	root := t.TempDir()
-	generator, err := New(root, registry.Dashboards, registry.Alerts)
+	generator, err := New(root, registry.Dashboards)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -164,7 +155,7 @@ func TestGeneratorRemovesStaleDomainFiles(t *testing.T) {
 }
 
 func TestGeneratorWithNoResources(t *testing.T) {
-	generator, err := New(t.TempDir(), nil, nil)
+	generator, err := New(t.TempDir(), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -178,7 +169,7 @@ func TestGeneratorReturnsFilesystemError(t *testing.T) {
 	if err := os.WriteFile(root, []byte("not a directory"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	generator, err := New(root, nil, nil)
+	generator, err := New(root, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -213,10 +204,9 @@ func TestHelpers(t *testing.T) {
 		}
 	}
 
-	gotFolders := folders(
-		[]registry.DashboardDefinition{{Folder: "Kubernetes"}, {Folder: ""}},
-		[]alerts.Rule{{Folder: "Kubernetes"}, {Folder: "Databases"}},
-	)
+	gotFolders := folders([]registry.DashboardDefinition{
+		{Folder: "Kubernetes"}, {Folder: ""}, {Folder: "Kubernetes"}, {Folder: "Databases"},
+	})
 	if strings.Join(gotFolders, ",") != "Kubernetes,Databases" {
 		t.Fatalf("unexpected folders: %v", gotFolders)
 	}
@@ -226,25 +216,6 @@ func TestHelpers(t *testing.T) {
 	}
 	if instanceSelector()["matchLabels"] == nil {
 		t.Fatal("instance selector missing matchLabels")
-	}
-}
-
-func TestGrafanaAlertRule(t *testing.T) {
-	rule := alerts.Rule{
-		UID:       "test_rule",
-		Title:     "Test rule",
-		Expr:      "up == 0",
-		For:       "5m",
-		Threshold: 1,
-		Labels:    map[string]string{standards.LabelSeverity: standards.SeverityWarning},
-	}
-	rendered := grafanaAlertRule(rule)
-	if rendered["uid"] != rule.UID || rendered["condition"] != "B" {
-		t.Fatalf("unexpected rendered rule: %#v", rendered)
-	}
-	data := rendered["data"].([]map[string]any)
-	if len(data) != 2 || data[0]["datasourceUid"] != "prometheus" || data[1]["datasourceUid"] != "__expr__" {
-		t.Fatalf("unexpected alert queries: %#v", data)
 	}
 }
 
@@ -371,27 +342,6 @@ func assertManifestCR(t *testing.T, data []byte, name string) map[string]any {
 	return spec["template"].(map[string]any)
 }
 
-// assertAlertGroup pins folderUID rather than folderRef. folderRef resolves by
-// looking up a live GrafanaFolder object, and this repository no longer emits
-// one, so a group left on folderRef would never find its folder.
-func assertAlertGroup(t *testing.T, data []byte, folderUID string) {
-	t.Helper()
-	var document map[string]any
-	if err := yaml.Unmarshal(data, &document); err != nil {
-		t.Fatal(err)
-	}
-	if document["kind"] != "GrafanaAlertRuleGroup" {
-		t.Fatalf("kind = %v, want GrafanaAlertRuleGroup", document["kind"])
-	}
-	spec := document["spec"].(map[string]any)
-	if _, exists := spec["folderRef"]; exists {
-		t.Fatal("spec.folderRef is set; it resolves against a GrafanaFolder CR this repository no longer emits")
-	}
-	if spec["folderUID"] != folderUID {
-		t.Fatalf("folderUID = %v, want %s", spec["folderUID"], folderUID)
-	}
-}
-
 func keys(m map[string]any) []string {
 	out := make([]string, 0, len(m))
 	for k := range m {
@@ -406,7 +356,7 @@ func keys(m map[string]any) []string {
 // distinct, non-zero panel ids.
 func TestGeneratedPanelIDsAreDistinctAndNonZero(t *testing.T) {
 	root := t.TempDir()
-	generator, err := New(root, registry.Dashboards, registry.Alerts)
+	generator, err := New(root, registry.Dashboards)
 	if err != nil {
 		t.Fatal(err)
 	}

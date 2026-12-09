@@ -1,8 +1,9 @@
 # AGENTS.md
 
-Grafana dashboards and alert rules as Go code (Grafana Foundation SDK, dashboardv2),
+Grafana dashboards as Go code (Grafana Foundation SDK, dashboardv2),
 rendered by `go run ./cmd/generate` and delivered to Grafana 13 through a Flux OCI
-artifact and the Grafana Operator.
+artifact and the Grafana Operator. Alert rules live in homelab for VMAlert; boards
+here only read their state, and the bundle ships no Grafana-managed rule.
 
 ## Skill
 
@@ -28,7 +29,7 @@ make e2e-kind    # Kind + Grafana Operator smoke test, needs Docker
   which homelab fetches by raw URL on `main`. Do not edit, move or rename them; a
   rename breaks those two boards on the next resync.
 - Register resources only in `internal/registry/`. Do not change `cmd/generate` for a new
-  dashboard, alert, or domain.
+  dashboard or domain.
 - Reuse `internal/panels`, `internal/standards`, and existing query constants before
   adding abstractions.
 - `make validate` must pass before a change is reported as done. Report its output.
@@ -41,7 +42,7 @@ make e2e-kind    # Kind + Grafana Operator smoke test, needs Docker
 
 ## Docs
 
-- A new, removed, or renamed dashboard, alert, or folder updates `DASHBOARD.md` in the
+- A new, removed, or renamed dashboard or folder updates `DASHBOARD.md` in the
   same change: its tables, the counts, and the folder membership.
 - A version bump (a git tag, the homelab `semver` pin, the "Latest release" row)
   updates those facts in `README.md` in the same change.
@@ -49,7 +50,7 @@ make e2e-kind    # Kind + Grafana Operator smoke test, needs Docker
 ## Parallel work
 
 One orchestrator owns the registry, shared helpers, generated output, Makefile, and
-workflows. Workers own one dashboard or alert group each and only their own query,
+workflows. Workers own one dashboard each and only their own query,
 dashboard, and test files. See `references/multi-agent.md` in the skill.
 
 ## Git

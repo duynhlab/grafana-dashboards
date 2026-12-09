@@ -30,7 +30,7 @@ require python3
 
 dump() {
   log "dumping cluster state"
-  kubectl get grafana,grafanamanifest,grafanaalertrulegroup,deploy,pod,event -n grafana-operator || true
+  kubectl get grafana,grafanamanifest,deploy,pod,event -n grafana-operator || true
   kubectl describe grafana grafana -n grafana-operator || true
   kubectl describe grafanamanifest -n grafana-operator || true
   kubectl logs -n grafana-operator -l app.kubernetes.io/name=grafana-operator --tail=200 || true
@@ -114,7 +114,7 @@ log "applying the folders wave"
 kubectl apply -k "${ROOT}/deploy/folders"
 
 # The expected resource set is derived from the generated manifests so a newly
-# registered dashboard, folder, or alert group is covered without editing this script.
+# registered dashboard or folder is covered without editing this script.
 manifest_names() {
   local directory="$1" prefix="$2"
   local file
@@ -125,12 +125,11 @@ manifest_names() {
 }
 mapfile -t FOLDERS < <(manifest_names folders grafanamanifest)
 mapfile -t DASHBOARDS < <(manifest_names dashboards grafanamanifest)
-mapfile -t ALERT_GROUPS < <(manifest_names dashboards grafanaalertrulegroup)
 if [[ ${#DASHBOARDS[@]} -eq 0 || ${#FOLDERS[@]} -eq 0 ]]; then
   echo "no generated GrafanaManifest resources found under deploy/folders and deploy/dashboards" >&2
   exit 1
 fi
-log "expecting ${#FOLDERS[@]} folders, ${#DASHBOARDS[@]} dashboards, ${#ALERT_GROUPS[@]} alert groups"
+log "expecting ${#FOLDERS[@]} folders, ${#DASHBOARDS[@]} dashboards"
 
 # wait_condition <kind> <name> <condition type> waits until the named condition is
 # True. NoMatchingInstance=True means the operator has not paired the resource with the
@@ -167,15 +166,6 @@ kubectl apply -k "${ROOT}/deploy/dashboards"
 log "waiting for the dashboards to reach ManifestSynchronized"
 for dash in "${DASHBOARDS[@]}"; do
   wait_condition grafanamanifest "${dash}" ManifestSynchronized
-done
-
-log "verifying GrafanaAlertRuleGroups"
-if ! kubectl get crd grafanaalertrulegroups.grafana.integreatly.org >/dev/null 2>&1; then
-  echo "GrafanaAlertRuleGroup CRD is required but was not installed" >&2
-  exit 1
-fi
-for group in "${ALERT_GROUPS[@]}"; do
-  kubectl get grafanaalertrulegroup "${group}" -n grafana-operator
 done
 
 # Reading the board back is the point of this whole section. A CR condition only

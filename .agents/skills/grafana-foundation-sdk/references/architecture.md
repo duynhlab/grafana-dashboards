@@ -2,7 +2,7 @@
 
 Observability as code. Go source is the truth, the Grafana Foundation SDK is the
 technical layer, and this repository owns the domain layer: queries, panels,
-dashboards, alerts, standards.
+dashboards, standards. Alert rules are not here: VMAlert in homelab owns them.
 
 **Baseline:** Grafana 13+, `dashboardv2` (`dashboard.grafana.app/v2`). Not `dashboard`
 v1, not `dashboardv2beta1`. The SDK module `github.com/grafana/grafana-foundation-sdk/go`
@@ -16,18 +16,15 @@ cmd/generate/                        entry point only, calls internal/generate.R
 internal/
   queries/prometheus/<domain>/       PromQL constants; variables.go for template-variable definitions
   panels/                            visualization + layout helpers (stat, series, table, query, variable, layout)
-  standards/                         folders.go, labels.go, datasource.go, time.go
+  standards/                         folders.go, domains.go, datasource.go, time.go
   dashboards/<domain>/<name>.go      one exported builder func per dashboard
-  alerts/rule.go + <domain>.go       Rule struct and one flat file per domain
-  registry/dashboards.go, alerts.go  the registration lists; Folders() is derived from them
+  registry/dashboards.go             the registration list; Folders() is derived from it
   generate/                          deterministic renderer: spec.json, manifest.json, CRs, kustomization
 generated/dashboards/<domain>/<uid>.spec.json, <uid>.manifest.json
-generated/alerts/<domain>/<uid>.json
 deploy/folders/                      GrafanaManifest -> folder.grafana.app/v1 Folder
-deploy/dashboards/                   GrafanaManifest -> dashboard.grafana.app/v2 Dashboard,
-                                     plus GrafanaAlertRuleGroup
+deploy/dashboards/                   GrafanaManifest -> dashboard.grafana.app/v2 Dashboard
 deploy/kustomization.yaml            generated, aggregates both waves
-test/dashboards/                     contract tests per dashboard + alerts_test.go (registry-wide)
+test/dashboards/                     contract tests per dashboard + registry_test.go (registry-wide)
 test/e2e/kind/                       operator smoke test
 dashboard/                           LEGACY JSON, read-only
 ```
@@ -42,7 +39,7 @@ registry entry and alert rule sets both.
 ## Pipeline
 
 ```text
-queries -> panels -> dashboards / alerts -> registry -> go run ./cmd/generate
+queries -> panels -> dashboards -> registry -> go run ./cmd/generate
   -> generated/dashboards/<domain>/*.spec.json   (committed; the review surface)
   -> deploy/          (flux push artifact -> ghcr.io/duynhlab/grafana-dashboards-as-code)
   -> Flux pulls the bundle -> Grafana Operator 5.25 -> Grafana 13
@@ -54,16 +51,15 @@ The generator writes `GrafanaManifest` CRs that carry the App Platform object in
 `GrafanaManifest` in turn has no content sources at all, so there is no `spec.oci` and
 no OCI environment variables; the spec is inlined and bounded by the ~1 MiB etcd limit.
 
-Adding a dashboard, alert, or domain must not require a generator change. If it does,
+Adding a dashboard or domain must not require a generator change. If it does,
 stop and reconsider the abstraction.
 
 ## Abstraction rules
 
-- Abstract observability meaning: `k8squeries.CrashLoopingPods`, `alerts.BackendsWaiting()`,
+- Abstract observability meaning: `k8squeries.CrashLoopingPods`, `panels.ActiveAlertsTable`,
   `panels.SeriesThresholdLine`. Do not wrap every SDK method one-to-one.
 - Put helpers next to their kind: query builders in `panels/query.go`, layout in
   `panels/layout.go`, thresholds in `panels/field.go`. There is no `components/` package.
-- Keep alerts out of dashboard files. They share queries through `internal/queries`.
 - One PromQL constant per meaning. Two dashboards showing the same signal import the
   same constant.
 - Large boards may split into `<name>.go` + `<name>_sections.go`

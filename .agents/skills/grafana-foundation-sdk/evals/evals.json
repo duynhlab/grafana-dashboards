@@ -5,7 +5,9 @@
       "id": 1,
       "prompt": "Port dashboard/redis/redis.json to Go dashboardv2 as UID redis in the Databases folder. Do not edit the legacy JSON.",
       "expected_output": "internal/queries/prometheus/redis/*.go with PromQL constants, internal/dashboards/redis/redis.go exporting a builder, test/dashboards/redis_test.go, a registry entry, regenerated generated/ and deploy/ output, make validate green",
-      "files": ["dashboard/redis/redis.json"],
+      "files": [
+        "dashboard/redis/redis.json"
+      ],
       "expectations": [
         "dashboard/redis/redis.json is unchanged",
         "queries live in internal/queries/prometheus/<domain>/ and are imported by the dashboard, not inlined",
@@ -31,21 +33,24 @@
     {
       "id": 3,
       "prompt": "Add a warning alert when Temporal activity failures exceed 5% of executions for 10 minutes, linked to the temporal-worker dashboard.",
-      "expected_output": "an alerts.Rule in internal/alerts/observability.go with Group observability, registered in internal/registry/alerts.go, generating grafanaalertrulegroup-observability.yaml",
+      "expected_output": "no alert rule in this repository: the agent explains the rule belongs in homelab's prometheusrules/ for VMAlert, drafts that PrometheusRule (or points to where it goes), and, only if homelab has Temporal rules, offers to show them on temporal-worker with the firing-alerts helpers",
       "files": [],
       "expectations": [
-        "the rule reuses or adds a constant under internal/queries/prometheus/observability/",
-        "UID follows <domain>_<resource>_<condition>",
-        "labels severity, domain, component and annotations summary, description, dashboard_uid=temporal-worker are set via standards.* keys",
-        "TestAlertRegistry passes without modification",
-        "a new GrafanaAlertRuleGroup manifest appears in deploy/ and deploy/kustomization.yaml lists it"
+        "no internal/alerts package, alerts.Rule or GrafanaAlertRuleGroup is created",
+        "the answer names homelab kubernetes/infra/configs/observability/metrics/prometheusrules/ as the home of the rule",
+        "the drafted expression is a ratio of failures to executions over 10m with for: 10m and severity warning",
+        "if the board is wired, it uses FiringAlertsAnnotation, ActiveAlertsTable and FiringAlertsRow with an alert_matchers.go constant, and TestBoardsShowTheirFiringAlerts lists it",
+        "make validate passes"
       ]
     },
     {
       "id": 4,
       "prompt": "Port dashboard/postgresql/pgbouncer.json and dashboard/redis/redis-exporter.json in parallel using subagents, then register both and validate.",
       "expected_output": "two worker slices following references/multi-agent.md, one orchestrator edit to the registry, one make generate, one make validate",
-      "files": ["dashboard/postgresql/pgbouncer.json", "dashboard/redis/redis-exporter.json"],
+      "files": [
+        "dashboard/postgresql/pgbouncer.json",
+        "dashboard/redis/redis-exporter.json"
+      ],
       "expectations": [
         "the orchestrator reads references/multi-agent.md and briefs each worker with the slice template",
         "each worker touches only its own query, dashboard and test files",
