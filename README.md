@@ -123,6 +123,7 @@ dashboard/                 two hand-made boards homelab still fetches by raw URL
 .agents/skills/            the project Agent Skill (see below)
 AGENTS.md                  repository-wide agent instructions
 DASHBOARD.md               the board and folder catalog
+CHANGELOG.md               notable changes per release
 ```
 
 > **Do not move or rename the two files under `dashboard/`.** homelab reads them

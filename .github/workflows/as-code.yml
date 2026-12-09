@@ -146,6 +146,7 @@ jobs:
             AGENTS.md
             CLAUDE.md
             LICENSE
+            CHANGELOG.md
             .agents/**
             .claude/**
 

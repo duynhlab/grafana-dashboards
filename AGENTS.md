@@ -44,6 +44,8 @@ make e2e-kind    # Kind + Grafana Operator smoke test, needs Docker
 
 - A new, removed, or renamed dashboard or folder updates `DASHBOARD.md` in the
   same change: its tables, the counts, and the folder membership.
+- A user-visible change adds an entry at the top of `[Unreleased]` in
+  `CHANGELOG.md`; cutting a tag renames that section to the version and date.
 - A version bump (a git tag, the homelab `semver` pin, the "Latest release" row)
   updates those facts in `README.md` in the same change.
 
