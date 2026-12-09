@@ -78,6 +78,7 @@ go doc github.com/grafana/grafana-foundation-sdk/go/dashboardv2 DashboardBuilder
 | time series | `panels.SeriesExpr(title, unit, expr, legend)`, `panels.Series(title, unit, queries...)`, `panels.TimeSeriesExpr` |
 | threshold line | `panels.SeriesThresholdLine` with `panels.Thr`, `panels.Ptr` |
 | panel caveat | `panels.Describe(text, panel)` for the "i" tooltip; `panels.Subtitle(text, panel)` for a one-line caveat under the title (a variable that does not apply, a fixed window). Both leave the field unset when empty |
+| firing alerts | `panels.FiringAlertsAnnotation(matcher)` + `Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(matcher))` + `panels.FiringAlertsRow()` first in the layout; the matcher constant lives in the domain's `alert_matchers.go` (`TestBoardsShowTheirFiringAlerts`). Rules are VMAlert's, never Grafana's |
 | 0–1 utilization | `panels.Saturation(panel)`: yellow→red by each series' peak on a pinned 0..1 scale. Only where higher is strictly worse; never on error, hit or progress ratios (`TestContinuousColorsHaveAFixedScale`) |
 | table | `panels.Table` + `panels.QueryTable`, `panels.Merge`, `panels.Organize`, `panels.SortBy` |
 | multi-target panel | `panels.PromQuery(expr, legend)` for ref A, `panels.Query("B", expr, legend)` for the rest |

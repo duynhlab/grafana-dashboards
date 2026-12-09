@@ -79,7 +79,11 @@ func PGMaintenance() cog.Builder[dashboardv2.Dashboard] {
 			},
 		))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(pgqueries.MaintenanceAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(pgqueries.MaintenanceAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Locks & Blocking", panels.Stack(
 			panels.Full(4, "blocked"),
 			panels.Half(8, "locks-by-mode", "locks-by-db"),

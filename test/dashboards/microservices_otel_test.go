@@ -175,8 +175,9 @@ func TestMicroservicesOTel(t *testing.T) {
 		wantTitles = append(wantTitles, title)
 		wantTitles = append(wantTitles, otelAddedPanels[title]...)
 	}
-	if len(dash.Elements) != len(wantTitles) {
-		t.Fatalf("expected %d panels, got %d", len(wantTitles), len(dash.Elements))
+	// +1: the firing-alerts table, which TestBoardsShowTheirFiringAlerts owns.
+	if len(dash.Elements) != len(wantTitles)+1 {
+		t.Fatalf("expected %d panels, got %d", len(wantTitles)+1, len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("microservices-monitoring-001-otel", microservices.MicroservicesOTel()).Build()
@@ -201,12 +202,18 @@ func TestMicroservicesOTel(t *testing.T) {
 	if rows == nil {
 		t.Fatal("expected a rows layout")
 	}
-	if len(rows.Spec.Rows) != len(otelSourceRowTitles) {
-		t.Fatalf("expected %d rows, got %d", len(otelSourceRowTitles), len(rows.Spec.Rows))
+	// The leading firing-alerts row is not part of the ported source; its
+	// contract is TestBoardsShowTheirFiringAlerts. Check the rest in order.
+	sourceRows := rows.Spec.Rows
+	if len(sourceRows) > 0 && sourceRows[0].Spec.Title != nil && *sourceRows[0].Spec.Title == "Firing alerts" {
+		sourceRows = sourceRows[1:]
+	}
+	if len(sourceRows) != len(otelSourceRowTitles) {
+		t.Fatalf("expected %d source rows, got %d", len(otelSourceRowTitles), len(sourceRows))
 	}
 	var titles []string
 	byTitle := map[string]otelPanel{}
-	for i, row := range rows.Spec.Rows {
+	for i, row := range sourceRows {
 		if row.Spec.Title == nil || *row.Spec.Title != otelSourceRowTitles[i] {
 			t.Errorf("row %d: title %v, want %q", i, row.Spec.Title, otelSourceRowTitles[i])
 		}
@@ -311,8 +318,9 @@ func TestMicroservicesOTel(t *testing.T) {
 		checkServiceLinks(t, title, service, links)
 	}
 
-	if len(dash.Annotations) != 1 {
-		t.Fatalf("expected the deploy-marker annotation, got %d", len(dash.Annotations))
+	// Deploy markers first, then the firing-alerts annotation.
+	if len(dash.Annotations) != 2 {
+		t.Fatalf("expected the deploy-marker and firing-alerts annotations, got %d", len(dash.Annotations))
 	}
 	deploys := dash.Annotations[0].Spec
 	expr, _ := deploys.Query.Spec.(map[string]any)["expr"].(string)

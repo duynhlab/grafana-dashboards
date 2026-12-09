@@ -72,7 +72,11 @@ func PGDog() cog.Builder[dashboardv2.Dashboard] {
 		)).
 		Panel("mirror-queue", panels.SeriesExpr("Mirror Queue Size", "short", pgqueries.PGDogMirrorQueue, "{{instance}} db:{{database}} user:{{user}}"))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(pgqueries.PGDogAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(pgqueries.PGDogAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Client",
 			panels.GridItem("clients-total", 0, 0, 12, 8),
 			panels.GridItem("clients-waiting", 12, 0, 12, 8),

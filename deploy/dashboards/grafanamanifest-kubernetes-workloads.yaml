@@ -19,7 +19,28 @@ spec:
             name: kubernetes-workloads
             namespace: default
         spec:
-            annotations: []
+            annotations:
+                - kind: AnnotationQuery
+                  spec:
+                    builtIn: false
+                    enable: true
+                    hide: false
+                    iconColor: red
+                    legacyOptions:
+                        expr: ALERTS{alertstate="firing", alertname=~"KubePod.*|KubeDeployment.*|KubeStatefulSet.*|KubeHPA.*|KubeJob.*|KubeContainer.*"}
+                        step: 60s
+                        textFormat: severity={{severity}}
+                        titleFormat: '{{alertname}}'
+                    name: Firing alerts (VMAlert)
+                    query:
+                        datasource:
+                            name: prometheus
+                        group: prometheus
+                        kind: DataQuery
+                        spec:
+                            expr: ALERTS{alertstate="firing", alertname=~"KubePod.*|KubeDeployment.*|KubeStatefulSet.*|KubeHPA.*|KubeJob.*|KubeContainer.*"}
+                            refId: Anno
+                        version: v0
             cursorSync: "Off"
             description: Per-workload and per-pod CPU, memory, network, and reliability, filtered by namespace and owning workload.
             editable: true
@@ -204,6 +225,86 @@ spec:
                                     tooltip:
                                         mode: ""
                                         sort: ""
+                            version: ""
+                firing-alerts:
+                    kind: Panel
+                    spec:
+                        data:
+                            kind: QueryGroup
+                            spec:
+                                queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: time() - ALERTS_FOR_STATE{alertname=~"KubePod.*|KubeDeployment.*|KubeStatefulSet.*|KubeHPA.*|KubeJob.*|KubeContainer.*"} and ignoring(alertstate) ALERTS{alertstate="firing", alertname=~"KubePod.*|KubeDeployment.*|KubeStatefulSet.*|KubeHPA.*|KubeJob.*|KubeContainer.*"}
+                                                format: table
+                                                instant: true
+                                            version: v0
+                                        refId: A
+                                queryOptions: {}
+                                transformations:
+                                    - group: organize
+                                      kind: Transformation
+                                      spec:
+                                        options:
+                                            excludeByName:
+                                                __name__: true
+                                                Time: true
+                                                alertgroup: true
+                                                prometheus: true
+                                            renameByName:
+                                                Value: Firing for
+                                                alertname: Alert
+                                                severity: Severity
+                                    - group: sortBy
+                                      kind: Transformation
+                                      spec:
+                                        options:
+                                            fields: {}
+                                            sort:
+                                                - desc: true
+                                                  field: Firing for
+                        description: Alerts VMAlert is firing now for this area. Rules live in homelab (prometheusrules/); Grafana only reads their state. Empty is healthy.
+                        id: 7.15495966e+08
+                        links: []
+                        title: Firing alerts
+                        vizConfig:
+                            group: table
+                            kind: VizConfig
+                            spec:
+                                fieldConfig:
+                                    defaults:
+                                        custom:
+                                            align: auto
+                                            inspect: false
+                                    overrides:
+                                        - matcher:
+                                            id: byName
+                                            options: Firing for
+                                          properties:
+                                            - id: unit
+                                              value: dtdurations
+                                        - matcher:
+                                            id: byName
+                                            options: Alert
+                                          properties:
+                                            - id: custom.width
+                                              value: 260
+                                options:
+                                    cellHeight: sm
+                                    footer:
+                                        countRows: false
+                                        reducer: null
+                                        show: false
+                                    frameIndex: 0
+                                    showHeader: true
+                                    showTypeIcons: false
                             version: ""
                 memory-by-pod:
                     kind: Panel
@@ -536,6 +637,22 @@ spec:
                 kind: RowsLayout
                 spec:
                     rows:
+                        - kind: RowsLayoutRow
+                          spec:
+                            layout:
+                                kind: GridLayout
+                                spec:
+                                    items:
+                                        - kind: GridLayoutItem
+                                          spec:
+                                            element:
+                                                kind: ElementReference
+                                                name: firing-alerts
+                                            height: 8
+                                            width: 24
+                                            x: 0
+                                            "y": 0
+                            title: Firing alerts
                         - kind: RowsLayoutRow
                           spec:
                             layout:

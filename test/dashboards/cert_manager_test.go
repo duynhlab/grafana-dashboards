@@ -24,8 +24,8 @@ func TestCertManager(t *testing.T) {
 		t.Fatalf("expected 0 variables, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 13 {
-		t.Fatalf("expected 13 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 14 {
+		t.Fatalf("expected 14 panels, got %d", len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("cert-manager", platform.CertManager()).Build()

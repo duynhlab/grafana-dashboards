@@ -68,7 +68,11 @@ func OTelCollectorHealth() cog.Builder[dashboardv2.Dashboard] {
 			panels.Query("B", obsqueries.OtelcolDeltaToCumulativeStreamsLimit, "limit"),
 		))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(obsqueries.OTelCollectorAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(obsqueries.OTelCollectorAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Pipeline throughput", panels.Stack(
 			panels.Full(4, "collector-up"),
 			panels.Half(8, "receiver-accepted", "receiver-refused"),

@@ -24,8 +24,8 @@ func TestInventoryOverview(t *testing.T) {
 		t.Fatalf("expected 0 variables, got %d", len(dash.Variables))
 	}
 
-	if len(dash.Elements) != 7 {
-		t.Fatalf("expected 7 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 8 {
+		t.Fatalf("expected 8 panels, got %d", len(dash.Elements))
 	}
 
 	manifest, err := dashboardv2.Manifest("inventory-overview", microservices.InventoryOverview()).Build()

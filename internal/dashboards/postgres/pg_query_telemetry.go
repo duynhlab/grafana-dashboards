@@ -190,7 +190,11 @@ func PGQueryTelemetry() cog.Builder[dashboardv2.Dashboard] {
 				panels.Query("B", pgqueries.PgStatChInRing, "{{cnpg_io_cluster}} waiting in ring"),
 			)))
 
+	b = b.Annotations([]cog.Builder[dashboardv2.AnnotationQueryKind]{panels.FiringAlertsAnnotation(pgqueries.PgStatChAlertMatcher)}).
+		Panel(panels.FiringAlertsElement, panels.ActiveAlertsTable(pgqueries.PgStatChAlertMatcher))
+
 	return b.RowsLayout(panels.RowsLayout(
+		panels.FiringAlertsRow(),
 		panels.Row("Overview — health at a glance", panels.Stack(
 			panels.Full(3, "intro"),
 			panels.Half(5, "throughput", "latency"),

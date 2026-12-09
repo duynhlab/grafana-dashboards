@@ -24,8 +24,8 @@ func TestKubernetesClusterOverview(t *testing.T) {
 		t.Fatalf("unexpected title: %s", dash.Title)
 	}
 
-	if len(dash.Elements) != 18 {
-		t.Fatalf("expected 18 panels, got %d", len(dash.Elements))
+	if len(dash.Elements) != 19 {
+		t.Fatalf("expected 19 panels, got %d", len(dash.Elements))
 	}
 
 	if len(dash.Variables) != 1 {
