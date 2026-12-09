@@ -10,7 +10,7 @@ OCI artifact.
 | **Dashboard model** | Dashboard v2 (`dashboard.grafana.app/v2`), so **Grafana 13 or newer**; 12.0 and 12.1 serve no higher than `v2alpha1` |
 | **Delivery** | `GrafanaManifest` + `GrafanaAlertRuleGroup` CRs, published to `ghcr.io/duynhlab/grafana-dashboards-as-code`, applied by Flux |
 | **Inventory** | 19 dashboards · 6 folders · 4 alert rules |
-| **Toolchain** | Go `1.27.1` (`go.mod`), Foundation SDK `v0.0.20` |
+| **Toolchain** | Go `1.27.1` (`go.mod`), Foundation SDK `v0.0.22` |
 | **Tested against** | Grafana `13.2.0` on Grafana Operator `5.25.0` in Kind (`make e2e-kind`) |
 | **Quality gates** | `gofmt` + `go vet`, 90% coverage, byte-identical regeneration, read-back of every board |
 | **Latest release** | tag `v0.9.3` (there are no GitHub Releases; tags are the versions) |

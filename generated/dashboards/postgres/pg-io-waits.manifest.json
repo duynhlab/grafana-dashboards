@@ -19,7 +19,6 @@
         "spec": {
           "id": 401265022,
           "title": "Backends waiting (built-in)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -81,7 +80,6 @@
         "spec": {
           "id": 817438872,
           "title": "Shared buffers: hits vs evictions vs reuses /s",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -181,7 +179,6 @@
         "spec": {
           "id": 495310414,
           "title": "Relation extends /s (growth)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -243,7 +240,6 @@
         "spec": {
           "id": 310668600,
           "title": "Fsync time (ms spent /s)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -305,7 +301,6 @@
         "spec": {
           "id": 1964047647,
           "title": "Fsyncs /s by backend",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -367,7 +362,6 @@
         "spec": {
           "id": 1070654133,
           "title": "IO time (ms spent /s) by backend",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -448,7 +442,6 @@
         "spec": {
           "id": 1005179460,
           "title": "Read ops /s by backend",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -510,7 +503,6 @@
         "spec": {
           "id": 958092415,
           "title": "Throughput (bytes/s)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -591,7 +583,6 @@
         "spec": {
           "id": 1227168025,
           "title": "Active backends by wait class (sampled)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -653,7 +644,6 @@
         "spec": {
           "id": 722176669,
           "title": "Write ops /s by backend",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

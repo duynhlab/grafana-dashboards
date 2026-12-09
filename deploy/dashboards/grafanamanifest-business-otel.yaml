@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.792001558e+09
                         links: []
                         title: Carts cleared by source
@@ -91,7 +90,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.36439277e+08
                         links: []
                         title: Items added by result
@@ -136,7 +134,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.054022947e+09
                         links: []
                         title: Snapshot requests by result
@@ -210,7 +207,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.13317507e+08
                         links: []
                         title: Confirm latency p50 / p95 / p99
@@ -255,7 +251,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.061884552e+09
                         links: []
                         title: Price-changed on confirm
@@ -314,7 +309,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.9807315e+07
                         links: []
                         title: Promo redeemed vs rejected
@@ -359,7 +353,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.114528701e+09
                         links: []
                         title: Sessions confirmed
@@ -411,7 +404,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.522150389e+09
                         links: []
                         title: Expirations by reason
@@ -456,7 +448,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.90268806e+08
                         links: []
                         title: Reads by mode
@@ -530,7 +521,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.626142344e+09
                         links: []
                         title: Send latency p50 / p95 / p99 by channel
@@ -618,7 +608,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.832471721e+09
                         links: []
                         title: Order value — average, p50 / p95 / p99
@@ -670,7 +659,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.89398089e+09
                         links: []
                         title: Compensation steps
@@ -715,7 +703,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.181602793e+09
                         links: []
                         title: Failed compensations (stuck money)
@@ -769,7 +756,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.610258906e+09
                         links: []
                         title: Payment activity by op & result
@@ -814,7 +800,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.87698064e+09
                         links: []
                         title: Saga outcomes
@@ -859,7 +844,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.023803111e+09
                         links: []
                         title: Stock reservation outcomes
@@ -904,7 +888,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 6.18677085e+08
                         links: []
                         title: Authorization outcomes
@@ -949,7 +932,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.46553963e+08
                         links: []
                         title: Card decline rate
@@ -1005,7 +987,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.14510469e+09
                         links: []
                         title: Money operations by op & result
@@ -1079,7 +1060,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.51467623e+09
                         links: []
                         title: Provider-hop latency p50 / p95 / p99 (mockpay)
@@ -1124,7 +1104,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.567861329e+09
                         links: []
                         title: Reconciliation discrepancies
@@ -1169,7 +1148,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.268740827e+09
                         links: []
                         title: Cache gets by result
@@ -1214,7 +1192,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.971212685e+09
                         links: []
                         title: Cache hit ratio
@@ -1270,7 +1247,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.05944514e+09
                         links: []
                         title: Cache pool usage (Valkey)
@@ -1315,7 +1291,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.136605597e+09
                         links: []
                         title: Cache conn use-time p95 (Valkey)
@@ -1360,7 +1335,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.77177859e+08
                         links: []
                         title: Average rating
@@ -1426,7 +1400,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.963375229e+09
                         links: []
                         title: Quality signals
@@ -1473,7 +1446,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.413928342e+09
                         links: []
                         title: Rating distribution
@@ -1530,7 +1502,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.14387661e+08
                         links: []
                         title: Shipments cancelled by outcome
@@ -1575,7 +1546,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.87594075e+09
                         links: []
                         title: Shipments created by outcome
@@ -1620,7 +1590,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.625961453e+09
                         links: []
                         title: Lookups by kind & found
@@ -1665,7 +1634,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.903597756e+09
                         links: []
                         title: Profile lookups by audience & found
@@ -1710,7 +1678,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.394350185e+09
                         links: []
                         title: Profile updates by result

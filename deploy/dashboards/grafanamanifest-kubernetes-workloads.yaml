@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.007189663e+09
                         links: []
                         title: CPU by Pod
@@ -91,7 +90,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.08840565e+08
                         links: []
                         title: CPU by Workload
@@ -136,7 +134,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.414488091e+09
                         links: []
                         title: CPU Throttling by Pod
@@ -181,7 +178,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.1623872e+07
                         links: []
                         title: CPU Usage vs Requests by Pod
@@ -226,7 +222,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.87666655e+09
                         links: []
                         title: Memory by Pod
@@ -271,7 +266,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.54401213e+09
                         links: []
                         title: Memory by Workload
@@ -316,7 +310,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.06005189e+08
                         links: []
                         title: Memory Usage vs Limits by Pod
@@ -375,7 +368,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.26046084e+08
                         links: []
                         title: Network I/O by Pod
@@ -420,7 +412,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.35179403e+08
                         links: []
                         title: Restarts by Pod
@@ -465,7 +456,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.30693937e+08
                         links: []
                         title: Restarts by Workload
@@ -510,7 +500,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.045595976e+09
                         links: []
                         title: Containers Waiting by Reason

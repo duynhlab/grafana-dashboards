@@ -48,7 +48,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.044829651e+09
                         links: []
                         title: Blocks dirtied per second
@@ -95,7 +94,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.212887086e+09
                         links: []
                         title: 'Time split: CPU vs I/O wait'
@@ -200,7 +198,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.784475442e+09
                         links: []
                         title: Errors/s by SQLSTATE
@@ -288,7 +285,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 5.38306183e+08
                         links: []
                         title: 'Events: enqueued / exported / dropped per second'
@@ -380,7 +376,6 @@ spec:
                                 queries: []
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.75786673e+08
                         links: []
                         title: ""
@@ -489,7 +484,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.896566065e+09
                         links: []
                         title: Last successful export age
@@ -566,7 +560,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.929085785e+09
                         links: []
                         title: Server-side latency
@@ -674,7 +667,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.68152284e+08
                         links: []
                         title: Statement latency percentiles
@@ -833,7 +825,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.689011589e+09
                         links: []
                         title: p95 latency by database
@@ -928,7 +919,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.51071556e+08
                         links: []
                         title: Statements/s by application_name
@@ -975,7 +965,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.44830675e+08
                         links: []
                         title: Statements/s by database
@@ -1022,7 +1011,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.871078627e+09
                         links: []
                         title: Statements/s by operation
@@ -1069,7 +1057,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.3244009e+08
                         links: []
                         title: Recent errors
@@ -1142,7 +1129,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.919503245e+09
                         links: []
                         title: Send failures (5m) and ring usage %
@@ -1189,7 +1175,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.74897702e+09
                         links: []
                         title: Slowest individual executions
@@ -1450,7 +1435,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.58092415e+08
                         links: []
                         title: Throughput, errors and buffer hits
@@ -1548,7 +1532,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.07588686e+09
                         links: []
                         title: Top statements by physical reads
@@ -1704,7 +1687,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.414564e+08
                         links: []
                         title: WAL bytes/s and temp bytes/s
@@ -1751,7 +1733,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.549180476e+09
                         links: []
                         title: WAL records and full-page images per second

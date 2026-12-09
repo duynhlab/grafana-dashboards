@@ -9,7 +9,6 @@
       "spec": {
         "id": 1678463279,
         "title": "Error rate (%) by service",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -72,7 +71,6 @@
       "spec": {
         "id": 396066210,
         "title": "RED overview (SERVER spans)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -317,7 +315,6 @@
       "spec": {
         "id": 254436326,
         "title": "Latency p50 / p95 / p99 (selected services)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -420,7 +417,6 @@
       "spec": {
         "id": 1724291843,
         "title": "Latency p95 (ms) by service",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -483,7 +479,6 @@
       "spec": {
         "id": 1720634616,
         "title": "Request rate (req/s) by service",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",

@@ -74,7 +74,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.44510819e+08
                         links: []
                         title: Active connections
@@ -119,7 +118,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.94333382e+08
                         links: []
                         title: Control-plane CPU (EG process)
@@ -192,7 +190,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.543778291e+09
                         links: []
                         title: Control-plane panics & cert watcher
@@ -265,7 +262,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.34911041e+09
                         links: []
                         title: Downstream latency p50 / p95 / p99 (edge)
@@ -310,7 +306,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.164028135e+09
                         links: []
                         title: 4xx / 5xx response rate (edge)
@@ -394,7 +389,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.11676758e+08
                         links: []
                         title: Edge golden signals
@@ -536,7 +530,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.988055797e+09
                         links: []
                         title: Edge health
@@ -594,7 +587,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.02390062e+08
                         links: []
                         title: Gateway / HTTPRoute status updates
@@ -681,7 +673,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.887945039e+09
                         links: []
                         title: Memory — EG process & Envoy server
@@ -754,7 +745,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.155927166e+09
                         links: []
                         title: Pod restarts / container CPU (kube-state + cAdvisor)
@@ -786,7 +776,6 @@ spec:
                                 queries: []
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.242013863e+09
                         links: []
                         title: README — how to read this dashboard
@@ -828,7 +817,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.21948075e+08
                         links: []
                         title: Request rate by route (upstream cluster)
@@ -873,7 +861,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.827258324e+09
                         links: []
                         title: Upstream latency p95 by route
@@ -960,7 +947,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.1210935e+08
                         links: []
                         title: Upstream retries & timeouts
@@ -1019,7 +1005,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 6.76382388e+08
                         links: []
                         title: Watchable events / publishes by runner
@@ -1064,7 +1049,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.072151604e+09
                         links: []
                         title: Watchable subscribe duration p99 by runner
@@ -1109,7 +1093,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.246204542e+09
                         links: []
                         title: Watchable subscribes by runner
@@ -1168,7 +1151,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.288266777e+09
                         links: []
                         title: xDS snapshot creates / updates

@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.65085136e+08
                         links: []
                         title: Activity failure ratio
@@ -91,7 +90,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 5.43958288e+08
                         links: []
                         title: Activity execution latency (p95) by type
@@ -136,7 +134,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.143130176e+09
                         links: []
                         title: Activity execution rate by type
@@ -181,7 +178,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.416330528e+09
                         links: []
                         title: Activity schedule-to-start latency (p95)
@@ -240,7 +236,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.342453168e+09
                         links: []
                         title: Task-queue backlog (server view)
@@ -285,7 +280,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.81088471e+08
                         links: []
                         title: Service error ratio
@@ -330,7 +324,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.73998781e+09
                         links: []
                         title: gRPC request rate by role
@@ -375,7 +368,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.246936961e+09
                         links: []
                         title: Service latency (p95) by role
@@ -434,7 +426,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.595718632e+09
                         links: []
                         title: Persistence request rate / error ratio
@@ -479,7 +470,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.25457284e+09
                         links: []
                         title: Server up
@@ -532,7 +522,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.501474601e+09
                         links: []
                         title: Workflow completion rate
@@ -577,7 +566,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.350405631e+09
                         links: []
                         title: Workflow failure ratio
@@ -636,7 +624,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.153148343e+09
                         links: []
                         title: Workflow end-to-end latency
@@ -695,7 +682,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.809491262e+09
                         links: []
                         title: Workflow task poll outcome rate
@@ -754,7 +740,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.44903339e+08
                         links: []
                         title: Workflow task schedule-to-start latency
@@ -799,7 +784,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.293808e+06
                         links: []
                         title: Workflow task execution latency (p95)
@@ -844,7 +828,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.6775765e+07
                         links: []
                         title: Pollers
@@ -889,7 +872,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.895535205e+09
                         links: []
                         title: Worker → server request error ratio
@@ -934,7 +916,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.495202653e+09
                         links: []
                         title: Worker → server request latency (p95)
@@ -993,7 +974,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.7215099e+07
                         links: []
                         title: Worker task slots
@@ -1066,7 +1046,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.5503905e+08
                         links: []
                         title: Sticky cache

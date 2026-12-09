@@ -19,7 +19,6 @@
         "spec": {
           "id": 1069345887,
           "title": "Confirm handler p95",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -82,7 +81,6 @@
         "spec": {
           "id": 342533697,
           "title": "Confirm success vs bounce (per second)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -165,7 +163,6 @@
         "spec": {
           "id": 1426089020,
           "title": "Payment provider p95 by op + authorization outcomes",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -248,7 +245,6 @@
         "spec": {
           "id": 1288283242,
           "title": "Product gRPC error ratio by method",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -311,7 +307,6 @@
         "spec": {
           "id": 9952630,
           "title": "Product gRPC p95 by method",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -374,7 +369,6 @@
         "spec": {
           "id": 1172083257,
           "title": "Compensation runs by step and result",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -437,7 +431,6 @@
         "spec": {
           "id": 1164072938,
           "title": "Saga terminal outcomes",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -500,7 +493,6 @@
         "spec": {
           "id": 1073686362,
           "title": "Saga-side ReserveStock outcomes",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

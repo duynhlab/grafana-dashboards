@@ -60,7 +60,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.236236365e+09
                         links: []
                         title: Current vs max replicas
@@ -119,7 +118,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.786839955e+09
                         links: []
                         title: Desired vs target (value ÷ targetQueueSize 5)
@@ -211,7 +209,6 @@ spec:
                                         refId: E
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.805184399e+09
                         links: []
                         title: KEDA health
@@ -323,7 +320,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.694549115e+09
                         links: []
                         title: Replica changes
@@ -368,7 +364,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.07504025e+08
                         links: []
                         title: Scale-loop latency (internal)
@@ -413,7 +408,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.67005848e+08
                         links: []
                         title: ScaledObject errors (rate)
@@ -458,7 +452,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.95185774e+08
                         links: []
                         title: Scaler active
@@ -516,7 +509,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.759669115e+09
                         links: []
                         title: Scaler errors (rate)
@@ -561,7 +553,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.808803647e+09
                         links: []
                         title: Scaler metric latency (last fetch)
@@ -606,7 +597,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.92639546e+09
                         links: []
                         title: Scaler metric value (backlog per worker version)
@@ -651,7 +641,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.12130492e+08
                         links: []
                         title: Schedule-to-start p99 by task type (SDK)
@@ -696,7 +685,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.3316325e+07
                         links: []
                         title: Task-queue backlog (server; summed over partition only)
@@ -741,7 +729,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.818165407e+09
                         links: []
                         title: Worker replicas (versioned Deployments)

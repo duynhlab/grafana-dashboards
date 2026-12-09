@@ -19,7 +19,6 @@
         "spec": {
           "id": 2044829651,
           "title": "Blocks dirtied per second",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -84,7 +83,6 @@
         "spec": {
           "id": 1212887086,
           "title": "Time split: CPU vs I/O wait",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -235,7 +233,6 @@
         "spec": {
           "id": 1784475442,
           "title": "Errors/s by SQLSTATE",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -300,7 +297,6 @@
         "spec": {
           "id": 538306183,
           "title": "Events: enqueued / exported / dropped per second",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -508,7 +504,6 @@
         "spec": {
           "id": 775786673,
           "title": "",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -650,7 +645,6 @@
         "spec": {
           "id": 1896566065,
           "title": "Last successful export age",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -713,7 +707,6 @@
         "spec": {
           "id": 1929085785,
           "title": "Server-side latency",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -941,7 +934,6 @@
         "spec": {
           "id": 168152284,
           "title": "Statement latency percentiles",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1170,7 +1162,6 @@
         "spec": {
           "id": 1689011589,
           "title": "p95 latency by database",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1301,7 +1292,6 @@
         "spec": {
           "id": 251071556,
           "title": "Statements/s by application_name",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1366,7 +1356,6 @@
         "spec": {
           "id": 144830675,
           "title": "Statements/s by database",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1431,7 +1420,6 @@
         "spec": {
           "id": 1871078627,
           "title": "Statements/s by operation",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1496,7 +1484,6 @@
         "spec": {
           "id": 232440090,
           "title": "Recent errors",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1587,7 +1574,6 @@
         "spec": {
           "id": 1919503245,
           "title": "Send failures (5m) and ring usage %",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1671,7 +1657,6 @@
         "spec": {
           "id": 1748977020,
           "title": "Slowest individual executions",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2016,7 +2001,6 @@
         "spec": {
           "id": 958092415,
           "title": "Throughput, errors and buffer hits",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2224,7 +2208,6 @@
         "spec": {
           "id": 1075886860,
           "title": "Top statements by physical reads",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2475,7 +2458,6 @@
         "spec": {
           "id": 841456400,
           "title": "WAL bytes/s and temp bytes/s",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2540,7 +2522,6 @@
         "spec": {
           "id": 1549180476,
           "title": "WAL records and full-page images per second",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

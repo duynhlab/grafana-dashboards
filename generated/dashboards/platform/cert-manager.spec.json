@@ -9,7 +9,6 @@
       "spec": {
         "id": 160483597,
         "title": "ACME client avg request duration",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -72,7 +71,6 @@
       "spec": {
         "id": 242989504,
         "title": "ACME client request rate",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -135,7 +133,6 @@
       "spec": {
         "id": 1190151409,
         "title": "Certificate readiness and expiry",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -376,7 +373,6 @@
       "spec": {
         "id": 780116378,
         "title": "Controller sync error ratio",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -439,7 +435,6 @@
       "spec": {
         "id": 1140358620,
         "title": "Controller sync rate",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -502,7 +497,6 @@
       "spec": {
         "id": 83122603,
         "title": "CPU by component",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -565,7 +559,6 @@
       "spec": {
         "id": 222200931,
         "title": "Time to expiry per certificate",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -681,7 +674,6 @@
       "spec": {
         "id": 1760755258,
         "title": "Memory (RSS) by component",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -744,7 +736,6 @@
       "spec": {
         "id": 411437860,
         "title": "Not-ready certificates by namespace",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -807,7 +798,6 @@
       "spec": {
         "id": 184812597,
         "title": "Certificate ready status by condition",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -870,7 +860,6 @@
       "spec": {
         "id": 869089246,
         "title": "Next scheduled renewal per certificate",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -986,7 +975,6 @@
       "spec": {
         "id": 1216367914,
         "title": "Work queue add rate",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1049,7 +1037,6 @@
       "spec": {
         "id": 382055711,
         "title": "Work queue depth",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",

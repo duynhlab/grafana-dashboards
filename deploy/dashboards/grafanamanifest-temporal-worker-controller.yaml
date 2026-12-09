@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 6.46486289e+08
                         links: []
                         title: Activity task backlog per version (server)
@@ -105,7 +104,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 5.76940106e+08
                         links: []
                         title: Activity slots per pod (used / available)
@@ -150,7 +148,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.077514281e+09
                         links: []
                         title: Controller up
@@ -222,7 +219,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.990176271e+09
                         links: []
                         title: KEDA HPA replicas per version (current vs desired)
@@ -296,7 +292,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.964525026e+09
                         links: []
                         title: Reconcile duration
@@ -369,7 +364,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 5.42840625e+08
                         links: []
                         title: Reconcile errors, terminal errors and panics
@@ -414,7 +408,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.236196652e+09
                         links: []
                         title: Reconciles by result (rate)
@@ -473,7 +466,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.674970713e+09
                         links: []
                         title: Active reconcile workers vs max concurrent
@@ -624,7 +616,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.08417805e+08
                         links: []
                         title: Webhook latency p95 / p99
@@ -669,7 +660,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.513913903e+09
                         links: []
                         title: Webhook requests by code (rate)
@@ -714,7 +704,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 5.99669285e+08
                         links: []
                         title: Workflow task backlog per version (server)
@@ -773,7 +762,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.872129918e+09
                         links: []
                         title: Workflow slots per pod (used / available)
@@ -832,7 +820,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.542262653e+09
                         links: []
                         title: Workqueue adds and retries (rate)
@@ -877,7 +864,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.82055711e+08
                         links: []
                         title: Workqueue depth
@@ -936,7 +922,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.05474236e+08
                         links: []
                         title: Workqueue wait and work time p95

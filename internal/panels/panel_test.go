@@ -18,11 +18,23 @@ func TestDescribeSetsThePanelDescription(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p.Spec.Description != "empty until set" || p.Spec.Title != "t" {
-		t.Errorf("description=%q title=%q", p.Spec.Description, p.Spec.Title)
+	if p.Spec.Description == nil || *p.Spec.Description != "empty until set" || p.Spec.Title != "t" {
+		t.Errorf("description=%v title=%q", p.Spec.Description, p.Spec.Title)
 	}
 	if _, err := Describe("x", failingPanel{}).Build(); err == nil {
 		t.Fatal("expected the inner build error to propagate")
+	}
+}
+
+func TestDescribeWithAnEmptyStringLeavesNoDescription(t *testing.T) {
+	// The SDK made description optional (omitempty) in v0.0.22. A pointer to ""
+	// would still serialise "description": "", so an empty one must stay nil.
+	p, err := Describe("", Text("t", "body")).Build()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.Spec.Description != nil {
+		t.Errorf("description = %q, want unset", *p.Spec.Description)
 	}
 }
 

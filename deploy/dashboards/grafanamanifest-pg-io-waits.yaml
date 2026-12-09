@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.01265022e+08
                         links: []
                         title: Backends waiting (built-in)
@@ -116,7 +115,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.17438872e+08
                         links: []
                         title: 'Shared buffers: hits vs evictions vs reuses /s'
@@ -160,7 +158,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.95310414e+08
                         links: []
                         title: Relation extends /s (growth)
@@ -204,7 +201,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.106686e+08
                         links: []
                         title: Fsync time (ms spent /s)
@@ -248,7 +244,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.964047647e+09
                         links: []
                         title: Fsyncs /s by backend
@@ -305,7 +300,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.070654133e+09
                         links: []
                         title: IO time (ms spent /s) by backend
@@ -349,7 +343,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.00517946e+09
                         links: []
                         title: Read ops /s by backend
@@ -406,7 +399,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.58092415e+08
                         links: []
                         title: Throughput (bytes/s)
@@ -450,7 +442,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.227168025e+09
                         links: []
                         title: Active backends by wait class (sampled)
@@ -494,7 +485,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.22176669e+08
                         links: []
                         title: Write ops /s by backend

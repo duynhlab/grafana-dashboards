@@ -67,7 +67,6 @@ spec:
                                                 phase: Phase
                                                 pid: PID
                                                 relname: Table
-                        description: ""
                         id: 1.714861214e+09
                         links: []
                         title: Active vacuums
@@ -113,7 +112,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.760263086e+09
                         links: []
                         title: Autovacuum runs / sec
@@ -157,7 +155,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.516072627e+09
                         links: []
                         title: Blocked queries
@@ -227,7 +224,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 5.00982863e+08
                         links: []
                         title: Checkpoint write / sync time
@@ -286,7 +282,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.223676388e+09
                         links: []
                         title: Checkpoints / sec (timed vs requested)
@@ -331,7 +326,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 6.7455434e+07
                         links: []
                         title: Dead-tuple ratio — top tables
@@ -375,7 +369,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.063195828e+09
                         links: []
                         title: Idle-in-tx sessions
@@ -429,7 +422,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.813249e+09
                         links: []
                         title: Locks by database
@@ -474,7 +466,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.326175841e+09
                         links: []
                         title: Locks by mode
@@ -519,7 +510,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.755993452e+09
                         links: []
                         title: Longest active query
@@ -578,7 +568,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.73043837e+08
                         links: []
                         title: Oldest transaction / idle-in-transaction age
@@ -655,7 +644,6 @@ spec:
                                             sort:
                                                 - desc: true
                                                   field: Size
-                        description: ""
                         id: 1.321756898e+09
                         links: []
                         title: Top tables by size
@@ -710,7 +698,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.07772163e+09
                         links: []
                         title: Total dead tuples
@@ -784,7 +771,6 @@ spec:
                                             sort:
                                                 - desc: true
                                                   field: Index size
-                        description: ""
                         id: 1.12573851e+09
                         links: []
                         title: Unused indexes (idx_scan = 0)
@@ -836,7 +822,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.27644446e+08
                         links: []
                         title: Running VACUUM progress

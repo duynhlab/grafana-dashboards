@@ -9,7 +9,6 @@
       "spec": {
         "id": 1070654133,
         "title": "Block I/O time /s (read vs write)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -92,7 +91,6 @@
       "spec": {
         "id": 1652353434,
         "title": "Statement overview",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -337,7 +335,6 @@
       "spec": {
         "id": 1971252037,
         "title": "Shared blocks: hit vs read /s",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -420,7 +417,6 @@
       "spec": {
         "id": 1125473350,
         "title": "Top statements (by exec time)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -632,7 +628,6 @@
       "spec": {
         "id": 371785848,
         "title": "Temp blocks (spill) /s",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -715,7 +710,6 @@
       "spec": {
         "id": 1969075488,
         "title": "Top by calls / sec",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -778,7 +772,6 @@
       "spec": {
         "id": 718199654,
         "title": "Top by exec time (ms/s)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -841,7 +834,6 @@
       "spec": {
         "id": 769190499,
         "title": "Top queries by I/O time",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -904,7 +896,6 @@
       "spec": {
         "id": 1967134894,
         "title": "Top by mean latency / call",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -967,7 +958,6 @@
       "spec": {
         "id": 1061316142,
         "title": "Top by rows / sec",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1030,7 +1020,6 @@
       "spec": {
         "id": 317295023,
         "title": "Top queries by rows per call",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",

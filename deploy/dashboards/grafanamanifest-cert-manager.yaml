@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.60483597e+08
                         links: []
                         title: ACME client avg request duration
@@ -91,7 +90,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.42989504e+08
                         links: []
                         title: ACME client request rate
@@ -171,7 +169,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.190151409e+09
                         links: []
                         title: Certificate readiness and expiry
@@ -279,7 +276,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.80116378e+08
                         links: []
                         title: Controller sync error ratio
@@ -324,7 +320,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.14035862e+09
                         links: []
                         title: Controller sync rate
@@ -369,7 +364,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.3122603e+07
                         links: []
                         title: CPU by component
@@ -439,7 +433,6 @@ spec:
                                             sort:
                                                 - desc: false
                                                   field: Time to expiry
-                        description: ""
                         id: 2.22200931e+08
                         links: []
                         title: Time to expiry per certificate
@@ -491,7 +484,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.760755258e+09
                         links: []
                         title: Memory (RSS) by component
@@ -536,7 +528,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.1143786e+08
                         links: []
                         title: Not-ready certificates by namespace
@@ -581,7 +572,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.84812597e+08
                         links: []
                         title: Certificate ready status by condition
@@ -651,7 +641,6 @@ spec:
                                             sort:
                                                 - desc: false
                                                   field: Time to renewal
-                        description: ""
                         id: 8.69089246e+08
                         links: []
                         title: Next scheduled renewal per certificate
@@ -703,7 +692,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.216367914e+09
                         links: []
                         title: Work queue add rate
@@ -748,7 +736,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.82055711e+08
                         links: []
                         title: Work queue depth
