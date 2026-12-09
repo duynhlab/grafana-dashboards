@@ -148,7 +148,6 @@ jobs:
             LICENSE
             .agents/**
             .claude/**
-            .cursor/**
 
       - id: diff
         env:

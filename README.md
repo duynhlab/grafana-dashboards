@@ -276,7 +276,6 @@ The project Agent Skill lives in
 in the [Agent Skills](https://agentskills.io) format. It holds the architecture,
 domain, alerting, testing, CI/CD, end-to-end and multi-agent conventions of this
 repository. `.agents/skills/` is the canonical location (OpenAI Codex reads it
-natively); `.claude/skills/grafana-foundation-sdk` and
-`.cursor/skills/grafana-foundation-sdk` are symlinks to it.
+natively); `.claude/skills/grafana-foundation-sdk` is a symlink to it.
 [`AGENTS.md`](AGENTS.md) holds the repository-wide instructions, and `CLAUDE.md`
 imports it.

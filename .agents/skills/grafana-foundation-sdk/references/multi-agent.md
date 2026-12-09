@@ -3,7 +3,7 @@
 Read this when a task is large enough to split (porting several boards, adding a domain
 with several dashboards) or when you are a subagent that received a slice.
 The rules are harness-neutral: they hold for Claude Code subagents, Codex subagents,
-Cursor, or several humans on one branch.
+a single agent, or several humans on one branch.
 
 ## Why the split is safe
 
@@ -88,7 +88,7 @@ Open questions: <none | ...>
 |---|---|---|
 | Claude Code | `Agent` tool, one call per slice in the same message so they run concurrently; use a read-only agent type for the reviewer | subagents can invoke this skill through the Skill tool; paste the brief in the prompt |
 | Codex | ask for parallel subagents in the prompt ("spawn one subagent per dashboard ..."); inspect with `/agent` | subagents follow AGENTS.md and `$grafana-foundation-sdk`; paste the brief |
-| Cursor or a single agent | run slices sequentially in the order above; still keep registry edits for the end | the contract is the same, only the concurrency is gone |
+| A single agent | run slices sequentially in the order above; still keep registry edits for the end | the contract is the same, only the concurrency is gone |
 
 The skill body and the files a worker owns are identical across harnesses. Only the
 mechanism that starts a worker differs.
