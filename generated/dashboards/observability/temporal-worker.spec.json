@@ -9,7 +9,6 @@
       "spec": {
         "id": 165085136,
         "title": "Activity failure ratio",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -72,7 +71,6 @@
       "spec": {
         "id": 543958288,
         "title": "Activity execution latency (p95) by type",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -135,7 +133,6 @@
       "spec": {
         "id": 2143130176,
         "title": "Activity execution rate by type",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -198,7 +195,6 @@
       "spec": {
         "id": 1416330528,
         "title": "Activity schedule-to-start latency (p95)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -261,7 +257,6 @@
       "spec": {
         "id": 1342453168,
         "title": "Task-queue backlog (server view)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -344,7 +339,6 @@
       "spec": {
         "id": 181088471,
         "title": "Service error ratio",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -407,7 +401,6 @@
       "spec": {
         "id": 1739987810,
         "title": "gRPC request rate by role",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -470,7 +463,6 @@
       "spec": {
         "id": 1246936961,
         "title": "Service latency (p95) by role",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -533,7 +525,6 @@
       "spec": {
         "id": 1595718632,
         "title": "Persistence request rate / error ratio",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -616,7 +607,6 @@
       "spec": {
         "id": 1254572840,
         "title": "Server up",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -693,7 +683,6 @@
       "spec": {
         "id": 1501474601,
         "title": "Workflow completion rate",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -756,7 +745,6 @@
       "spec": {
         "id": 1350405631,
         "title": "Workflow failure ratio",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -819,7 +807,6 @@
       "spec": {
         "id": 1153148343,
         "title": "Workflow end-to-end latency",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -902,7 +889,6 @@
       "spec": {
         "id": 1809491262,
         "title": "Workflow task poll outcome rate",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -985,7 +971,6 @@
       "spec": {
         "id": 844903339,
         "title": "Workflow task schedule-to-start latency",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1068,7 +1053,6 @@
       "spec": {
         "id": 7293808,
         "title": "Workflow task execution latency (p95)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1131,7 +1115,6 @@
       "spec": {
         "id": 16775765,
         "title": "Pollers",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1194,7 +1177,6 @@
       "spec": {
         "id": 1895535205,
         "title": "Worker → server request error ratio",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1257,7 +1239,6 @@
       "spec": {
         "id": 1495202653,
         "title": "Worker → server request latency (p95)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1320,7 +1301,6 @@
       "spec": {
         "id": 47215099,
         "title": "Worker task slots",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1403,7 +1383,6 @@
       "spec": {
         "id": 855039050,
         "title": "Sticky cache",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",

@@ -19,7 +19,6 @@
         "spec": {
           "id": 585851841,
           "title": "Two-Phase Commit Transactions Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -82,7 +81,6 @@
         "spec": {
           "id": 1994513993,
           "title": "Average Two-Phase Commit Transactions Count",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -145,7 +143,6 @@
         "spec": {
           "id": 1482557877,
           "title": "Average Prepared Statements Eviction Count",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -208,7 +205,6 @@
         "spec": {
           "id": 963032574,
           "title": "Average Query Count",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -271,7 +267,6 @@
         "spec": {
           "id": 1493049792,
           "title": "Average Query Executing Time",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -334,7 +329,6 @@
         "spec": {
           "id": 776750361,
           "title": "Average Traffic Received",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -397,7 +391,6 @@
         "spec": {
           "id": 470509392,
           "title": "Average Traffic Sent",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -460,7 +453,6 @@
         "spec": {
           "id": 650822074,
           "title": "Average Transactions Count",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -523,7 +515,6 @@
         "spec": {
           "id": 2042942900,
           "title": "Average Time Spent Executing Transactions",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -586,7 +577,6 @@
         "spec": {
           "id": 1748737946,
           "title": "Query Cache Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -709,7 +699,6 @@
         "spec": {
           "id": 1744415593,
           "title": "Query Cache Size",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -771,7 +760,6 @@
         "spec": {
           "id": 296148992,
           "title": "Clients Total",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -833,7 +821,6 @@
         "spec": {
           "id": 1523756277,
           "title": "Clients Waiting",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -896,7 +883,6 @@
         "spec": {
           "id": 2048375430,
           "title": "Connection Errors Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -959,7 +945,6 @@
         "spec": {
           "id": 2037191060,
           "title": "Connection Max Wait Time",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1022,7 +1007,6 @@
         "spec": {
           "id": 441985600,
           "title": "Mirror Queue Size",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1085,7 +1069,6 @@
         "spec": {
           "id": 1203764223,
           "title": "Mirror Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1208,7 +1191,6 @@
         "spec": {
           "id": 1155513149,
           "title": "Connection Out Of Sync Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1271,7 +1253,6 @@
         "spec": {
           "id": 1040984476,
           "title": "Prepared Statements Count",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1333,7 +1314,6 @@
         "spec": {
           "id": 470155547,
           "title": "Prepared Statements Eviction Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1396,7 +1376,6 @@
         "spec": {
           "id": 1016421254,
           "title": "Prepared Statements Memory Used",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1458,7 +1437,6 @@
         "spec": {
           "id": 3537400,
           "title": "Query Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1521,7 +1499,6 @@
         "spec": {
           "id": 827598251,
           "title": "Query Executing Time Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1584,7 +1561,6 @@
         "spec": {
           "id": 1408619023,
           "title": "Traffic Received Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1647,7 +1623,6 @@
         "spec": {
           "id": 1380300628,
           "title": "Traffic Sent Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1710,7 +1685,6 @@
         "spec": {
           "id": 894618157,
           "title": "Servers Active",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1773,7 +1747,6 @@
         "spec": {
           "id": 398423289,
           "title": "Servers Idle",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1836,7 +1809,6 @@
         "spec": {
           "id": 1346085176,
           "title": "Servers Idle In Transaction",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1899,7 +1871,6 @@
         "spec": {
           "id": 1350312010,
           "title": "Transactions Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1962,7 +1933,6 @@
         "spec": {
           "id": 332580609,
           "title": "Transactions Executing Time Rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

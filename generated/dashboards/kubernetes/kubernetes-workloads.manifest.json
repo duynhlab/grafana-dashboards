@@ -19,7 +19,6 @@
         "spec": {
           "id": 2007189663,
           "title": "CPU by Pod",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -82,7 +81,6 @@
         "spec": {
           "id": 408840565,
           "title": "CPU by Workload",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -145,7 +143,6 @@
         "spec": {
           "id": 1414488091,
           "title": "CPU Throttling by Pod",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -208,7 +205,6 @@
         "spec": {
           "id": 41623872,
           "title": "CPU Usage vs Requests by Pod",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -271,7 +267,6 @@
         "spec": {
           "id": 1876666550,
           "title": "Memory by Pod",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -334,7 +329,6 @@
         "spec": {
           "id": 1544012130,
           "title": "Memory by Workload",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -397,7 +391,6 @@
         "spec": {
           "id": 206005189,
           "title": "Memory Usage vs Limits by Pod",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -460,7 +453,6 @@
         "spec": {
           "id": 926046084,
           "title": "Network I/O by Pod",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -543,7 +535,6 @@
         "spec": {
           "id": 235179403,
           "title": "Restarts by Pod",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -606,7 +597,6 @@
         "spec": {
           "id": 930693937,
           "title": "Restarts by Workload",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -669,7 +659,6 @@
         "spec": {
           "id": 2045595976,
           "title": "Containers Waiting by Reason",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

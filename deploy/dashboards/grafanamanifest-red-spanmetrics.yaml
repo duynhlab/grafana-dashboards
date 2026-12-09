@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.678463279e+09
                         links: []
                         title: Error rate (%) by service
@@ -126,7 +125,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.9606621e+08
                         links: []
                         title: RED overview (SERVER spans)
@@ -264,7 +262,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.54436326e+08
                         links: []
                         title: Latency p50 / p95 / p99 (selected services)
@@ -309,7 +306,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.724291843e+09
                         links: []
                         title: Latency p95 (ms) by service
@@ -354,7 +350,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.720634616e+09
                         links: []
                         title: Request rate (req/s) by service

@@ -19,7 +19,6 @@
         "spec": {
           "id": 1792001558,
           "title": "Carts cleared by source",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -82,7 +81,6 @@
         "spec": {
           "id": 436439277,
           "title": "Items added by result",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -145,7 +143,6 @@
         "spec": {
           "id": 2054022947,
           "title": "Snapshot requests by result",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -208,7 +205,6 @@
         "spec": {
           "id": 813317507,
           "title": "Confirm latency p50 / p95 / p99",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -312,7 +308,6 @@
         "spec": {
           "id": 1061884552,
           "title": "Price-changed on confirm",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -375,7 +370,6 @@
         "spec": {
           "id": 89807315,
           "title": "Promo redeemed vs rejected",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -458,7 +452,6 @@
         "spec": {
           "id": 2114528701,
           "title": "Sessions confirmed",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -532,7 +525,6 @@
         "spec": {
           "id": 1522150389,
           "title": "Expirations by reason",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -595,7 +587,6 @@
         "spec": {
           "id": 990268806,
           "title": "Reads by mode",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -658,7 +649,6 @@
         "spec": {
           "id": 1626142344,
           "title": "Send latency p50 / p95 / p99 by channel",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -762,7 +752,6 @@
         "spec": {
           "id": 1832471721,
           "title": "Order value — average, p50 / p95 / p99",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -897,7 +886,6 @@
         "spec": {
           "id": 1893980890,
           "title": "Compensation steps",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -960,7 +948,6 @@
         "spec": {
           "id": 1181602793,
           "title": "Failed compensations (stuck money)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1038,7 +1025,6 @@
         "spec": {
           "id": 1610258906,
           "title": "Payment activity by op \u0026 result",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1101,7 +1087,6 @@
         "spec": {
           "id": 1876980640,
           "title": "Saga outcomes",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1164,7 +1149,6 @@
         "spec": {
           "id": 2023803111,
           "title": "Stock reservation outcomes",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1227,7 +1211,6 @@
         "spec": {
           "id": 618677085,
           "title": "Authorization outcomes",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1290,7 +1273,6 @@
         "spec": {
           "id": 746553963,
           "title": "Card decline rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1372,7 +1354,6 @@
         "spec": {
           "id": 1145104690,
           "title": "Money operations by op \u0026 result",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1435,7 +1416,6 @@
         "spec": {
           "id": 1514676230,
           "title": "Provider-hop latency p50 / p95 / p99 (mockpay)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1539,7 +1519,6 @@
         "spec": {
           "id": 1567861329,
           "title": "Reconciliation discrepancies",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1602,7 +1581,6 @@
         "spec": {
           "id": 1268740827,
           "title": "Cache gets by result",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1665,7 +1643,6 @@
         "spec": {
           "id": 1971212685,
           "title": "Cache hit ratio",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1747,7 +1724,6 @@
         "spec": {
           "id": 2059445140,
           "title": "Cache pool usage (Valkey)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1810,7 +1786,6 @@
         "spec": {
           "id": 1136605597,
           "title": "Cache conn use-time p95 (Valkey)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1873,7 +1848,6 @@
         "spec": {
           "id": 877177859,
           "title": "Average rating",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1947,7 +1921,6 @@
         "spec": {
           "id": 1963375229,
           "title": "Quality signals",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2030,7 +2003,6 @@
         "spec": {
           "id": 1413928342,
           "title": "Rating distribution",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2111,7 +2083,6 @@
         "spec": {
           "id": 314387661,
           "title": "Shipments cancelled by outcome",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2174,7 +2145,6 @@
         "spec": {
           "id": 1875940750,
           "title": "Shipments created by outcome",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2237,7 +2207,6 @@
         "spec": {
           "id": 1625961453,
           "title": "Lookups by kind \u0026 found",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2300,7 +2269,6 @@
         "spec": {
           "id": 1903597756,
           "title": "Profile lookups by audience \u0026 found",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2363,7 +2331,6 @@
         "spec": {
           "id": 1394350185,
           "title": "Profile updates by result",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

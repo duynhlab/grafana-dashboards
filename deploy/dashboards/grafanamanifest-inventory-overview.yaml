@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.74628774e+09
                         links: []
                         title: Availability check outcomes
@@ -91,7 +90,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.179269631e+09
                         links: []
                         title: DB query p95
@@ -136,7 +134,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.23596947e+08
                         links: []
                         title: gRPC error ratio by method
@@ -181,7 +178,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.89635881e+08
                         links: []
                         title: gRPC p95 by method
@@ -226,7 +222,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.096553019e+09
                         links: []
                         title: gRPC request rate by method
@@ -258,7 +253,6 @@ spec:
                                 queries: []
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.064881428e+09
                         links: []
                         title: Read this panel before the flat lines
@@ -298,7 +292,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 6.7782186e+07
                         links: []
                         title: Reservation outcomes by operation

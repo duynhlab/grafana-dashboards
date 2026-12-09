@@ -19,7 +19,6 @@
         "spec": {
           "id": 91391542,
           "title": "Batch processor",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -121,7 +120,6 @@
         "spec": {
           "id": 917696427,
           "title": "Collector CPU",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -184,7 +182,6 @@
         "spec": {
           "id": 327941864,
           "title": "Collector memory",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -267,7 +264,6 @@
         "spec": {
           "id": 760691386,
           "title": "Collector up",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -343,7 +339,6 @@
         "spec": {
           "id": 1728448275,
           "title": "deltatocumulative streams",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -425,7 +420,6 @@
         "spec": {
           "id": 255351026,
           "title": "Exporter send-failure rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -528,7 +522,6 @@
         "spec": {
           "id": 204806478,
           "title": "Exporter queue utilisation",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -610,7 +603,6 @@
         "spec": {
           "id": 1868853313,
           "title": "Exporter sent rate by destination",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -713,7 +705,6 @@
         "spec": {
           "id": 262125930,
           "title": "Receiver accepted rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -816,7 +807,6 @@
         "spec": {
           "id": 607966637,
           "title": "Receiver refused / failed rate",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

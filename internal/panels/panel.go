@@ -46,26 +46,32 @@ func Row(title string, items ...cog.Builder[dashboardv2.GridLayoutItemKind]) cog
 	return dashboardv2.Row(title).GridLayout(grid)
 }
 
-// described sets the panel description, the "i" tooltip beside the title. The
-// panel helpers return a cog.Builder, so the description is applied to the built
-// panel rather than threaded through every helper's signature.
-type described struct {
-	panel       cog.Builder[dashboardv2.PanelKind]
-	description string
+// modified applies one change to a panel after any helper has built it. The
+// helpers return a cog.Builder, so a cross-cutting setting such as the
+// description is applied to the built panel rather than threaded through every
+// helper's signature.
+type modified struct {
+	panel cog.Builder[dashboardv2.PanelKind]
+	apply func(*dashboardv2.PanelKind)
 }
 
-func (d described) Build() (dashboardv2.PanelKind, error) {
-	p, err := d.panel.Build()
+func (m modified) Build() (dashboardv2.PanelKind, error) {
+	p, err := m.panel.Build()
 	if err != nil {
 		return dashboardv2.PanelKind{}, err
 	}
-	p.Spec.Description = d.description
+	m.apply(&p)
 	return p, nil
 }
 
-// Describe attaches a description to a panel built by any helper. Use it when a
-// panel can legitimately be empty, or when a column means something its name
-// does not say.
+// Describe attaches a description, the "i" tooltip beside the title, to a
+// panel built by any helper. Use it when a panel can legitimately be empty, or
+// when a column means something its name does not say. An empty description
+// leaves the field unset, so the spec carries no "description": "".
 func Describe(description string, panel cog.Builder[dashboardv2.PanelKind]) cog.Builder[dashboardv2.PanelKind] {
-	return described{panel: panel, description: description}
+	return modified{panel: panel, apply: func(p *dashboardv2.PanelKind) {
+		if description != "" {
+			p.Spec.Description = &description
+		}
+	}}
 }

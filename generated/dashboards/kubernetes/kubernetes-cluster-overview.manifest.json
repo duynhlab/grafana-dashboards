@@ -19,7 +19,6 @@
         "spec": {
           "id": 998207672,
           "title": "Nodes and pods",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -244,7 +243,6 @@
         "spec": {
           "id": 1957499287,
           "title": "CPU Requests vs Allocatable by Node",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -307,7 +305,6 @@
         "spec": {
           "id": 1873585089,
           "title": "CPU Requests vs Capacity",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -384,7 +381,6 @@
         "spec": {
           "id": 2039365376,
           "title": "CPU Throttled Containers",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -446,7 +442,6 @@
         "spec": {
           "id": 1285705219,
           "title": "CPU Usage by Namespace",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -508,7 +503,6 @@
         "spec": {
           "id": 1520738914,
           "title": "Memory Requests vs Allocatable by Node",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -571,7 +565,6 @@
         "spec": {
           "id": 1345505510,
           "title": "Memory Requests vs Capacity",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -648,7 +641,6 @@
         "spec": {
           "id": 2048301884,
           "title": "Memory Usage by Namespace",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -710,7 +702,6 @@
         "spec": {
           "id": 2131341159,
           "title": "Network I/O by Namespace",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -791,7 +782,6 @@
         "spec": {
           "id": 939473691,
           "title": "Node Pressure Conditions",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -894,7 +884,6 @@
         "spec": {
           "id": 1185231321,
           "title": "Packets Dropped by Namespace",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -977,7 +966,6 @@
         "spec": {
           "id": 1530114667,
           "title": "Pod Restarts by Namespace",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1039,7 +1027,6 @@
         "spec": {
           "id": 786853477,
           "title": "Pod Status by Namespace",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1101,7 +1088,6 @@
         "spec": {
           "id": 1231505738,
           "title": "Pods per Node",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1184,7 +1170,6 @@
         "spec": {
           "id": 1259748192,
           "title": "PVCs at Risk (\u003e80% used)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1258,7 +1243,6 @@
         "spec": {
           "id": 631013297,
           "title": "PVC Utilization",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1339,7 +1323,6 @@
         "spec": {
           "id": 1007298292,
           "title": "PVC Usage Over Time",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1401,7 +1384,6 @@
         "spec": {
           "id": 6498773,
           "title": "Workload health",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

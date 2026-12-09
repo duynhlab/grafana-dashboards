@@ -9,7 +9,6 @@
       "spec": {
         "id": 844510819,
         "title": "Active connections",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -112,7 +111,6 @@
       "spec": {
         "id": 794333382,
         "title": "Control-plane CPU (EG process)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -175,7 +173,6 @@
       "spec": {
         "id": 1543778291,
         "title": "Control-plane panics \u0026 cert watcher",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -278,7 +275,6 @@
       "spec": {
         "id": 1349110410,
         "title": "Downstream latency p50 / p95 / p99 (edge)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -381,7 +377,6 @@
       "spec": {
         "id": 1164028135,
         "title": "4xx / 5xx response rate (edge)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -444,7 +439,6 @@
       "spec": {
         "id": 111676758,
         "title": "Edge golden signals",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -701,7 +695,6 @@
       "spec": {
         "id": 1988055797,
         "title": "Edge health",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -824,7 +817,6 @@
       "spec": {
         "id": 702390062,
         "title": "Gateway / HTTPRoute status updates",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -887,7 +879,6 @@
       "spec": {
         "id": 1887945039,
         "title": "Memory — EG process \u0026 Envoy server",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1010,7 +1001,6 @@
       "spec": {
         "id": 1155927166,
         "title": "Pod restarts / container CPU (kube-state + cAdvisor)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1113,7 +1103,6 @@
       "spec": {
         "id": 1242013863,
         "title": "README — how to read this dashboard",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1145,7 +1134,6 @@
       "spec": {
         "id": 421948075,
         "title": "Request rate by route (upstream cluster)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1208,7 +1196,6 @@
       "spec": {
         "id": 1827258324,
         "title": "Upstream latency p95 by route",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1271,7 +1258,6 @@
       "spec": {
         "id": 712109350,
         "title": "Upstream retries \u0026 timeouts",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1394,7 +1380,6 @@
       "spec": {
         "id": 676382388,
         "title": "Watchable events / publishes by runner",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1477,7 +1462,6 @@
       "spec": {
         "id": 2072151604,
         "title": "Watchable subscribe duration p99 by runner",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1540,7 +1524,6 @@
       "spec": {
         "id": 1246204542,
         "title": "Watchable subscribes by runner",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1603,7 +1586,6 @@
       "spec": {
         "id": 1288266777,
         "title": "xDS snapshot creates / updates",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",

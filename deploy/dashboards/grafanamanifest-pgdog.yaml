@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 5.85851841e+08
                         links: []
                         title: Two-Phase Commit Transactions Rate
@@ -91,7 +90,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.994513993e+09
                         links: []
                         title: Average Two-Phase Commit Transactions Count
@@ -136,7 +134,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.482557877e+09
                         links: []
                         title: Average Prepared Statements Eviction Count
@@ -181,7 +178,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.63032574e+08
                         links: []
                         title: Average Query Count
@@ -226,7 +222,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.493049792e+09
                         links: []
                         title: Average Query Executing Time
@@ -271,7 +266,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.76750361e+08
                         links: []
                         title: Average Traffic Received
@@ -316,7 +310,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.70509392e+08
                         links: []
                         title: Average Traffic Sent
@@ -361,7 +354,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 6.50822074e+08
                         links: []
                         title: Average Transactions Count
@@ -406,7 +398,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.0429429e+09
                         links: []
                         title: Average Time Spent Executing Transactions
@@ -493,7 +484,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.748737946e+09
                         links: []
                         title: Query Cache Rate
@@ -537,7 +527,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.744415593e+09
                         links: []
                         title: Query Cache Size
@@ -581,7 +570,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.96148992e+08
                         links: []
                         title: Clients Total
@@ -626,7 +614,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.523756277e+09
                         links: []
                         title: Clients Waiting
@@ -671,7 +658,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.04837543e+09
                         links: []
                         title: Connection Errors Rate
@@ -716,7 +702,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.03719106e+09
                         links: []
                         title: Connection Max Wait Time
@@ -761,7 +746,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.419856e+08
                         links: []
                         title: Mirror Queue Size
@@ -848,7 +832,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.203764223e+09
                         links: []
                         title: Mirror Rate
@@ -893,7 +876,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.155513149e+09
                         links: []
                         title: Connection Out Of Sync Rate
@@ -937,7 +919,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.040984476e+09
                         links: []
                         title: Prepared Statements Count
@@ -982,7 +963,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 4.70155547e+08
                         links: []
                         title: Prepared Statements Eviction Rate
@@ -1026,7 +1006,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.016421254e+09
                         links: []
                         title: Prepared Statements Memory Used
@@ -1071,7 +1050,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.5374e+06
                         links: []
                         title: Query Rate
@@ -1116,7 +1094,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.27598251e+08
                         links: []
                         title: Query Executing Time Rate
@@ -1161,7 +1138,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.408619023e+09
                         links: []
                         title: Traffic Received Rate
@@ -1206,7 +1182,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.380300628e+09
                         links: []
                         title: Traffic Sent Rate
@@ -1251,7 +1226,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 8.94618157e+08
                         links: []
                         title: Servers Active
@@ -1296,7 +1270,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.98423289e+08
                         links: []
                         title: Servers Idle
@@ -1341,7 +1314,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.346085176e+09
                         links: []
                         title: Servers Idle In Transaction
@@ -1386,7 +1358,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.35031201e+09
                         links: []
                         title: Transactions Rate
@@ -1431,7 +1402,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.32580609e+08
                         links: []
                         title: Transactions Executing Time Rate

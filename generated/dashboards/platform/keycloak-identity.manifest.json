@@ -19,7 +19,6 @@
         "spec": {
           "id": 919277292,
           "title": "Agroal DB pool (datasource=default)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -122,7 +121,6 @@
         "spec": {
           "id": 988668628,
           "title": "Keycloak auth health",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -430,7 +428,6 @@
         "spec": {
           "id": 988276260,
           "title": "Auth events by realm / client",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -493,7 +490,6 @@
         "spec": {
           "id": 389273417,
           "title": "User events by type",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -556,7 +552,6 @@
         "spec": {
           "id": 466295022,
           "title": "Failed events by error",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -619,7 +614,6 @@
         "spec": {
           "id": 1274942176,
           "title": "GC pause",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -702,7 +696,6 @@
         "spec": {
           "id": 2049616157,
           "title": "JVM heap",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -805,7 +798,6 @@
         "spec": {
           "id": 189272511,
           "title": "Password hash validations",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -868,7 +860,6 @@
         "spec": {
           "id": 1242013863,
           "title": "README — how to read this dashboard",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -900,7 +891,6 @@
         "spec": {
           "id": 755555031,
           "title": "Realm endpoints — latency quantiles",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1003,7 +993,6 @@
         "spec": {
           "id": 1593022931,
           "title": "Slowest endpoints (p95, dashboard window)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1111,7 +1100,6 @@
         "spec": {
           "id": 1437811858,
           "title": "Token grants — refresh vs code exchange",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1174,7 +1162,6 @@
         "spec": {
           "id": 176003809,
           "title": "Token endpoint — p95 / p99",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1257,7 +1244,6 @@
         "spec": {
           "id": 2093350105,
           "title": "Process uptime",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

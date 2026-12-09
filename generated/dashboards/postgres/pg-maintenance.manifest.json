@@ -19,7 +19,6 @@
         "spec": {
           "id": 1714861214,
           "title": "Active vacuums",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -111,7 +110,6 @@
         "spec": {
           "id": 1760263086,
           "title": "Autovacuum runs / sec",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -174,7 +172,6 @@
         "spec": {
           "id": 1516072627,
           "title": "Blocked queries",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -255,7 +252,6 @@
         "spec": {
           "id": 500982863,
           "title": "Checkpoint write / sync time",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -338,7 +334,6 @@
         "spec": {
           "id": 1223676388,
           "title": "Checkpoints / sec (timed vs requested)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -421,7 +416,6 @@
         "spec": {
           "id": 67455434,
           "title": "Dead-tuple ratio — top tables",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -484,7 +478,6 @@
         "spec": {
           "id": 1063195828,
           "title": "Idle-in-tx sessions",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -561,7 +554,6 @@
         "spec": {
           "id": 1813249000,
           "title": "Locks by database",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -624,7 +616,6 @@
         "spec": {
           "id": 1326175841,
           "title": "Locks by mode",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -687,7 +678,6 @@
         "spec": {
           "id": 1755993452,
           "title": "Longest active query",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -750,7 +740,6 @@
         "spec": {
           "id": 173043837,
           "title": "Oldest transaction / idle-in-transaction age",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -850,7 +839,6 @@
         "spec": {
           "id": 1321756898,
           "title": "Top tables by size",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -971,7 +959,6 @@
         "spec": {
           "id": 2077721630,
           "title": "Total dead tuples",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1044,7 +1031,6 @@
         "spec": {
           "id": 1125738510,
           "title": "Unused indexes (idx_scan = 0)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1157,7 +1143,6 @@
         "spec": {
           "id": 327644446,
           "title": "Running VACUUM progress",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

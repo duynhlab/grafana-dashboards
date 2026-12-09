@@ -46,7 +46,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.069345887e+09
                         links: []
                         title: Confirm handler p95
@@ -105,7 +104,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.42533697e+08
                         links: []
                         title: Confirm success vs bounce (per second)
@@ -164,7 +162,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.42608902e+09
                         links: []
                         title: Payment provider p95 by op + authorization outcomes
@@ -209,7 +206,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.288283242e+09
                         links: []
                         title: Product gRPC error ratio by method
@@ -254,7 +250,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.95263e+06
                         links: []
                         title: Product gRPC p95 by method
@@ -299,7 +294,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.172083257e+09
                         links: []
                         title: Compensation runs by step and result
@@ -344,7 +338,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.164072938e+09
                         links: []
                         title: Saga terminal outcomes
@@ -389,7 +382,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.073686362e+09
                         links: []
                         title: Saga-side ReserveStock outcomes

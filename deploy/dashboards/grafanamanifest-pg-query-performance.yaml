@@ -60,7 +60,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.070654133e+09
                         links: []
                         title: Block I/O time /s (read vs write)
@@ -140,7 +139,6 @@ spec:
                                         refId: D
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.652353434e+09
                         links: []
                         title: Statement overview
@@ -264,7 +262,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.971252037e+09
                         links: []
                         title: 'Shared blocks: hit vs read /s'
@@ -378,7 +375,6 @@ spec:
                                             sort:
                                                 - desc: true
                                                   field: Exec ms/s
-                        description: ""
                         id: 1.12547335e+09
                         links: []
                         title: Top statements (by exec time)
@@ -460,7 +456,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.71785848e+08
                         links: []
                         title: Temp blocks (spill) /s
@@ -505,7 +500,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.969075488e+09
                         links: []
                         title: Top by calls / sec
@@ -550,7 +544,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.18199654e+08
                         links: []
                         title: Top by exec time (ms/s)
@@ -595,7 +588,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.69190499e+08
                         links: []
                         title: Top queries by I/O time
@@ -640,7 +632,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.967134894e+09
                         links: []
                         title: Top by mean latency / call
@@ -685,7 +676,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.061316142e+09
                         links: []
                         title: Top by rows / sec
@@ -730,7 +720,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.17295023e+08
                         links: []
                         title: Top queries by rows per call

@@ -74,7 +74,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.1391542e+07
                         links: []
                         title: Batch processor
@@ -118,7 +117,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 9.17696427e+08
                         links: []
                         title: Collector CPU
@@ -177,7 +175,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 3.27941864e+08
                         links: []
                         title: Collector memory
@@ -221,7 +218,6 @@ spec:
                                         refId: A
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 7.60691386e+08
                         links: []
                         title: Collector up
@@ -288,7 +284,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.728448275e+09
                         links: []
                         title: deltatocumulative streams
@@ -360,7 +355,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.55351026e+08
                         links: []
                         title: Exporter send-failure rate
@@ -419,7 +413,6 @@ spec:
                                         refId: B
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.04806478e+08
                         links: []
                         title: Exporter queue utilisation
@@ -491,7 +484,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 1.868853313e+09
                         links: []
                         title: Exporter sent rate by destination
@@ -564,7 +556,6 @@ spec:
                                         refId: C
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 2.6212593e+08
                         links: []
                         title: Receiver accepted rate
@@ -679,7 +670,6 @@ spec:
                                         refId: F
                                 queryOptions: {}
                                 transformations: []
-                        description: ""
                         id: 6.07966637e+08
                         links: []
                         title: Receiver refused / failed rate

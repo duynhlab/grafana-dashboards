@@ -19,7 +19,6 @@
         "spec": {
           "id": 646486289,
           "title": "Activity task backlog per version (server)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -82,7 +81,6 @@
         "spec": {
           "id": 576940106,
           "title": "Activity slots per pod (used / available)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -165,7 +163,6 @@
         "spec": {
           "id": 1077514281,
           "title": "Controller up",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -248,7 +245,6 @@
         "spec": {
           "id": 1990176271,
           "title": "KEDA HPA replicas per version (current vs desired)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -331,7 +327,6 @@
         "spec": {
           "id": 1964525026,
           "title": "Reconcile duration",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -435,7 +430,6 @@
         "spec": {
           "id": 542840625,
           "title": "Reconcile errors, terminal errors and panics",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -538,7 +532,6 @@
         "spec": {
           "id": 1236196652,
           "title": "Reconciles by result (rate)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -601,7 +594,6 @@
         "spec": {
           "id": 1674970713,
           "title": "Active reconcile workers vs max concurrent",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -812,7 +804,6 @@
         "spec": {
           "id": 408417805,
           "title": "Webhook latency p95 / p99",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -895,7 +886,6 @@
         "spec": {
           "id": 1513913903,
           "title": "Webhook requests by code (rate)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -958,7 +948,6 @@
         "spec": {
           "id": 599669285,
           "title": "Workflow task backlog per version (server)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1021,7 +1010,6 @@
         "spec": {
           "id": 1872129918,
           "title": "Workflow slots per pod (used / available)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1104,7 +1092,6 @@
         "spec": {
           "id": 1542262653,
           "title": "Workqueue adds and retries (rate)",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1187,7 +1174,6 @@
         "spec": {
           "id": 382055711,
           "title": "Workqueue depth",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1250,7 +1236,6 @@
         "spec": {
           "id": 405474236,
           "title": "Workqueue wait and work time p95",
-          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",

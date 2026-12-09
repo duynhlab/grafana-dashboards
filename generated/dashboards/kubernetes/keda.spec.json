@@ -9,7 +9,6 @@
       "spec": {
         "id": 1236236365,
         "title": "Current vs max replicas",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -92,7 +91,6 @@
       "spec": {
         "id": 1786839955,
         "title": "Desired vs target (value ÷ targetQueueSize 5)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -175,7 +173,6 @@
       "spec": {
         "id": 1805184399,
         "title": "KEDA health",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -442,7 +439,6 @@
       "spec": {
         "id": 1694549115,
         "title": "Replica changes",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -505,7 +501,6 @@
       "spec": {
         "id": 307504025,
         "title": "Scale-loop latency (internal)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -568,7 +563,6 @@
       "spec": {
         "id": 267005848,
         "title": "ScaledObject errors (rate)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -631,7 +625,6 @@
       "spec": {
         "id": 895185774,
         "title": "Scaler active",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -714,7 +707,6 @@
       "spec": {
         "id": 1759669115,
         "title": "Scaler errors (rate)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -777,7 +769,6 @@
       "spec": {
         "id": 1808803647,
         "title": "Scaler metric latency (last fetch)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -840,7 +831,6 @@
       "spec": {
         "id": 1926395460,
         "title": "Scaler metric value (backlog per worker version)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -903,7 +893,6 @@
       "spec": {
         "id": 212130492,
         "title": "Schedule-to-start p99 by task type (SDK)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -966,7 +955,6 @@
       "spec": {
         "id": 33316325,
         "title": "Task-queue backlog (server; summed over partition only)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
@@ -1029,7 +1017,6 @@
       "spec": {
         "id": 1818165407,
         "title": "Worker replicas (versioned Deployments)",
-        "description": "",
         "links": [],
         "data": {
           "kind": "QueryGroup",
