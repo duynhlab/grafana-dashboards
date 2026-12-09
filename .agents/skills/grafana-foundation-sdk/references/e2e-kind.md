@@ -17,7 +17,6 @@ minutes.
    wait for every folder to reach `ManifestSynchronized=True`, then `deploy/dashboards`.
 5. Asserts, deriving the expected set from `deploy/folders/` and `deploy/dashboards/`:
    - every `GrafanaManifest` reaches `ManifestSynchronized=True`
-   - the `GrafanaAlertRuleGroup` CRD is installed and every alert-group manifest exists
    - Grafana's `/apis` discovery lists `dashboard.grafana.app`
    - **every board reads back** from
      `/apis/dashboard.grafana.app/v2/namespaces/default/dashboards/<uid>` with the same

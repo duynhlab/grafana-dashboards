@@ -31,8 +31,5 @@ func Folders() []string {
 	for _, d := range Dashboards {
 		add(d.Folder)
 	}
-	for _, a := range Alerts {
-		add(a.Folder)
-	}
 	return out
 }

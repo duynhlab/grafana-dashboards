@@ -7,14 +7,12 @@ import (
 	"hash/fnv"
 	"os"
 	"path/filepath"
-	"sort"
 	"strings"
 	"unicode"
 
 	"github.com/grafana/grafana-foundation-sdk/go/dashboardv2"
 	"gopkg.in/yaml.v3"
 
-	"github.com/duynhlab/grafana-dashboards/internal/alerts"
 	"github.com/duynhlab/grafana-dashboards/internal/registry"
 )
 
@@ -41,31 +39,32 @@ const (
 	resyncPeriod = "10m"
 
 	// The two delivery waves. A dashboard cannot be applied before the folder it
-	// annotates exists, and the alert groups reference the same folder by UID, so
-	// everything except the folders belongs to the second wave.
+	// annotates exists, so everything except the folders belongs to the second
+	// wave.
 	waveFolders    = "folders"
 	waveDashboards = "dashboards"
 )
 
+// Generator renders dashboards and their folders. It emits no alert rules:
+// alerts are evaluated and routed by VMAlert in homelab, and the boards only
+// read their state.
 type Generator struct {
 	root       string
 	dashboards []registry.DashboardDefinition
-	alerts     []alerts.Rule
 }
 
-func New(root string, dashboards []registry.DashboardDefinition, alertRules []alerts.Rule) (*Generator, error) {
+func New(root string, dashboards []registry.DashboardDefinition) (*Generator, error) {
 	if strings.TrimSpace(root) == "" {
 		return nil, errors.New("output root must not be empty")
 	}
 	return &Generator{
 		root:       root,
 		dashboards: dashboards,
-		alerts:     alertRules,
 	}, nil
 }
 
 func Run() error {
-	generator, err := New(".", registry.Dashboards, registry.Alerts)
+	generator, err := New(".", registry.Dashboards)
 	if err != nil {
 		return err
 	}
@@ -82,9 +81,6 @@ func (g *Generator) Run() error {
 			return fmt.Errorf("dashboard %s: %w", definition.UID, err)
 		}
 	}
-	if err := g.writeAlertGroups(); err != nil {
-		return err
-	}
 	if err := g.writeFolders(); err != nil {
 		return err
 	}
@@ -94,7 +90,6 @@ func (g *Generator) Run() error {
 func (g *Generator) prepareOutput() error {
 	for _, directory := range []string{
 		g.path("generated", "dashboards"),
-		g.path("generated", "alerts"),
 		g.path("deploy", "folders"),
 		g.path("deploy", "dashboards"),
 	} {
@@ -255,7 +250,7 @@ func dashboardCRName(uid string) string { return uid }
 func folderCRName(slug string) string { return slug + "-folder" }
 
 func (g *Generator) writeFolders() error {
-	for _, folder := range folders(g.dashboards, g.alerts) {
+	for _, folder := range folders(g.dashboards) {
 		slug := folderSlug(folder)
 		template := map[string]any{
 			"apiVersion": folderAPIVersion,
@@ -271,96 +266,6 @@ func (g *Generator) writeFolders() error {
 		}
 	}
 	return nil
-}
-
-func (g *Generator) writeAlertGroups() error {
-	groups := map[string][]alerts.Rule{}
-	for _, rule := range g.alerts {
-		if strings.TrimSpace(rule.Domain) == "" {
-			return fmt.Errorf("alert %s: domain must not be empty: it is the directory segment under generated/alerts", rule.UID)
-		}
-		directory := g.path("generated", "alerts", rule.Domain)
-		if err := os.MkdirAll(directory, 0o755); err != nil {
-			return fmt.Errorf("create %s: %w", directory, err)
-		}
-		if err := writeJSON(filepath.Join(directory, rule.UID+".json"), rule); err != nil {
-			return err
-		}
-		groups[rule.Group] = append(groups[rule.Group], rule)
-	}
-
-	names := make([]string, 0, len(groups))
-	for name := range groups {
-		names = append(names, name)
-	}
-	sort.Strings(names)
-
-	for _, group := range names {
-		rules := groups[group]
-		renderedRules := make([]map[string]any, 0, len(rules))
-		for _, rule := range rules {
-			renderedRules = append(renderedRules, grafanaAlertRule(rule))
-		}
-		document := map[string]any{
-			"apiVersion": "grafana.integreatly.org/v1beta1",
-			"kind":       "GrafanaAlertRuleGroup",
-			"metadata":   metadata(group),
-			"spec": map[string]any{
-				"name":             group,
-				"folderUID":        folderSlug(rules[0].Folder),
-				"interval":         "1m",
-				"instanceSelector": instanceSelector(),
-				"rules":            renderedRules,
-			},
-		}
-		if err := writeYAML(g.path("deploy", waveDashboards, "grafanaalertrulegroup-"+group+".yaml"), document); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-func grafanaAlertRule(rule alerts.Rule) map[string]any {
-	return map[string]any{
-		"uid":          rule.UID,
-		"title":        rule.Title,
-		"condition":    "B",
-		"for":          rule.For,
-		"noDataState":  "NoData",
-		"execErrState": "Error",
-		"labels":       rule.Labels,
-		"annotations":  rule.Annotations,
-		"data": []map[string]any{
-			{
-				"refId":             "A",
-				"datasourceUid":     "prometheus",
-				"relativeTimeRange": map[string]any{"from": 600, "to": 0},
-				"model": map[string]any{
-					"datasource": map[string]string{"type": "prometheus", "uid": "prometheus"},
-					"editorMode": "code",
-					"expr":       rule.Expr,
-					"instant":    true,
-					"refId":      "A",
-				},
-			},
-			{
-				"refId":         "B",
-				"datasourceUid": "__expr__",
-				"model": map[string]any{
-					"datasource": map[string]string{"type": "__expr__", "uid": "__expr__"},
-					"type":       "threshold",
-					"expression": "A",
-					"refId":      "B",
-					"conditions": []map[string]any{{
-						"evaluator": map[string]any{"type": "gt", "params": []float64{rule.Threshold}},
-						"operator":  map[string]any{"type": "and"},
-						"reducer":   map[string]any{"type": "last", "params": []any{}},
-						"type":      "query",
-					}},
-				},
-			},
-		},
-	}
 }
 
 // writeKustomization emits one overlay per delivery wave plus a flat root that
@@ -381,16 +286,13 @@ func grafanaAlertRule(rule alerts.Rule) map[string]any {
 // ManifestSynchronized, not the Ready condition kstatus expects.
 func (g *Generator) writeKustomization() error {
 	folderResources := make([]string, 0, len(g.dashboards))
-	for _, folder := range folders(g.dashboards, g.alerts) {
+	for _, folder := range folders(g.dashboards) {
 		folderResources = append(folderResources, manifestFile(folderCRName(folderSlug(folder))))
 	}
 
-	dashboardResources := make([]string, 0, len(g.dashboards)+len(g.alerts))
+	dashboardResources := make([]string, 0, len(g.dashboards))
 	for _, definition := range g.dashboards {
 		dashboardResources = append(dashboardResources, manifestFile(dashboardCRName(definition.UID)))
-	}
-	for _, group := range alertGroupNames(g.alerts) {
-		dashboardResources = append(dashboardResources, "grafanaalertrulegroup-"+group+".yaml")
 	}
 
 	for wave, resources := range map[string][]string{
@@ -418,20 +320,7 @@ func kustomization(resources []string) map[string]any {
 	}
 }
 
-func alertGroupNames(rules []alerts.Rule) []string {
-	groups := map[string]struct{}{}
-	for _, rule := range rules {
-		groups[rule.Group] = struct{}{}
-	}
-	names := make([]string, 0, len(groups))
-	for group := range groups {
-		names = append(names, group)
-	}
-	sort.Strings(names)
-	return names
-}
-
-func folders(dashboards []registry.DashboardDefinition, alertRules []alerts.Rule) []string {
+func folders(dashboards []registry.DashboardDefinition) []string {
 	seen := map[string]struct{}{}
 	output := make([]string, 0)
 	add := func(folder string) {
@@ -446,9 +335,6 @@ func folders(dashboards []registry.DashboardDefinition, alertRules []alerts.Rule
 	}
 	for _, dashboard := range dashboards {
 		add(dashboard.Folder)
-	}
-	for _, rule := range alertRules {
-		add(rule.Folder)
 	}
 	return output
 }

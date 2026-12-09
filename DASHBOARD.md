@@ -1,10 +1,10 @@
-# Dashboard & alert catalog
+# Dashboard catalog
 
-The inventory this repository generates: 19 dashboards across 6 folders, and 4
-alert rules. For what the repository is and how to build a board, see
+The inventory this repository generates: 19 dashboards across 6 folders. It
+defines no alert rule; alerts are VMAlert's, and twelve boards show the ones
+firing (see the notes). For what the repository is and how to build a board, see
 [`README.md`](README.md). This file is the catalog; keep it in step with
-`internal/registry/` whenever a dashboard, alert, or folder is added, removed, or
-renamed.
+`internal/registry/` whenever a dashboard or folder is added, removed, or renamed.
 
 ## Dashboards
 
@@ -58,29 +58,15 @@ Notes:
 
 ## Folders
 
-| Title | UID | Dashboards | Alert groups |
-|---|---|---|---|
-| Kubernetes | `kubernetes` | `kubernetes-cluster-overview`, `kubernetes-workloads`, `keda` | `kubernetes` |
-| Databases | `databases` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pgdog`, `postgresql-query-telemetry` | `databases` |
-| Observability | `observability` | `temporal-worker`, `temporal-worker-controller`, `otel-collector-health` | — |
-| Microservices | `microservices` | `microservices-monitoring-001-otel`, `business-otel`, `red-spanmetrics`, `rfc0021-baseline`, `inventory-overview` | — |
-| Platform | `platform` | `cert-manager`, `keycloak-identity` | — |
-| API Gateway | `api-gateway` | `eg-edge` | — |
+| Title | UID | Dashboards |
+|---|---|---|
+| Kubernetes | `kubernetes` | `kubernetes-cluster-overview`, `kubernetes-workloads`, `keda` |
+| Databases | `databases` | `pg-io-waits`, `pg-maintenance`, `pg-query-performance`, `pgdog`, `postgresql-query-telemetry` |
+| Observability | `observability` | `temporal-worker`, `temporal-worker-controller`, `otel-collector-health` |
+| Microservices | `microservices` | `microservices-monitoring-001-otel`, `business-otel`, `red-spanmetrics`, `rfc0021-baseline`, `inventory-overview` |
+| Platform | `platform` | `cert-manager`, `keycloak-identity` |
+| API Gateway | `api-gateway` | `eg-edge` |
 
 The folder UID is the slug of its title. Other dashboards can share these folders
 by UID; homelab files its Envoy Gateway, service-graph and Vector boards into
 `api-gateway`, `microservices` and `observability`.
-
-## Alert rules
-
-| UID | Title | Group / folder | Severity | For | Linked dashboard | Fires when |
-|---|---|---|---|---|---|---|
-| `kubernetes_crashlooping_pods` | Kubernetes crashlooping pods | `kubernetes` / Kubernetes | warning | 5m | `kubernetes-cluster-overview` | any container is waiting in `CrashLoopBackOff` |
-| `kubernetes_pending_pods` | Kubernetes pending pods | `kubernetes` / Kubernetes | warning | 15m | `kubernetes-cluster-overview` | any pod is `Pending` |
-| `kubernetes_pvcs_at_risk` | Kubernetes PVCs above 80% used | `kubernetes` / Kubernetes | warning | 15m | `kubernetes-cluster-overview` | any PVC is more than 80% full |
-| `postgres_backends_waiting` | PostgreSQL backends waiting | `databases` / Databases | warning | 10m | `pg-io-waits` | CNPG reports waiting backends |
-
-Every rule shares one shape: a 1-minute group interval, an instant query over the
-last 10 minutes against datasource UID `prometheus`, a threshold of `> 0`, and
-`NoData` / `Error` as the no-data and error states. Each rule carries the
-`dashboard_uid` annotation of the board that explains it.

@@ -1,6 +1,6 @@
 # Grafana Observability as Code
 
-Typed Grafana dashboards and alert rules written in Go with the
+Typed Grafana dashboards written in Go with the
 [Grafana Foundation SDK](https://github.com/grafana/grafana-foundation-sdk),
 generated into Grafana Operator resources and shipped to the cluster as one
 OCI artifact.
@@ -8,8 +8,8 @@ OCI artifact.
 | | |
 |---|---|
 | **Dashboard model** | Dashboard v2 (`dashboard.grafana.app/v2`), so **Grafana 13 or newer**; 12.0 and 12.1 serve no higher than `v2alpha1` |
-| **Delivery** | `GrafanaManifest` + `GrafanaAlertRuleGroup` CRs, published to `ghcr.io/duynhlab/grafana-dashboards-as-code`, applied by Flux |
-| **Inventory** | 19 dashboards · 6 folders · 4 alert rules |
+| **Delivery** | `GrafanaManifest` CRs, published to `ghcr.io/duynhlab/grafana-dashboards-as-code`, applied by Flux |
+| **Inventory** | 19 dashboards · 6 folders; alerts are VMAlert's, read onto 12 boards |
 | **Toolchain** | Go `1.27.1` (`go.mod`), Foundation SDK `v0.0.22` |
 | **Tested against** | Grafana `13.3.2` on Grafana Operator `5.25.0` in Kind (`make e2e-kind`) |
 | **Quality gates** | `gofmt` + `go vet`, 90% coverage, byte-identical regeneration, read-back of every board |
@@ -30,17 +30,15 @@ OCI artifact.
 ```mermaid
 flowchart LR
   subgraph src["Go source — the source of truth"]
-    std["internal/standards<br/>folders · domains · labels · datasource"]
+    std["internal/standards<br/>folders · domains · datasource"]
     q["internal/queries/prometheus<br/>PromQL by domain"]
     p["internal/panels<br/>visualization builders"]
     d["internal/dashboards/&lt;domain&gt;"]
-    a["internal/alerts"]
-    r["internal/registry<br/>dashboards.go · alerts.go"]
-    std --> d & a
-    q --> d & a
+    r["internal/registry<br/>dashboards.go"]
+    std --> d
+    q --> d
     p --> d
     d --> r
-    a --> r
   end
   gen["cmd/generate<br/>(internal/generate)"]
   out1[("generated/<br/>specs — the review surface")]
@@ -59,9 +57,10 @@ on any difference.
 
 ## Catalog
 
-The repository generates **19 dashboards across 6 folders** and **4 alert rules**.
-The full inventory — every board with its folder, UID, element count and purpose,
-the folder membership, and the alert rules — lives in
+The repository generates **19 dashboards across 6 folders**. It defines no alert
+rule: alerts are evaluated and routed by VMAlert in homelab, and twelve boards
+show the ones firing. The full inventory — every board with its folder, UID,
+element count and purpose, and the folder membership — lives in
 [`DASHBOARD.md`](DASHBOARD.md). It is kept in step with `internal/registry/`
 whenever a resource is added, removed, or renamed.
 
@@ -101,20 +100,18 @@ make e2e-kind        # before a release, or after touching delivery
 ```text
 cmd/generate/              entry point of the generator
 internal/
-  standards/               folders, domains, labels, the datasource, time settings
+  standards/               folders, domains, the datasource, time settings
   queries/prometheus/      PromQL by domain
   panels/                  reusable visualization builders
   dashboards/<domain>/     dashboard composition: gateway, kubernetes, microservices,
                            observability, platform, postgres
-  alerts/                  alert rule definitions
-  registry/                dashboards.go and alerts.go — what gets generated
+  registry/                dashboards.go — what gets generated
   generate/                the deterministic renderer
 generated/
   dashboards/<domain>/     Dashboard v2 specs and manifests (review surface)
-  alerts/<domain>/         alert definitions
 deploy/
   folders/                 wave 1: one GrafanaManifest per folder
-  dashboards/              wave 2: one GrafanaManifest per dashboard, the alert groups
+  dashboards/              wave 2: one GrafanaManifest per dashboard
   kustomization.yaml       both waves, for a single apply
 test/
   dashboards/              cross-resource contract tests
@@ -125,7 +122,7 @@ dashboard/                 two hand-made boards homelab still fetches by raw URL
 .github/                   workflows/as-code.yml, dependabot.yml
 .agents/skills/            the project Agent Skill (see below)
 AGENTS.md                  repository-wide agent instructions
-DASHBOARD.md               the board, folder, and alert catalog
+DASHBOARD.md               the board and folder catalog
 ```
 
 > **Do not move or rename the two files under `dashboard/`.** homelab reads them
@@ -139,16 +136,22 @@ DASHBOARD.md               the board, folder, and alert catalog
 2. Compose panels and rows under `internal/dashboards/<domain>/`.
 3. Register it in `internal/registry/dashboards.go` with its `Domain` (required)
    and its folder.
-4. Add an alert rule when the board answers an operational question.
+4. When homelab has VMAlert rules for what the board shows, open it with them:
+   an `alert_matchers.go` constant, `panels.FiringAlertsAnnotation`,
+   `panels.ActiveAlertsTable` and `panels.FiringAlertsRow` (see *Alerts*).
 5. Run `make validate` and commit the regenerated `generated/` and `deploy/`.
 
-### Add an alert rule
+### Alerts
 
-1. Reuse the query the dashboard already plots, so the rule and the board agree.
-2. Define it under `internal/alerts/` with the standard labels and the
-   `dashboard_uid` annotation.
-3. Give it a `Group`: the generator emits one `GrafanaAlertRuleGroup` per group.
-4. Register it in `internal/registry/alerts.go`, then run `make validate`.
+Alert rules live in homelab (`kubernetes/infra/configs/observability/metrics/prometheusrules/`),
+where VMAlert evaluates them and VMAlertmanager routes them. This repository
+defines none, and the generator emits no `GrafanaAlertRuleGroup`: a rule here
+would be a second evaluator with no route.
+
+A board shows its rules from the `ALERTS` / `ALERTS_FOR_STATE` series VMAlert
+remote-writes to VictoriaMetrics, selected by `alertname` prefix in the domain's
+`alert_matchers.go`. A rule renamed in homelab drops off its board without
+failing a test here; re-read the names when rules change.
 
 ### Add a domain
 
@@ -167,7 +170,6 @@ DASHBOARD.md               the board, folder, and alert catalog
 |---|---|---|
 | `GrafanaManifest` → `folder.grafana.app/v1` `Folder` | folder | wave 1, `deploy/folders/` |
 | `GrafanaManifest` → `dashboard.grafana.app/v2` `Dashboard` | dashboard | wave 2, `deploy/dashboards/` |
-| `GrafanaAlertRuleGroup` | alert group | wave 2, `deploy/dashboards/` |
 
 ### Why `GrafanaManifest` and not `GrafanaDashboard`
 
@@ -212,7 +214,7 @@ condition kstatus expects.
 
 | Layer | Command | What it proves |
 |---|---|---|
-| Unit and contract tests | `make test` | Builders, queries and cross-resource invariants (e.g. every alert's `dashboard_uid` exists) |
+| Unit and contract tests | `make test` | Builders, queries and cross-resource invariants (e.g. every listed board opens with its firing alerts) |
 | Coverage | `make coverage` | At least 90% of statements, measured over the whole module |
 | Determinism | `make generated-check` | Regeneration is byte-identical to what is committed |
 | End to end | `make e2e-kind` | The bundle works on a real Grafana Operator |

@@ -38,10 +38,6 @@ func TestNoKnownWrongMetricNames(t *testing.T) {
 		all.Write(body)
 		all.WriteByte('\n')
 	}
-	for _, a := range registry.Alerts {
-		all.WriteString(a.Expr)
-		all.WriteByte('\n')
-	}
 	text := all.String()
 	for wrong, right := range wrongMetricNames {
 		if regexp.MustCompile(`\b` + wrong + `\b`).MatchString(text) {
@@ -84,10 +80,6 @@ func TestNoRetiredMetricNames(t *testing.T) {
 			t.Fatalf("%s: marshal: %v", d.UID, err)
 		}
 		all.Write(body)
-		all.WriteByte('\n')
-	}
-	for _, a := range registry.Alerts {
-		all.WriteString(a.Expr)
 		all.WriteByte('\n')
 	}
 	text := all.String()

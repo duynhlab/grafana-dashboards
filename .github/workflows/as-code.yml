@@ -57,7 +57,11 @@ jobs:
             kubectl kustomize "${overlay}" > "/tmp/rendered-$(basename "${overlay}").yaml"
           done
           grep -q "kind: GrafanaManifest" /tmp/rendered-deploy.yaml
-          grep -q "kind: GrafanaAlertRuleGroup" /tmp/rendered-deploy.yaml
+          # Alerts are VMAlert's (homelab); the bundle ships no Grafana-managed rule.
+          if grep -q "kind: GrafanaAlertRuleGroup" /tmp/rendered-deploy.yaml; then
+            echo "deploy/ emits a GrafanaAlertRuleGroup; alerts belong to VMAlert" >&2
+            exit 1
+          fi
           grep -q "apiVersion: folder.grafana.app/v1" /tmp/rendered-folders.yaml
           grep -q "apiVersion: dashboard.grafana.app/v2" /tmp/rendered-dashboards.yaml
           # GrafanaDashboard cannot carry a v2 payload; Grafana answers 400.
