@@ -9,7 +9,7 @@ here only read their state, and the bundle ships no Grafana-managed rule.
 
 For any dashboard, alert, query, generator, CI, or e2e work, load the project skill
 `grafana-foundation-sdk` (canonical copy at `.agents/skills/grafana-foundation-sdk/SKILL.md`,
-symlinked into `.claude/skills/` and `.cursor/skills/`). It holds the workflows, helper
+symlinked into `.claude/skills/`). It holds the workflows, helper
 catalogue, metric models, and the contract for splitting work across several agents.
 
 ## Commands
