@@ -1126,6 +1126,50 @@ spec:
                                         mode: ""
                                         sort: ""
                             version: ""
+                product-cache-command-p95:
+                    kind: Panel
+                    spec:
+                        data:
+                            kind: QueryGroup
+                            spec:
+                                queries:
+                                    - kind: PanelQuery
+                                      spec:
+                                        hidden: false
+                                        query:
+                                            datasource:
+                                                name: prometheus
+                                            group: prometheus
+                                            kind: DataQuery
+                                            spec:
+                                                expr: histogram_quantile(0.95, sum by (le, db_operation_name) (rate(db_client_operation_duration_seconds_bucket{service_name="product", db_system_name="redis"}[$__rate_interval])))
+                                                legendFormat: '{{db_operation_name}}'
+                                            version: v0
+                                        refId: A
+                                queryOptions: {}
+                                transformations: []
+                        id: 2.070604924e+09
+                        links: []
+                        title: Cache command p95 (Valkey)
+                        vizConfig:
+                            group: timeseries
+                            kind: VizConfig
+                            spec:
+                                fieldConfig:
+                                    defaults:
+                                        custom: {}
+                                        unit: s
+                                    overrides: []
+                                options:
+                                    legend:
+                                        calcs: []
+                                        displayMode: list
+                                        placement: bottom
+                                        showLegend: true
+                                    tooltip:
+                                        mode: ""
+                                        sort: ""
+                            version: ""
                 product-cache-gets:
                     kind: Panel
                     spec:
@@ -1241,8 +1285,8 @@ spec:
                                             group: prometheus
                                             kind: DataQuery
                                             spec:
-                                                expr: sum by (state) (db_client_connections_usage{service_name="product"})
-                                                legendFormat: '{{state}}'
+                                                expr: sum by (db_client_connection_state) (db_client_connection_count{service_name="product", db_system_name="redis"})
+                                                legendFormat: '{{db_client_connection_state}}'
                                             version: v0
                                         refId: A
                                 queryOptions: {}
@@ -1258,50 +1302,6 @@ spec:
                                     defaults:
                                         custom: {}
                                         unit: short
-                                    overrides: []
-                                options:
-                                    legend:
-                                        calcs: []
-                                        displayMode: list
-                                        placement: bottom
-                                        showLegend: true
-                                    tooltip:
-                                        mode: ""
-                                        sort: ""
-                            version: ""
-                product-cache-use-time:
-                    kind: Panel
-                    spec:
-                        data:
-                            kind: QueryGroup
-                            spec:
-                                queries:
-                                    - kind: PanelQuery
-                                      spec:
-                                        hidden: false
-                                        query:
-                                            datasource:
-                                                name: prometheus
-                                            group: prometheus
-                                            kind: DataQuery
-                                            spec:
-                                                expr: histogram_quantile(0.95, sum by (le) (rate(db_client_connections_use_time_milliseconds_bucket{service_name="product"}[$__rate_interval])))
-                                                legendFormat: p95
-                                            version: v0
-                                        refId: A
-                                queryOptions: {}
-                                transformations: []
-                        id: 1.136605597e+09
-                        links: []
-                        title: Cache conn use-time p95 (Valkey)
-                        vizConfig:
-                            group: timeseries
-                            kind: VizConfig
-                            spec:
-                                fieldConfig:
-                                    defaults:
-                                        custom: {}
-                                        unit: ms
                                     overrides: []
                                 options:
                                     legend:
@@ -1855,7 +1855,7 @@ spec:
                                           spec:
                                             element:
                                                 kind: ElementReference
-                                                name: product-cache-use-time
+                                                name: product-cache-command-p95
                                             height: 8
                                             width: 12
                                             x: 12

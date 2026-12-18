@@ -27,6 +27,14 @@ fresh empty `[Unreleased]`.
 
 ### Changed
 
+- Business board: the product cache panels read go-redis's native metrics.
+  Pool usage is `db_client_connection_count` by `db_client_connection_state`;
+  the conn use-time panel becomes a per-command p95 from
+  `db_client_operation_duration_seconds{db_system_name="redis"}`. Needs
+  product-service with redisotel-native; the old `db_client_connections_*`
+  series are gone from it.
+- Microservices board: "DB p95 by operation type" keeps only pgx series, so the
+  cache's commands do not appear as an unlabelled line.
 - Kind e2e runs on Grafana 13.3.2, the version homelab runs (#51).
 - Grafana Foundation SDK v0.0.20 → v0.0.22; empty panel descriptions are no
   longer emitted (#50).

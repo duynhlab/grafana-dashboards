@@ -608,7 +608,7 @@
                         "name": "prometheus"
                       },
                       "spec": {
-                        "expr": "histogram_quantile(0.95, sum by (le,pgx_operation_type) (rate(db_client_operation_duration_seconds_bucket{service_name=~\"$app\"}[$__rate_interval])))",
+                        "expr": "histogram_quantile(0.95, sum by (le,pgx_operation_type) (rate(db_client_operation_duration_seconds_bucket{service_name=~\"$app\", pgx_operation_type!=\"\"}[$__rate_interval])))",
                         "legendFormat": "{{pgx_operation_type}}"
                       }
                     },

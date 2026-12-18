@@ -154,6 +154,8 @@ const (
 // OTelDBQueryP95ByService restricts to pgx_operation_type="query" so that the
 // per-service number stays a statement-latency number; acquire and connect
 // operations have a completely different scale and would swamp it.
+// OTelDBP95ByOperation keeps only series with a pgx_operation_type: product's
+// Valkey cache writes the same histogram without one.
 //
 // The pool trio escalates in sensitivity: in-flight acquisitions show concurrent
 // DB work, saturation warns once acquired/max sits near 1 (the
@@ -162,7 +164,7 @@ const (
 // The wait-time counter is in nanoseconds, hence the /1e9.
 const (
 	OTelDBQueryP95ByService = `histogram_quantile(0.95, sum by (le,service_name) (rate(db_client_operation_duration_seconds_bucket{service_name=~"$app", pgx_operation_type="query"}[$__rate_interval])))`
-	OTelDBP95ByOperation    = `histogram_quantile(0.95, sum by (le,pgx_operation_type) (rate(db_client_operation_duration_seconds_bucket{service_name=~"$app"}[$__rate_interval])))`
+	OTelDBP95ByOperation    = `histogram_quantile(0.95, sum by (le,pgx_operation_type) (rate(db_client_operation_duration_seconds_bucket{service_name=~"$app", pgx_operation_type!=""}[$__rate_interval])))`
 	OTelDBOperationErrors   = `sum by (service_name) (rate(db_client_operation_errors_total{service_name=~"$app"}[$__rate_interval]))`
 
 	OTelPoolAcquiredConns = `sum by (service_name) (pgxpool_acquired_connections{service_name=~"$app"})`
