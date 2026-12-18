@@ -10,6 +10,8 @@ fresh empty `[Unreleased]`.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-18
+
 ### Removed
 
 - **Breaking:** the four Grafana-managed alert rules and every
@@ -32,9 +34,9 @@ fresh empty `[Unreleased]`.
   the conn use-time panel becomes a per-command p95 from
   `db_client_operation_duration_seconds{db_system_name="redis"}`. Needs
   product-service with redisotel-native; the old `db_client_connections_*`
-  series are gone from it.
+  series are gone from it (#57).
 - Microservices board: "DB p95 by operation type" keeps only pgx series, so the
-  cache's commands do not appear as an unlabelled line.
+  cache's commands do not appear as an unlabelled line (#57).
 - Kind e2e runs on Grafana 13.3.2, the version homelab runs (#51).
 - Grafana Foundation SDK v0.0.20 → v0.0.22; empty panel descriptions are no
   longer emitted (#50).
