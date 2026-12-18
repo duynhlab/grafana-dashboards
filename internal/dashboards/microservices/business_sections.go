@@ -57,8 +57,8 @@ func businessProduct(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuil
 			panels.Thr("green", panels.Ptr(0.8)),
 		}, msqueries.ProductCacheHitRatio, "Cache hit ratio")).
 		Panel("product-cache-gets", panels.SeriesExpr("Cache gets by result", "reqps", msqueries.ProductCacheGets, "{{result}}")).
-		Panel("product-cache-pool", panels.SeriesExpr("Cache pool usage (Valkey)", "short", msqueries.ProductCachePoolConns, "{{state}}")).
-		Panel("product-cache-use-time", panels.SeriesExpr("Cache conn use-time p95 (Valkey)", "ms", msqueries.ProductCacheConnUseTimeP95, "p95"))
+		Panel("product-cache-pool", panels.SeriesExpr("Cache pool usage (Valkey)", "short", msqueries.ProductCachePoolConns, "{{db_client_connection_state}}")).
+		Panel("product-cache-command-p95", panels.SeriesExpr("Cache command p95 (Valkey)", "s", msqueries.ProductCacheCommandP95, "{{db_operation_name}}"))
 }
 
 func businessCart(b *dashboardv2.DashboardBuilder) *dashboardv2.DashboardBuilder {

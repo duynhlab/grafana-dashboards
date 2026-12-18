@@ -88,19 +88,16 @@ const (
 	// ProductCacheGets splits cache reads into hit / miss / error.
 	ProductCacheGets = `sum by (result) (rate(product_cache_gets_total[$__rate_interval]))`
 
-	// ProductCachePoolConns reports the redisotel (go-redis) connection pool by
-	// state. db_client_connections_usage is a PRE-1.26 OpenTelemetry DB-semconv
-	// metric name; despite the generic "db_client" prefix this describes the
-	// VALKEY CACHE pool of the product service, not a PostgreSQL pool. A newer
-	// collector/SDK renames it (db.client.connection.count), so this constant
-	// must be revisited on upgrade.
-	ProductCachePoolConns = `sum by (state) (db_client_connections_usage{service_name="product"})`
+	// ProductCachePoolConns reports the Valkey cache client's connections by
+	// state (idle / used). go-redis's native recorder writes the current
+	// OpenTelemetry DB convention, db.client.connection.count; db_system_name
+	// keeps it apart from any Postgres pool metric under the same name.
+	ProductCachePoolConns = `sum by (db_client_connection_state) (db_client_connection_count{service_name="product", db_system_name="redis"})`
 
-	// ProductCacheConnUseTimeP95 is how long a checked-out cache connection is
-	// held per operation. db_client_connections_use_time_milliseconds_bucket is
-	// the matching pre-1.26 OTel DB-semconv histogram, again the VALKEY CACHE
-	// pool and not Postgres, and it is reported in milliseconds.
-	ProductCacheConnUseTimeP95 = `histogram_quantile(0.95, sum by (le) (rate(db_client_connections_use_time_milliseconds_bucket{service_name="product"}[$__rate_interval])))`
+	// ProductCacheCommandP95 is the cache's per-command latency as the client
+	// sees it, from the same recorder. It shares db_client_operation_duration
+	// with the pgx tracer, so db_system_name="redis" is what selects the cache.
+	ProductCacheCommandP95 = `histogram_quantile(0.95, sum by (le, db_operation_name) (rate(db_client_operation_duration_seconds_bucket{service_name="product", db_system_name="redis"}[$__rate_interval])))`
 
 	// --- Cart -----------------------------------------------------------
 

@@ -59,7 +59,7 @@ func BusinessOTel() cog.Builder[dashboardv2.Dashboard] {
 		// The cache panels stay together: ratio and gets, then the pool.
 		panels.CollapsedRow("Product", panels.Stack(
 			panels.Half(8, "product-cache-hit-ratio", "product-cache-gets"),
-			panels.Half(8, "product-cache-pool", "product-cache-use-time"),
+			panels.Half(8, "product-cache-pool", "product-cache-command-p95"),
 		)...),
 		panels.CollapsedRow("Cart",
 			panels.GridItem("cart-items-added", 0, 0, 12, 8),
