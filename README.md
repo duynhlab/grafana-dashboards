@@ -240,8 +240,11 @@ no test change.
 
 | Job | Runs on | Checks |
 |---|---|---|
-| `validate` | every run | `gofmt`, `go vet`, 90% coverage (`make coverage`), regeneration diff, `kustomize build` of `deploy`, `deploy/folders` and `deploy/dashboards` (no `GrafanaDashboard` may appear), one CR per generated spec |
-| `sonar` | pull requests and `main` | SonarQube Cloud analysis with the merged coverage profile from `validate` |
+| `check` | every run | shared `check.yml`: `gofmt`, `go vet`, 90% coverage (`make coverage`) |
+| `security` | every run | shared `security.yml`: `govulncheck` |
+| `gitleaks` | every run | shared `gitleaks.yml`; `.gitleaksignore` lists the e2e's throwaway Grafana login |
+| `generated` | every run | regeneration diff, `kustomize build` of `deploy`, `deploy/folders` and `deploy/dashboards` (no `GrafanaDashboard` may appear), one CR per generated spec |
+| `sonar` | pull requests and `main` | SonarQube Cloud analysis with the merged coverage profile from `check` |
 | `e2e-kind` | every run | `make e2e-kind`'s script |
 | `publish-oci` | pushes only (`main`, tags) | pushes `deploy/` as a reproducible Flux OCI artifact |
 
