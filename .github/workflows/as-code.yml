@@ -34,13 +34,20 @@ jobs:
           gofmt -l . | tee /tmp/gofmt.out
           test ! -s /tmp/gofmt.out
 
-      - name: Vet and test with coverage
-        run: |
-          go vet ./...
-          go test ./... -coverpkg=./... -coverprofile=/tmp/coverage.out
-          TOTAL="$(go tool cover -func=/tmp/coverage.out | awk '/^total:/ {gsub("%", "", $3); print $3}')"
-          echo "total coverage: ${TOTAL}% (required: 90.0%)"
-          awk -v actual="${TOTAL}" 'BEGIN { if ((actual + 0) < 90.0) exit 1 }'
+      - name: Vet
+        run: go vet ./...
+
+      # make coverage merges the -coverpkg profile to one line per block, so
+      # SonarQube reads the same figure the 90% gate checks.
+      - name: Test with coverage
+        run: make coverage COVERPROFILE=coverage.out
+
+      - name: Archive coverage for SonarQube
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: coverage-report
+          path: coverage.out
+          retention-days: 1
 
       - name: Generate dashboards
         run: go run ./cmd/generate
@@ -76,6 +83,21 @@ jobs:
           crs="$(ls deploy/dashboards/grafanamanifest-*.yaml | wc -l)"
           echo "spec files: ${specs}, GrafanaManifest CRs: ${crs}"
           test "${specs}" -eq "${crs}"
+
+  sonar:
+    needs: validate
+    # Branches and pull requests only: a tag is a release of an analyzed commit.
+    if: github.ref_type != 'tag'
+    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
+    with:
+      project-key: 'duynhlab_${{ github.event.repository.name }}'
+      organization: 'duynhlab'
+      fail-on-quality-gate: false
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    permissions:
+      contents: read
+      pull-requests: read
 
   publish-oci:
     needs: validate
