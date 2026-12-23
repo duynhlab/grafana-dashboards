@@ -1,0 +1,4 @@
+# test/e2e/kind/run.sh signs in to the throwaway Grafana the Kind e2e starts
+# with its default admin account; no real credential was committed.
+5e13cf9cec522c0468b3f9374fe758b08e630ba4:test/e2e/kind/run.sh:curl-auth-user:195
+5e13cf9cec522c0468b3f9374fe758b08e630ba4:test/e2e/kind/run.sh:curl-auth-user:214

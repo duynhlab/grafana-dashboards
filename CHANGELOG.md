@@ -12,6 +12,11 @@ fresh empty `[Unreleased]`.
 
 ### Changed
 
+- CI calls the shared workflows of `gha-workflows` (pinned at `b585c49`):
+  `check.yml` replaces the inline test steps of `validate`, and new
+  `security` (govulncheck) and `gitleaks` jobs run on every event. The
+  repository-only checks move to a `generated` job. The `go` directive moves
+  to 1.27.5, which fixes GO-2026-7038 in `encoding/json`.
 - CI sends the merged coverage profile to SonarQube Cloud: `validate` runs
   `make coverage` and a new `sonar` job analyses pull requests and `main`
   through the shared `sonarqube.yml`. The project moves from automatic

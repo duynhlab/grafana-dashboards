@@ -20,34 +20,44 @@ env:
   KIND_VERSION: "v0.30.0"
 
 jobs:
-  validate:
+  # gofmt and vet run inside command-test: the shared Lint job needs a
+  # golangci config this repository does not have yet. make coverage merges
+  # the -coverpkg profile to one line per block, so SonarQube reads the same
+  # figure the 90% gate checks.
+  check:
+    uses: duynhlab/gha-workflows/.github/workflows/check.yml@b585c49eeb9a0e687834eaa949f6d3936c00b057 # main
+    with:
+      language: go
+      command-test: '! gofmt -l . | grep . && go vet ./... && make coverage COVERPROFILE=coverage.out'
+    permissions:
+      contents: read
+
+  security:
+    uses: duynhlab/gha-workflows/.github/workflows/security.yml@b585c49eeb9a0e687834eaa949f6d3936c00b057 # main
+    with:
+      language: go
+    permissions:
+      contents: read
+      security-events: write
+
+  gitleaks:
+    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@b585c49eeb9a0e687834eaa949f6d3936c00b057 # main
+    permissions:
+      contents: read
+      security-events: write
+
+  # The checks only this repository needs: the generated files are committed,
+  # each deploy wave renders, and every dashboard has its CR.
+  generated:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-
-      - name: Verify formatting
-        run: |
-          gofmt -l . | tee /tmp/gofmt.out
-          test ! -s /tmp/gofmt.out
-
-      - name: Vet
-        run: go vet ./...
-
-      # make coverage merges the -coverpkg profile to one line per block, so
-      # SonarQube reads the same figure the 90% gate checks.
-      - name: Test with coverage
-        run: make coverage COVERPROFILE=coverage.out
-
-      - name: Archive coverage for SonarQube
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: coverage-report
-          path: coverage.out
-          retention-days: 1
 
       - name: Generate dashboards
         run: go run ./cmd/generate
@@ -85,10 +95,10 @@ jobs:
           test "${specs}" -eq "${crs}"
 
   sonar:
-    needs: validate
+    needs: [check, gitleaks]
     # Branches and pull requests only: a tag is a release of an analyzed commit.
     if: github.ref_type != 'tag'
-    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
+    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@b585c49eeb9a0e687834eaa949f6d3936c00b057 # main
     with:
       project-key: 'duynhlab_${{ github.event.repository.name }}'
       organization: 'duynhlab'
@@ -100,7 +110,7 @@ jobs:
       pull-requests: read
 
   publish-oci:
-    needs: validate
+    needs: [check, generated]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
@@ -186,7 +196,7 @@ jobs:
           fi
 
   e2e-kind:
-    needs: [validate, changes]
+    needs: [check, generated, changes]
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
