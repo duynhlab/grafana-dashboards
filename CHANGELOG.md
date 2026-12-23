@@ -10,6 +10,13 @@ fresh empty `[Unreleased]`.
 
 ## [Unreleased]
 
+### Changed
+
+- CI sends the merged coverage profile to SonarQube Cloud: `validate` runs
+  `make coverage` and a new `sonar` job analyses pull requests and `main`
+  through the shared `sonarqube.yml`. The project moves from automatic
+  analysis, which cannot import coverage, to CI-based analysis.
+
 ## [0.10.0] - 2026-12-18
 
 ### Removed

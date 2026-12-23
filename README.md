@@ -240,7 +240,8 @@ no test change.
 
 | Job | Runs on | Checks |
 |---|---|---|
-| `validate` | every run | `gofmt`, `go vet`, 90% coverage, regeneration diff, `kustomize build` of `deploy`, `deploy/folders` and `deploy/dashboards` (no `GrafanaDashboard` may appear), one CR per generated spec |
+| `validate` | every run | `gofmt`, `go vet`, 90% coverage (`make coverage`), regeneration diff, `kustomize build` of `deploy`, `deploy/folders` and `deploy/dashboards` (no `GrafanaDashboard` may appear), one CR per generated spec |
+| `sonar` | pull requests and `main` | SonarQube Cloud analysis with the merged coverage profile from `validate` |
 | `e2e-kind` | every run | `make e2e-kind`'s script |
 | `publish-oci` | pushes only (`main`, tags) | pushes `deploy/` as a reproducible Flux OCI artifact |
 
