@@ -1,0 +1,69 @@
+version: "2"
+
+# The service fleet's rule set, without the span and SQL linters: the
+# generator opens no spans and runs no SQL.
+run:
+  timeout: 5m
+  tests: true
+  relative-path-mode: gomod
+  modules-download-mode: readonly
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - bodyclose
+    - durationcheck
+    - errorlint
+    - nilerr
+    - nilnesserr
+    - noctx
+    - wastedassign
+    - asciicheck
+    - bidichk
+    - gosec
+    - gocritic
+    - misspell
+    - nakedret
+    - nolintlint
+    - unconvert
+    - whitespace
+
+  settings:
+    errcheck:
+      # An unchecked type assertion panics instead of returning an error.
+      check-type-assertions: true
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+
+  exclusions:
+    generated: strict
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+          - noctx
+      # The generator writes the committed manifests under generated/; they
+      # carry the usual 0755 directory and 0644 file modes of a checkout.
+      - path: internal/generate/
+        text: "G301|G306"
+        linters:
+          - gosec
+      # PromQL strings that name token and password metrics, not credentials.
+      - path: internal/queries/
+        text: "G101"
+        linters:
+          - gosec
+
+formatters:
+  enable:
+    - goimports
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

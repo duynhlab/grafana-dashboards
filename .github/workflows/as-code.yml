@@ -28,7 +28,8 @@ jobs:
     uses: duynhlab/gha-workflows/.github/workflows/check.yml@b585c49eeb9a0e687834eaa949f6d3936c00b057 # main
     with:
       language: go
-      command-test: '! gofmt -l . | grep . && go vet ./... && make coverage COVERPROFILE=coverage.out'
+      command-test: 'make coverage COVERPROFILE=coverage.out'
+      lint: true
     permissions:
       contents: read
 

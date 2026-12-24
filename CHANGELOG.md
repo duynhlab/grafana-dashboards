@@ -12,6 +12,10 @@ fresh empty `[Unreleased]`.
 
 ### Changed
 
+- CI lints with golangci-lint (`lint: true` on the shared `check.yml`) using
+  the new `.golangci.yml`, which replaces the `gofmt` and `go vet` steps;
+  `make lint` runs the same linter. The tests no longer use unchecked type
+  assertions.
 - CI calls the shared workflows of `gha-workflows` (pinned at `b585c49`):
   `check.yml` replaces the inline test steps of `validate`, and new
   `security` (govulncheck) and `gitleaks` jobs run on every event. The

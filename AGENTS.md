@@ -18,7 +18,7 @@ catalogue, metric models, and the contract for splitting work across several age
 make generate    # render generated/ and deploy/ from Go
 make test        # go test ./...
 make coverage    # repository-wide coverage, must stay >= 90%
-make validate    # fmt + vet + coverage + generate + clean diff; the definition of done
+make validate    # golangci-lint + coverage + generate + clean diff; the definition of done
 make e2e-kind    # Kind + Grafana Operator smoke test, needs Docker
 ```
 
