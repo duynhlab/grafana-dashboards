@@ -52,7 +52,8 @@ func TestBoardsShowTheirFiringAlerts(t *testing.T) {
 		}
 		annotated := false
 		for _, a := range dash.Annotations {
-			if a.Spec.Name == "Firing alerts (VMAlert)" && strings.Contains(a.Spec.LegacyOptions["expr"].(string), matcher) {
+			expr, _ := a.Spec.LegacyOptions["expr"].(string)
+			if a.Spec.Name == "Firing alerts (VMAlert)" && strings.Contains(expr, matcher) {
 				annotated = true
 			}
 		}

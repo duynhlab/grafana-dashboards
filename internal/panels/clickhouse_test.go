@@ -48,7 +48,7 @@ func TestClickHouseTargetsCarryRefIDAndShape(t *testing.T) {
 	if series.Spec.RefId != "B" {
 		t.Fatalf("series refId = %q, want B", series.Spec.RefId)
 	}
-	if spec := series.Spec.Query.Spec.(map[string]any); spec["queryType"] != "timeseries" || spec["format"] != clickhouseFormatTimeSeries {
+	if spec, ok := series.Spec.Query.Spec.(map[string]any); !ok || spec["queryType"] != "timeseries" || spec["format"] != clickhouseFormatTimeSeries {
 		t.Fatalf("series spec: %v", spec)
 	}
 
@@ -56,7 +56,7 @@ func TestClickHouseTargetsCarryRefIDAndShape(t *testing.T) {
 	if err != nil {
 		t.Fatalf("table: %v", err)
 	}
-	if spec := table.Spec.Query.Spec.(map[string]any); spec["queryType"] != "table" || spec["format"] != clickhouseFormatTable {
+	if spec, ok := table.Spec.Query.Spec.(map[string]any); !ok || spec["queryType"] != "table" || spec["format"] != clickhouseFormatTable {
 		t.Fatalf("table spec: %v", spec)
 	}
 }

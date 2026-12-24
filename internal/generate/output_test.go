@@ -279,19 +279,19 @@ func assertDashboardManifest(t *testing.T, data []byte, uid, folderUID string) {
 		t.Fatalf("template.kind = %v, want Dashboard", template["kind"])
 	}
 
-	meta := template["metadata"].(map[string]any)
+	meta := objectAt(t, template, "metadata")
 	if meta["name"] != uid {
 		t.Fatalf("template.metadata.name = %v, want the dashboard UID %s", meta["name"], uid)
 	}
 	if meta["namespace"] != tenantNamespace {
 		t.Fatalf("template.metadata.namespace = %v, want %s", meta["namespace"], tenantNamespace)
 	}
-	annotations := meta["annotations"].(map[string]any)
+	annotations := objectAt(t, meta, "annotations")
 	if annotations[folderAnnotation] != folderUID {
 		t.Fatalf("%s = %v, want the folder UID %s", folderAnnotation, annotations[folderAnnotation], folderUID)
 	}
 
-	spec := template["spec"].(map[string]any)
+	spec := objectAt(t, template, "spec")
 	if spec["title"] == nil || spec["elements"] == nil {
 		t.Fatalf("template.spec is not a dashboard: %v", keys(spec))
 	}
@@ -307,14 +307,14 @@ func assertFolderManifest(t *testing.T, data []byte, uid, title string) {
 	if template["apiVersion"] != folderAPIVersion {
 		t.Fatalf("template.apiVersion = %v, want %s", template["apiVersion"], folderAPIVersion)
 	}
-	meta := template["metadata"].(map[string]any)
+	meta := objectAt(t, template, "metadata")
 	if meta["name"] != uid {
 		t.Fatalf("template.metadata.name = %v, want the bare folder UID %s", meta["name"], uid)
 	}
 	if meta["namespace"] != tenantNamespace {
 		t.Fatalf("template.metadata.namespace = %v, want %s", meta["namespace"], tenantNamespace)
 	}
-	if spec := template["spec"].(map[string]any); spec["title"] != title {
+	if spec := objectAt(t, template, "spec"); spec["title"] != title {
 		t.Fatalf("template.spec.title = %v, want %s", spec["title"], title)
 	}
 }
@@ -331,15 +331,25 @@ func assertManifestCR(t *testing.T, data []byte, name string) map[string]any {
 	if document["apiVersion"] != operatorAPIVersion {
 		t.Fatalf("apiVersion = %v, want %s", document["apiVersion"], operatorAPIVersion)
 	}
-	if meta := document["metadata"].(map[string]any); meta["name"] != name {
+	if meta := objectAt(t, document, "metadata"); meta["name"] != name {
 		t.Fatalf("metadata.name = %v, want %s", meta["name"], name)
 	}
 
-	spec := document["spec"].(map[string]any)
+	spec := objectAt(t, document, "spec")
 	if _, exists := spec["oci"]; exists {
 		t.Fatal("spec.oci is set; GrafanaManifest has no content sources and must inline the object")
 	}
-	return spec["template"].(map[string]any)
+	return objectAt(t, spec, "template")
+}
+
+// objectAt returns m[key] as an object and fails the test when it is not one.
+func objectAt(t *testing.T, m map[string]any, key string) map[string]any {
+	t.Helper()
+	v, ok := m[key].(map[string]any)
+	if !ok {
+		t.Fatalf("%s = %v, want an object", key, m[key])
+	}
+	return v
 }
 
 func keys(m map[string]any) []string {

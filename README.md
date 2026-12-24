@@ -12,7 +12,7 @@ OCI artifact.
 | **Inventory** | 19 dashboards · 6 folders; alerts are VMAlert's, read onto 12 boards |
 | **Toolchain** | Go `1.27.1` (`go.mod`), Foundation SDK `v0.0.22` |
 | **Tested against** | Grafana `13.3.2` on Grafana Operator `5.26.0` in Kind (`make e2e-kind`) |
-| **Quality gates** | `gofmt` + `go vet`, 90% coverage, byte-identical regeneration, read-back of every board |
+| **Quality gates** | golangci-lint, 90% coverage, byte-identical regeneration, read-back of every board |
 | **Latest release** | tag `v0.10.0` (there are no GitHub Releases; tags are the versions) |
 | **Consumer** | [`duynhlab/homelab`](https://github.com/duynhlab/homelab), pinned to `semver: "0.10.0"` |
 
@@ -68,7 +68,8 @@ whenever a resource is added, removed, or renamed.
 
 | Tool | Version | Needed for |
 |---|---|---|
-| Go | as in `go.mod` (`1.27.1`) | everything |
+| Go | as in `go.mod` (`1.27.5`) | everything |
+| golangci-lint | v2, as in `check.yml` (`v2.14.0`) | `make lint` |
 | Grafana | 13 or newer | serving `dashboard.grafana.app/v2` |
 | Grafana Operator | 5.x (tested on `5.26.0`) | applying the CRs |
 | Flux CLI | 2.x | publishing the OCI artifact |
@@ -82,7 +83,7 @@ whenever a resource is added, removed, or renamed.
 | `make test` | `go test ./...` |
 | `make coverage` | Repository-wide coverage with a **90%** gate. Profiles are merged per block (highest count wins), so the figure does not swing with the test cache |
 | `make fmt` | `gofmt -w .` |
-| `make lint` | `gofmt` check and `go vet` |
+| `make lint` | golangci-lint with `.golangci.yml` (formatting, `go vet`, errcheck, gosec and more) |
 | `make generated-check` | Regenerates and fails if `generated/` or `deploy/` changed |
 | `make validate` | `lint` + `coverage` + `generated-check` — **the definition of done** |
 | `make e2e-kind` | The Kind smoke test (see [Testing](#testing)); needs Docker |
@@ -240,7 +241,7 @@ no test change.
 
 | Job | Runs on | Checks |
 |---|---|---|
-| `check` | every run | shared `check.yml`: `gofmt`, `go vet`, 90% coverage (`make coverage`) |
+| `check` | every run | shared `check.yml`: golangci-lint with `.golangci.yml`, 90% coverage (`make coverage`) |
 | `security` | every run | shared `security.yml`: `govulncheck` |
 | `gitleaks` | every run | shared `gitleaks.yml`; `.gitleaksignore` lists the e2e's throwaway Grafana login |
 | `generated` | every run | regeneration diff, `kustomize build` of `deploy`, `deploy/folders` and `deploy/dashboards` (no `GrafanaDashboard` may appear), one CR per generated spec |

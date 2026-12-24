@@ -29,8 +29,7 @@ fmt:
 	gofmt -w .
 
 lint:
-	test -z "$$(gofmt -l .)"
-	go vet ./...
+	golangci-lint run ./...
 
 generated-check: generate
 	git diff --exit-code -- generated/ deploy/
