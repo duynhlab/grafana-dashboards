@@ -25,7 +25,7 @@ jobs:
   # the -coverpkg profile to one line per block, so SonarQube reads the same
   # figure the 90% gate checks.
   check:
-    uses: duynhlab/gha-workflows/.github/workflows/check.yml@b585c49eeb9a0e687834eaa949f6d3936c00b057 # main
+    uses: duynhlab/gha-workflows/.github/workflows/check.yml@c688274f6de019e5b892473e0840454a1b500bb9 # main
     with:
       language: go
       command-test: 'make coverage COVERPROFILE=coverage.out'
