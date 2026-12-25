@@ -99,7 +99,7 @@ jobs:
     needs: [check, gitleaks]
     # Branches and pull requests only: a tag is a release of an analyzed commit.
     if: github.ref_type != 'tag'
-    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@b585c49eeb9a0e687834eaa949f6d3936c00b057 # main
+    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@c688274f6de019e5b892473e0840454a1b500bb9 # main
     with:
       project-key: 'duynhlab_${{ github.event.repository.name }}'
       organization: 'duynhlab'
