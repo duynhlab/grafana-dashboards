@@ -34,7 +34,7 @@ jobs:
       contents: read
 
   security:
-    uses: duynhlab/gha-workflows/.github/workflows/security.yml@b585c49eeb9a0e687834eaa949f6d3936c00b057 # main
+    uses: duynhlab/gha-workflows/.github/workflows/security.yml@c688274f6de019e5b892473e0840454a1b500bb9 # main
     with:
       language: go
     permissions:
